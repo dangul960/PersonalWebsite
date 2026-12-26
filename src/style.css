@@ -233,3 +233,55 @@ body:has(dialog[open]) header {
 .pin.hover {
   z-index: 2;
 }
+dialog {
+  width: clamp(350px, 39vw, 660px);
+  overscroll-behavior: contain;
+}
+dialog button {
+  position: sticky;
+  top: 8px;
+  z-index: 2;
+  background: #201d1a;
+  border-radius: 12px;
+}
+dialog h2 {
+  font: normal 24px/1.2 Georgia;
+  color: #f4cf9c;
+  margin: 26px 0 8px;
+}
+dialog section p {
+  margin-top: 0;
+}
+figure {
+  margin: 20px 0;
+}
+iframe {
+  display: block;
+  border: none;
+  border-radius: 12px;
+  background: #100f0e;
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 200px;
+}
+iframe.portrait {
+  height: clamp(280px, 49dvh, 530px);
+  aspect-ratio: auto;
+}
+figcaption,
+.stack {
+  font-size: 14px;
+  color: #e9bd89;
+  margin-top: 8px;
+}
+@media (max-width: 739px) {
+  dialog {
+    width: 96vw;
+  }
+  dialog:has(iframe) {
+    max-height: 68dvh;
+  }
+  iframe.portrait {
+    height: clamp(240px, 48dvh, 460px);
+  }
+}

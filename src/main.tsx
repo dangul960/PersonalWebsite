@@ -104,13 +104,41 @@ function App() {
                 </a>
               ),
             )}
-            {p.detail && (
-              <details>
-                <summary>More details</summary>
-                <p>{p.detail}</p>
-              </details>
+            {p.youtube && (
+              <figure>
+                <iframe
+                  className={
+                    ["rocket", "finance"].includes(id) ? "portrait" : ""
+                  }
+                  title={p.title + " demo"}
+                  src={
+                    "https://www.youtube-nocookie.com/embed/" +
+                    p.youtube +
+                    "?playsinline=1&rel=0"
+                  }
+                  allow="encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+                <figcaption>
+                  <a
+                    href={"https://youtu.be/" + p.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Watch on YouTube ↗
+                  </a>
+                </figcaption>
+              </figure>
             )}
-            <p>{p.stack?.join(" · ")}</p>
+            {p.detail && <p>{p.detail}</p>}
+            {p.story?.map(([title, body]) => (
+              <section key={title}>
+                <h2>{title}</h2>
+                <p>{body}</p>
+              </section>
+            ))}
+            {p.stack && <p className="stack">{p.stack.join(" · ")}</p>}
             <section>
               {Object.entries(p.links || {}).map(([k, url]) => (
                 <a
@@ -127,7 +155,6 @@ function App() {
                 </a>
               ))}
             </section>
-            {id !== "projects" && <a href="#projects">Project directory →</a>}
           </div>
         )}
       </dialog>

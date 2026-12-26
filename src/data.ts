@@ -6,6 +6,8 @@ type Item = {
   view: [number, number, number];
   intro: string;
   detail?: string;
+  story?: [string, string][];
+  youtube?: string;
   stack?: string[];
   media?: { src: string; alt: string; video?: boolean }[];
   links?: Record<string, string>;
@@ -22,10 +24,22 @@ export const entries: Item[] = (
       view: [0.12, 1.42, 0.86],
       intro:
         "How much of a spending increase came from a single trip? I built a mobile dashboard that brings accounts together, groups purchases and lets me ask WALL-Et questions about the numbers.",
-      detail:
-        "My pipeline has processed over 1,300 transactions. Tiller syncs balances and purchases into Sheets. Apps Script and Gemini categorize transactions, and reconciliation checks flag discrepancies. A PDF receipt can match a purchase and split its tax across individual items, so one bill can count toward several categories.",
+      story: [
+        [
+          "From balances to purchases",
+          "Tiller brings transactions and account balances into Google Sheets. My Apps Script pipeline has processed over 1,300 transactions. Gemini helps categorize purchases, and reconciliation checks flag discrepancies for review.",
+        ],
+        [
+          "One receipt, several categories",
+          "A single store visit might cover groceries and household supplies. Finance Hub reads the PDF, matches the merchant, date and amount to a transaction, then allocates tax across individual items. The category totals still add up to the original bill.",
+        ],
+        [
+          "Explaining a spending change",
+          "I can group purchases from a trip, compare months and ask WALL-Et how the comparison changes if I leave that trip out.",
+        ],
+      ],
       stack: ["JavaScript", "Apps Script", "Sheets", "Gemini"],
-      links: { "Watch the Finance Hub tour": "https://youtu.be/cGE32wPnxe8" },
+      youtube: "cGE32wPnxe8",
     },
     {
       id: "halflife",
@@ -35,8 +49,16 @@ export const entries: Item[] = (
       view: [0.48, 0.83, 1.36],
       intro:
         "If I order another coffee now, how much caffeine might still be in my system at bedtime? I built HalfLife to answer that question before I order.",
-      detail:
-        "Log a drink, its caffeine content and when you had it. The daily total tells you how much you consumed. The estimate accounts for timing, absorption and metabolism, so two days with the same total can look very different at bedtime. You can adjust your bedtime and profile in Settings.",
+      story: [
+        [
+          "The same dose, hours apart",
+          "A coffee at breakfast and one after dinner can add the same amount to a daily total. HalfLife uses the time of each drink to estimate how much caffeine has been absorbed and how much may remain at bedtime.",
+        ],
+        [
+          "Planning the next cup",
+          "I log the drink name, caffeine in milligrams and time consumed. Changing the bedtime and metabolism settings lets me see how those assumptions affect the estimate. It’s a planning tool, not a measurement of caffeine in the body.",
+        ],
+      ],
       links: { "Try HalfLife": "https://dangul960.github.io/CaffeineTracker/" },
     },
     {
@@ -47,13 +69,18 @@ export const entries: Item[] = (
       view: [0.2, 1.55, 1.69],
       intro:
         "Our UIUC senior design team built two physical chessboards that let friends play across different Wi-Fi networks. Players move real pieces, exchange messages and can ask Stockfish for a hint or play against it.",
-      detail:
-        "I designed the move-validation logic and synchronized sensing across 128 Hall-effect sensors. Magnetic polarity distinguishes sides. Our ESP32 boards sync moves through a REST API in under 700 ms. The demo shows en passant, pawn promotion and a board recovering the correct position and side after a power loss.",
+      story: [
+        [
+          "How a board reads a move",
+          "I designed the move-validation logic around 128 Hall-effect sensors across two boards. Magnetic polarity distinguishes white from black. A finite-state machine interprets the sequence of pieces lifted and placed, including captures. The ESP32 boards synchronize moves through a REST API in under 700 milliseconds.",
+        ],
+        [
+          "What to watch for",
+          "At 1:16, en passant removes a pawn from a square the capturing piece never lands on. At 1:27, a board loses power and rejoins on the correct side with the position intact. At 1:46, both boards reflect a pawn promotion. At 2:07, Stockfish finds a mating move.",
+        ],
+      ],
       stack: ["ESP32", "AWS", "REST", "Stockfish"],
-      links: {
-        "Watch the boards play": "https://youtu.be/C6McDaVWg1I",
-        "See the power-loss test · 1:27": "https://youtu.be/C6McDaVWg1I?t=87",
-      },
+      youtube: "C6McDaVWg1I",
     },
     {
       id: "rocket",
@@ -63,9 +90,17 @@ export const entries: Item[] = (
       view: [0.52, 0.13, 3.23],
       intro:
         "I designed, built and flight-tested a reusable high-power rocket that reached 2,500 feet. An onboard altimeter guided parachute deployment for recovery.",
-      detail:
-        "I iterated on materials and geometry to improve flight stability and efficiency. Recovery shaped the design from the start because the same airframe had to survive the return trip.",
-      links: { "Watch the launch": "https://youtube.com/shorts/DgkGnjE7YaQ" },
+      story: [
+        [
+          "Designing for the ascent",
+          "I iterated on the materials and shape of the airframe to improve stability and flight efficiency. The flight test took the rocket to 2,500 feet, just under half a mile.",
+        ],
+        [
+          "Bringing the airframe back",
+          "Reusability made recovery part of the design. The onboard altimeter tracked altitude and guided parachute deployment. That gave the rocket a way to slow its descent and return with the airframe intact.",
+        ],
+      ],
+      youtube: "DgkGnjE7YaQ",
     },
     {
       id: "pokemon",
@@ -75,10 +110,18 @@ export const entries: Item[] = (
       view: [0.15, 0.65, 1.56],
       intro:
         "I turned roughly 30,000 Pokémon card and product records into a searchable collection. Collectors can filter the catalog, inspect individual products and add or remove items as their collection changes.",
-      detail:
-        "I built Foundry pipelines to clean inconsistent records and standardize product metadata. The dashboard uses that same data for conversational questions about collection trends. An AIP workflow considers a collector’s history and goals when recommending what to buy next.",
+      story: [
+        [
+          "Making the catalog searchable",
+          "The source records used inconsistent formats. I built Foundry pipelines to clean them, standardize the schema and organize the product metadata. A collector can filter the dashboard, open a product and add or remove it from their collection.",
+        ],
+        [
+          "Recommendations grounded in the collection",
+          "A collector looking to finish a set has a different goal from someone exploring a new one. My AIP workflow uses individual history and goals to suggest purchases. A conversational interface lets collectors ask questions about what they own and how their collection is changing.",
+        ],
+      ],
       stack: ["Palantir Foundry", "AIP", "LLMs"],
-      links: { "Watch the collection demo": "https://youtu.be/-mIkK2fCvDU" },
+      youtube: "-mIkK2fCvDU",
     },
     {
       id: "about",

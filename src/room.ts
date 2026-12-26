@@ -595,10 +595,15 @@ export function room(s: T.Scene) {
   sculpt(face,[[-.248,.024,.036,.109],[-.231,.091,.081,.078],[-.17,.155,.14,.048],[-.07,.192,.19,.018],[.025,.203,.207,0],[.126,.2,.213,-.011],[.2,.172,.168,-.02],[.26,.086,.105,-.02],[.273,0,0,0]],skin)
   // A swept hairline, with a single continuous dark silhouette around the ears.
   tuft(face,0,.094,-.081,.222,.211,.19,hair)
-  tuft(face,-.013,.241,.008,.226,.136,.201,hair).rotation.z=.24
-  tuft(face,-.048,.264,.126,.184,.093,.105,0x19181c).rotation.z=.49
-  tuft(face,.043,.305,.068,.164,.081,.126,hair).rotation.z=.48
-  tuft(face,.146,.199,.076,.092,.095,.116,hair).rotation.z=-.7
+  tuft(face,-.014,.247,-.021,.224,.146,.204,hair).rotation.z=.26
+  // Lift from the forehead, then sweep the tips back toward the crown.
+  tuft(face,.01,.303,.061,.215,.163,.157,hair).rotation.z=.22
+  for (let i=0;i<4;i++){
+    const u=i/3, lift=Math.sin(Math.PI*u)
+    const lock=tuft(face,-.141+.28*u,.27+.065*lift+.019*u,.082-.012*u,
+      .101,.12+.053*lift,.116,i%2 ? 0x16151a : hair)
+    lock.rotation.set(-.48,-.12,-.65+.42*u)
+  }
   tuft(face,0,-.061,.205,.023,.041,.024,0xe4a27d)
   for(const side of [-1,1]){
     tuft(face,side*.195,-.044,-.006,.036,.062,.035,skin)

@@ -23,8 +23,12 @@ export const entries: Item[] = (
       pos: [-0.59, 1.06, 3],
       view: [0.12, 1.42, 0.86],
       intro:
-        "I built Finance Hub to see where my money goes across bank accounts, credit cards, Venmo and cash. From my phone, I can track net worth, compare two months of spending and drill down from a category total to the purchases behind it.",
+        "Finance Hub brings my bank accounts, credit cards, Venmo and cash into one mobile dashboard. I can track net worth, compare spending and trace a change back to individual purchases. When I want to know why spending went up, I ask WALL-Et, the built-in AI assistant.",
       story: [
+        [
+          "How WALL-Et learns from my input",
+          "WALL-Et calls Gemini to interpret questions like “How much of this month’s increase came from my trip?” It compares spending with and without the purchases I grouped for that trip. Finance Hub also learns from my corrections. When I save a rule for a merchant, it uses that rule to categorize future purchases.",
+        ],
         [
           "Keeping the numbers accurate",
           "Tiller syncs balances and transactions to Google Sheets. My Apps Script workflow has processed thousands of transactions. It checks for duplicates and flags possible transfers so a credit card payment doesn’t count as a second purchase. I can review uncertain matches and correct categories in bulk.",
@@ -32,10 +36,6 @@ export const entries: Item[] = (
         [
           "From a receipt to individual purchases",
           "A single store visit might include groceries and cleaning supplies. I upload the PDF from my phone, and Finance Hub matches it to a transaction by merchant, date and amount. It assigns each item to a category, distributes the tax and checks that the items add up to the bill.",
-        ],
-        [
-          "Asking WALL-Et about spending",
-          "WALL-Et is the AI assistant I built into Finance Hub. Gemini helps categorize purchases and interpret questions like “How much more did I spend this month, and how much of that was my trip?” WALL-Et compares both months with and without the purchases I grouped for the trip, so I can see whether my everyday spending changed.",
         ],
       ],
       stack: ["JavaScript", "Apps Script", "Sheets", "Gemini"],
@@ -68,19 +68,19 @@ export const entries: Item[] = (
       pos: [-3, 1.21, 0.84],
       view: [0.2, 1.55, 1.69],
       intro:
-        "For our senior design project at the University of Illinois, we built two physical chessboards for people playing miles apart. Players move real pieces, follow the same game over separate Wi-Fi networks and exchange messages. If a board loses power, it can rejoin with the position and turn intact.",
+        "We built two physical chessboards that let friends play and exchange messages from different locations. Each player uses real pieces on their own board. The boards share moves over Wi-Fi, and a player who loses power can rejoin the game with the position and turn intact.",
       story: [
         [
-          "How the board recognizes a capture",
-          "A capture involves lifting two pieces and putting one back. I designed a state machine that interprets those events as a single move. Across both boards, 128 Hall-effect sensors detect magnets in the pieces. Polarity distinguishes white from black, and analog-to-digital converters turn sensor readings into values the ESP32 controllers can process.",
+          "Reading a move",
+          "For our senior design project at the University of Illinois, I built the logic that turns a sequence of lifts and placements into a move. Across the two boards, 128 Hall-effect sensors detect magnets in the pieces. Magnetic polarity tells the system which color occupies each square.",
         ],
         [
-          "Remote play and solo practice",
-          "The boards exchange moves through a REST API in under 700 milliseconds. For solo practice, players can face Stockfish on the same physical board or request a hint to explore a position.",
+          "Keeping both boards in sync",
+          "The ESP32 controllers exchange moves through a REST API in under 700 milliseconds. Both boards stay in sync through pawn promotion and en passant. In en passant, the system has to remove a captured pawn from a square the attacking pawn never lands on.",
         ],
         [
-          "Demo highlights",
-          "Watch en passant at 1:16. At 1:27, a board reconnects after losing power with its position and turn intact. Both boards show a pawn promotion at 1:46, and Stockfish finds a mating move at 2:07.",
+          "Practicing with Stockfish",
+          "Players can face Stockfish on the physical board or ask for a hint during a game. The demo shows how the engine can spot a checkmate and suggest the winning move.",
         ],
       ],
       stack: ["ESP32", "AWS", "REST", "Stockfish"],

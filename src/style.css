@@ -314,3 +314,10 @@ dialog:has(.cv) h1 {margin:0 0 16px}
 .cv > a:first-of-type {font-size:14px;padding:6px 0}
 .cv > a:last-child {margin-top:-4px}
 .cv img {border-radius:5px}
+.cv .cv-primary {font-weight:600;color:#fff4dc;line-height:1.32;text-wrap:balance}
+.cv .cv-secondary {display:block;color:#d6c9ba;font-size:15px;line-height:1.35;margin-top:2px}
+.cv dl {display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;margin:8px 0 0;font-size:15px;line-height:1.35}
+.cv dt {color:#efbf83;font-weight:500}
+.cv dd {margin:0}
+.cv dd .cv-secondary {font-size:14px}
+.cv > div + div {border-top:1px solid #ffffff20;padding-top:10px}

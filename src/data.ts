@@ -5,6 +5,7 @@ type Item = {
   pos: [number, number, number];
   view: [number, number, number];
   intro: string;
+  profile?: { role: string; employer: string; university: string; major: string; minor: string; focus: string };
   detail?: string;
   story?: [string, string][];
   youtube?: string;
@@ -134,13 +135,14 @@ export const entries: Item[] = (
       pos: [-1.17, 3.41, -3.32],
       view: [-0.58, 0.05, 2.57],
       intro: "Forward Deployed Software Engineer at Palantir Technologies",
-      story: [
-        [
-          "Current role", "Forward Deployed Software Engineer at Palantir Technologies"], [
-          "Education",
-          "B.S. in Computer Engineering, University of Illinois Urbana-Champaign\nMinor in Materials Science, focused on nanotechnology and electronics",
-        ],
-      ],
+      profile: {
+        role: "Forward Deployed Software Engineer",
+        employer: "Palantir Technologies",
+        university: "University of Illinois Urbana-Champaign",
+        major: "Computer Engineering (B.S.)",
+        minor: "Materials Science",
+        focus: "Nanotechnology and electronics",
+      },
     },
     {
       id: "contact",

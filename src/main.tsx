@@ -87,9 +87,24 @@ function App() {
             <h1 id="title">{id === "resume" ? p.object : p.title}</h1>
             {id !== "resume" && <p>{p.intro}</p>}
             {id === "halflife" && <iframe title="Interactive HalfLife caffeine tracker" style={{display:"block",width:"100%",maxWidth:410,height:"min(72dvh,760px)",margin:"1rem auto",borderRadius:18}} src="https://dangul960.github.io/CaffeineTracker/" />}
-            {id === "resume" && (
+            {id === "resume" && p.profile && (
               <section className="cv">
-                {p.story?.map(([title,body])=><div key={title}><h3>{title}</h3><p>{body}</p></div>)}<h3>Résumé</h3>
+                <div>
+                  <h3>Current role</h3>
+                  <p className="cv-primary">{p.profile.role}</p>
+                  <p className="cv-secondary">{p.profile.employer}</p>
+                </div>
+                <div>
+                  <h3>Education</h3>
+                  <p className="cv-primary">{p.profile.university}</p>
+                  <dl>
+                    <dt>Major</dt><dd>{p.profile.major}</dd>
+                    <dt>Minor</dt><dd>{p.profile.minor}
+                      <span className="cv-secondary">Focus on {p.profile.focus.toLowerCase()}</span>
+                    </dd>
+                  </dl>
+                </div>
+                <h3>Résumé</h3>
                 <a
                   href="./Daniel-Guller-Resume.pdf"
                   target="_blank"

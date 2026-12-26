@@ -1,0 +1,6 @@
+# Adding work
+1. Review the actual recording, screenshots, diagrams or source privately. Record what each sequence demonstrates and confirm individual contributions and any metric before writing copy. Ask about unsupported facts.
+2. Remove identifying metadata, account details and credentials. Use synthetic financial demos. Confirm public release rights for all professional content. Never commit raw private originals.
+3. Put approved compressed files in public/media/PROJECT/. Add a row to src/data.ts before the shelf or edit an existing row. Order controls the directory. Use a unique URL-safe id, intro, optional detail, stack, links and media. Example media entry: {src:"./media/halflife/day.webp",alt:"Daily caffeine chart"}. Set video:true for an MP4 and include captions in the footage. Add approved résumé and LinkedIn URLs to links. A hidden flag omits navigation only. All bundled data is public.
+4. Set pos to the center in world coordinates and view to the camera offset. For a new volume on the shelf add a spine in room.ts and set its picking dimensions in camera.ts. Avoid overlapping markers. Adjust model and coordinates together.
+5. Check the directory, direct hash link, keyboard focus, image enlargement, playback, phone framing and link destinations. Remove pending copy when evidence is available.

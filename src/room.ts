@@ -595,21 +595,21 @@ export function room(s: T.Scene) {
   sculpt(face,[[-.248,.024,.036,.109],[-.231,.091,.081,.078],[-.17,.155,.14,.048],[-.07,.192,.19,.018],[.025,.203,.207,0],[.126,.2,.213,-.011],[.2,.172,.168,-.02],[.26,.086,.105,-.02],[.273,0,0,0]],skin)
   // A swept hairline, with a single continuous dark silhouette around the ears.
   tuft(face,0,.094,-.081,.222,.211,.19,hair)
-  tuft(face,-.014,.247,-.021,.224,.146,.204,hair).rotation.z=.26
-  // Lift from the forehead, then sweep the tips back toward the crown.
-  tuft(face,.01,.303,.061,.215,.163,.157,hair).rotation.z=.22
-  for (let i=0;i<4;i++){
-    const u=i/3, lift=Math.sin(Math.PI*u)
-    const lock=tuft(face,-.141+.28*u,.27+.065*lift+.019*u,.082-.012*u,
-      .101,.12+.053*lift,.116,i%2 ? 0x16151a : hair)
-    lock.rotation.set(-.48,-.12,-.65+.42*u)
+  // Close sides and short waves brushed up from the forehead.
+  tuft(face,0,.217,-.006,.226,.158,.209,hair)
+  for(let i=0;i<9;i++){
+    const x=(i-4)/4, arch=1-x*x
+    const curl=tuft(face,x*.183,.18+.152*arch+.018*Math.sin(i*2),
+      .08+.055*arch,.058,.081+.012*arch,.078,i%3===1?0x201b19:hair)
+    curl.rotation.set(-.55,.14*x,-.56+.22*Math.sin(i))
+    tuft(face,x*.17,.227+.113*arch,.015,.069,.076,.088,hair)
   }
   tuft(face,0,-.061,.205,.023,.041,.024,0xe4a27d)
   for(const side of [-1,1]){
     tuft(face,side*.195,-.044,-.006,.036,.062,.035,skin)
     tuft(face,side*.185,.076,.008,.034,.116,.095,hair)
-    stroke(face,[[side*.04,.042,.204],[side*.085,.053,.191],[side*.13,.042,.159]],.011,0x33211f)
-    stroke(face,[[side*.052,-.012,.201],[side*.084,-.019,.191],[side*.113,-.012,.173]],.008,0x301d19)
+    stroke(face,[[side*.031,.036,.206],[side*.081,.054,.194],[side*.143,.035,.151]],.015,0x221916)
+    stroke(face,[[side*.052,-.012,.201],[side*.084,-.004,.191],[side*.113,-.012,.173]],.008,0x301d19)
   }
   // Fade a short beard into the cheeks along the sculpted jaw.
   const jaw=face.children[0] as T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>
@@ -623,7 +623,12 @@ export function room(s: T.Scene) {
   }
   jaw.geometry.setAttribute("color",new T.Float32BufferAttribute(tint,3))
   jaw.material=new T.MeshStandardMaterial({vertexColors:true,roughness:.92})
-  stroke(face,[[-.055,-.123,.192],[0,-.137,.198],[.055,-.123,.192]],.007,0x8a463a)
+  tuft(face,0,-.127,.191,.074,.025,.009,0x602b21)
+  stroke(face,[[-.066,-.114,.193],[0,-.127,.201],[.066,-.114,.193]],.009,0xffedcf)
+  for(const side of [-1,1]){
+    tuft(face,side*.083,-.013,.192,.013,.013,.007,0x261913)
+    stroke(face,[[side*.008,-.097,.207],[side*.041,-.098,.201],[side*.069,-.11,.19]],.006,0x865b46)
+  }
   // The two wrists follow the pitcher and cup. Solve elbow positions from shoulder and wrist.
   const vec = T.Vector3,
     up = new vec(0, 1, 0);
@@ -709,7 +714,7 @@ export function room(s: T.Scene) {
     worker.position.x = 0.163 + 0.601 * register;
     worker.rotation.y = 0.42 * register + 0.12 * lift;
     worker.position.y = 0.009 * Math.sin(sec * 2.1);
-    face.rotation.x = 0.23 + 0.13 * lift + 0.035 * Math.cos(sec * 2);
+    face.rotation.x = 0.12 + 0.17 * lift + 0.035 * Math.cos(sec * 2);
     face.rotation.y = 0.24 * register + .23 * lift - .09 * Math.cos(sec * .8);
     jug.rotation.z = -1.06 * pour;
     jug.position.set(

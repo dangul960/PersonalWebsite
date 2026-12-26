@@ -30,7 +30,7 @@ export function room(s: T.Scene) {
     brass = 0xca8845,
     iron = 0x191b21,
     cream = 0xffe5ba,
-    olive = 0x596039;
+    navy = 0x284e82;
   type Finish = number | T.Texture | T.Material;
   const mats = new Map<Finish, T.Material>();
   function mesh(
@@ -146,7 +146,7 @@ export function room(s: T.Scene) {
   }
   function sign(lines: string[], paper = false) {
     return paint((c) => {
-      c.fillStyle = paper ? "#fff4de" : "#142c2c";
+      c.fillStyle = paper ? "#fff4de" : "#142945";
       c.fillRect(0, 0, 1024, 1024);
       c.strokeStyle = c.fillStyle = paper ? "#37231c" : "#ffdfa1";
       c.lineWidth = 5;
@@ -162,7 +162,7 @@ export function room(s: T.Scene) {
   s.background = new T.Color(0x112647);
   for (let i = 0; i < 25; i++)
     box(0.85, -0.06, i * 0.44 - 3.5, 11.95, 0.11, 0.434, oak);
-  box(1.72, 2.9, -3.65, 10.04, 6, 0.22, 0x442d2f);
+  box(1.72, 2.9, -3.65, 10.04, 6, 0.22, 0x0e1c32);
   for (let j = 0; j < 22; j++)
     for (let i = 0; i < 21; i++)
       box(
@@ -172,7 +172,7 @@ export function room(s: T.Scene) {
         0.668,
         0.25,
         0.09,
-        [0x904939, 0x754039, 0x814433, 0x9d5843][Math.floor(rand() * 4)],
+        [0x2a4465, 0x213958, 0x263f62, 0x314e72][Math.floor(rand() * 4)],
         0.014,
       );
   // The street sits beyond the glass so lamps and windows move at different rates.
@@ -292,8 +292,8 @@ export function room(s: T.Scene) {
   );
   s.add(rainfall);
   // Ceiling, window ledges and the paneled return wall close the edges of the set.
-  box(0.87, 5.52, 2.45, 12, 0.2, 12, 0x372324);
-  box(6.76, 2.7, 2.42, 0.18, 5.6, 12, 0x384333);
+  box(0.87, 5.52, 2.45, 12, 0.2, 12, 0x14223a);
+  box(6.76, 2.7, 2.42, 0.18, 5.6, 12, 0x1b365c);
   for (let i = 0; i < 14; i++) {
     box(6.62, 2.7, -3.4 + i * 0.87, 0.09, 5.4, 0.056, dark);
     box(0.86, 5.34, -3.4 + i * 0.87, 11.94, 0.17, 0.13, dark);
@@ -343,7 +343,7 @@ export function room(s: T.Scene) {
         w / 4 - 0.018,
         0.27,
         1.04,
-        olive,
+        navy,
         0.115,
       );
     for (let i = 0; i < 10; i++)
@@ -354,7 +354,7 @@ export function room(s: T.Scene) {
         w / 10,
         0.99,
         0.32,
-        olive,
+        navy,
         0.082,
       ).rotation.x = -0.15;
   }
@@ -476,7 +476,7 @@ export function room(s: T.Scene) {
         0.379,
         0.215,
         0.044,
-        [0x315049, 0x455e50, 0x40574e][(i + 2 * j) % 3],
+        [0x183563, 0x244979, 0x203f6c][(i + 2 * j) % 3],
         0.012,
       );
   box(1.86, 2.283, -3.35, 5.06, 0.065, 0.22, oak);
@@ -496,7 +496,7 @@ export function room(s: T.Scene) {
       1.49,
       new T.MeshBasicMaterial({map:paint(c=>{
         c.scale(1,2.17/1.49)
-        c.fillStyle="#153330"; c.fillRect(0,0,1024,704)
+        c.fillStyle="#102440"; c.fillRect(0,0,1024,704)
         c.strokeStyle="#c99d62"; c.lineWidth=5; c.strokeRect(21,21,982,662)
         c.textAlign="center"; c.fillStyle="#ffedca"; c.font="italic 89px Georgia"
         c.fillText("Homebrewed Java",512,136)
@@ -535,7 +535,7 @@ export function room(s: T.Scene) {
   const black = 0x14141a,
     skin = 0xf1b58e,
     hair = 0x100f15;
-  box(-1.19, 1.83, -1.51, 1.27, 0.79, 0.68, 0x35524d, 0.09);
+  box(-1.19, 1.83, -1.51, 1.27, 0.79, 0.68, 0x254974, 0.09);
   box(-1.19, 1.764, -1.153, 1.12, 0.485, 0.085, iron, 0.034);
   box(-1.19, 2.105, -1.14, 1.22, 0.043, 0.042, brass);
   box(-1.19, 1.479, -1.131, 1.22, 0.073, 0.302, silver, 0.024);
@@ -553,14 +553,14 @@ export function room(s: T.Scene) {
   s.add(display);display.position.set(1.36,1.96,-1.5);display.rotation.x=-.14
   const total=paint(c=>{
     c.scale(1,.72/.50)
-    c.fillStyle="#132527";c.fillRect(0,0,1024,712)
+    c.fillStyle="#0b1d36";c.fillRect(0,0,1024,712)
     c.textAlign="center";c.fillStyle="#f2cc8c";c.font="italic 154px Georgia"
     c.fillText("Homebrewed",512,315)
     c.font="italic 232px Georgia";c.fillText("Java",512,555)
   })
   display.add(box(0,0,0,.82,.60,.095,black,.045),
     mesh(new T.PlaneGeometry(.72,.50),0,0,.049,new T.MeshBasicMaterial({map:total})),
-    box(0,0,-.056,.73,.51,.024,0x38494c,.012))
+    box(0,0,-.056,.73,.51,.024,0x263751,.012))
   const taskLight = new T.PointLight(0xffd5a0, 3.8, 3.6);
   taskLight.position.set(-0.16, 3.64, -1.26);
   s.add(taskLight);
@@ -569,7 +569,7 @@ export function room(s: T.Scene) {
   s.add(worker);
   worker.add(face);
   worker.position.set(0.18, 0, -2.42);
-  const shoulders = 0x201f24, linen=0x42554c, leather=0x975335
+  const shoulders = 0x201f24, linen=0x274367, leather=0x975335
   // Elliptical cross sections from hem to collar and chin to crown.
   function sculpt(parent:T.Group, rows:number[][], finish:Finish){
     const points:number[]=[],indices:number[]=[]
@@ -586,7 +586,7 @@ export function room(s: T.Scene) {
   }
   sculpt(worker,[[1.27,.33,.22,0],[1.79,.327,.219,0],[2.14,.418,.248,0],[2.29,.465,.215,0],[2.36,.395,.19,0],[2.45,.15,.14,0],[2.45,0,0,0]],black)
   worker.add(cyl(0,2.476,.012,.113,.236,skin,.139),cyl(0,2.44,0,.153,.078,shoulders,.176))
-  worker.add(box(0,1.806,.23,.54,.825,.059,linen,.029),box(0,2.017,.264,.286,.126,.013,0x35493f,.006))
+  worker.add(box(0,1.806,.23,.54,.825,.059,linen,.029),box(0,2.017,.264,.286,.126,.013,0x1e354e,.006))
   for(const side of [-1,1]){
     stroke(worker,[[side*.196,2.182,.258],[side*.222,2.31,.211],[side*.215,2.45,0],[side*.194,2.35,-.143]],.027,leather)
     tuft(worker,side*.196,2.18,.283,.019,.019,.009,brass)
@@ -798,7 +798,7 @@ export function room(s: T.Scene) {
   ]) {
     cyl(x, y + 1.56, z, 0.017, 3, iron);
     cyl(x, y + 0.24, z, 0.098, 0.26, brass);
-    cyl(x, y, z, 0.13, 0.36, 0x35403a, 0.47);
+    cyl(x, y, z, 0.13, 0.36, 0x142844, 0.47);
     cyl(x, y - 0.18, z, 0.476, 0.047, brass);
     oval(x, y - 0.202, z, 0.438, 0.079, 0.438, bulb);
     haze(x, y - 0.31, z, 2.2, 0xffa243, 0.44);
@@ -922,7 +922,7 @@ export function room(s: T.Scene) {
   for (let x of [-1.2, 0.33, 1.91, 3.51, 4.96]) {
     cyl(x, 0.58, -0.45, 0.049, 1.12, iron);
     cyl(x, 0.04, -0.45, 0.24, 0.066, iron);
-    cyl(x, 1.1, -0.45, 0.309, 0.146, olive);
+    cyl(x, 1.1, -0.45, 0.309, 0.146, navy);
     cyl(x, 0.51, -0.45, 0.19, 0.031, brass);
   }
   shade(-3, 1.084, 0.84, 2, 1.4);
@@ -938,7 +938,7 @@ export function room(s: T.Scene) {
     for (let j = 0; j < 6; j++) {
       let x = 5.14 + j * 0.29,
         y = 2.26 + i * 0.72;
-      cyl(x, y, -3.06, 0.124, 0.41, j % 2 ? olive : dark);
+      cyl(x, y, -3.06, 0.124, 0.41, j % 2 ? navy : dark);
       cyl(x, y + 0.218, -3.06, 0.13, 0.05, brass);
       box(x, y, -2.94, 0.122, 0.141, 0.01, cream);
     }
@@ -1058,16 +1058,16 @@ export function room(s: T.Scene) {
   seat.position.copy(cat.position);
   seat.rotation.y = cat.rotation.y;
   seat.add(
-    box(0, -0.175, 0, 1.85, 0.35, 1.5, olive, 0.165),
-    box(0, 0.134, -0.675, 1.91, 1.28, 0.32, olive, 0.15),
+    box(0, -0.175, 0, 1.85, 0.35, 1.5, navy, 0.165),
+    box(0, 0.134, -0.675, 1.91, 1.28, 0.32, navy, 0.15),
   );
   for (let a of [-1, 1]) {
-    seat.add(box(a * 0.92, -0.03, 0, 0.23, 0.61, 1.53, olive, 0.108));
+    seat.add(box(a * 0.92, -0.03, 0, 0.23, 0.61, 1.53, navy, 0.108));
     for (let z of [-0.52, 0.52])
       seat.add(cyl(a * 0.74, -0.654, z, 0.083, 0.72, dark, 0.064));
   }
   for (let i = -2; i <= 2; i++)
-    seat.add(oval(0.313 * i, 0.48, -0.516, 0.034, 0.034, 0.02, 0x353c24));
+    seat.add(oval(0.313 * i, 0.48, -0.516, 0.034, 0.034, 0.02, 0x122949));
   shade(4.15, 1.018, 1.94, 1.94, 1.47);
   shade(4.15, 0.006, 1.94, 3.6, 2.5);
   plant(5.52, 0, -.015, 1.65, .78);

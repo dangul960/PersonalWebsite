@@ -1,6 +1,6 @@
 body {
   margin: 0;
-  background: #16171b;
+  background: #091427;
   color: #fff4dc;
   font: 16px/1.55 system-ui;
   overflow: hidden;
@@ -25,7 +25,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(#100f14eb, transparent);
+  background: linear-gradient(#08142aeb, transparent);
   padding: 23px 4% 64px;
 }
 header > a {
@@ -51,7 +51,7 @@ footer {
   text-align: center;
   font-size: 14px;
   padding: 46px 0 24px;
-  background: linear-gradient(transparent, #100e13ee);
+  background: linear-gradient(transparent, #081326ee);
 }
 .pin {
   position: fixed;
@@ -88,7 +88,7 @@ footer {
   display: none;
   position: absolute;
   bottom: 48px;
-  background: #211b19ef;
+  background: #102541ef;
   padding: 7px 16px;
   border-radius: 9px;
   white-space: nowrap;
@@ -101,7 +101,7 @@ footer {
 dialog {
   margin: auto 3vw auto auto;
   color: inherit;
-  background: #201d1afa;
+  background: #101f36fa;
   border: 1px solid #ffddac42;
   border-radius: 20px;
   width: 35vw;
@@ -112,7 +112,7 @@ dialog[open] {
   animation: enter 1s both;
 }
 dialog::backdrop {
-  background: #110c081a;
+  background: #050e201a;
 }
 dialog > div {
   padding: 32px;
@@ -241,7 +241,7 @@ dialog button {
   position: sticky;
   top: 8px;
   z-index: 2;
-  background: #201d1a;
+  background: #101f36;
   border-radius: 12px;
 }
 dialog h2 {
@@ -259,7 +259,7 @@ iframe {
   display: block;
   border: none;
   border-radius: 12px;
-  background: #100f0e;
+  background: #071225;
   width: 100%;
   aspect-ratio: 16/9;
   min-height: 200px;

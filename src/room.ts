@@ -623,11 +623,9 @@ export function room(s: T.Scene) {
   }
   jaw.geometry.setAttribute("color",new T.Float32BufferAttribute(tint,3))
   jaw.material=new T.MeshStandardMaterial({vertexColors:true,roughness:.92})
-  tuft(face,0,-.127,.191,.074,.025,.009,0x602b21)
-  stroke(face,[[-.066,-.114,.193],[0,-.127,.201],[.066,-.114,.193]],.009,0xffedcf)
+  stroke(face,[[-.052,-.122,.189],[-.023,-.13,.196],[.009,-.131,.197],[.036,-.127,.194],[.054,-.119,.189]],.006,0x874d40)
   for(const side of [-1,1]){
     tuft(face,side*.083,-.013,.192,.013,.013,.007,0x261913)
-    stroke(face,[[side*.008,-.097,.207],[side*.041,-.098,.201],[side*.069,-.11,.19]],.006,0x865b46)
   }
   // The two wrists follow the pitcher and cup. Solve elbow positions from shoulder and wrist.
   const vec = T.Vector3,

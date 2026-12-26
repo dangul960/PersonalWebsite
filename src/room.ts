@@ -610,8 +610,8 @@ export function room(s: T.Scene) {
   for(const side of [-1,1]){
     tuft(face,side*.195,-.044,-.006,.036,.062,.035,skin)
     tuft(face,side*.185,.076,.008,.024,.105,.082,hair)
-    stroke(face,[[side*.03,.050,.205],[side*.086,.062,.19],[side*.115,.060,.17]],.0136,0x2a1b17)
-    stroke(face,[[side*.11,.060,.174],[side*.132,.054,.157],[side*.147,.044,.142]],.0087,0x2a1b17)
+    stroke(face,[[side*.03,.050,.205],[side*.086,.062,.19],[side*.115,.060,.17]],.0136,0x191314)
+    stroke(face,[[side*.11,.060,.174],[side*.132,.054,.157],[side*.147,.044,.142]],.0087,0x191314)
     const eye=new T.Group()
     face.add(eye)
     eye.position.set(side*.085,.006,.19)

@@ -23,7 +23,7 @@ export const entries: Item[] = (
       pos: [-0.59, 1.06, 3],
       view: [0.12, 1.42, 0.86],
       intro:
-        "Finance Hub brings my bank accounts, credit cards, Venmo and cash into one mobile dashboard. I can track net worth, compare spending and trace a change back to individual purchases. When I want to know why spending went up, I ask WALL-Et, the built-in AI assistant.",
+        "Finance Hub brings my bank accounts, credit cards, Venmo and cash into one mobile dashboard. I can track net worth, compare spending and trace a change back to individual purchases. WALL-Et, my personal AI assistant, helps me understand what drove those changes by answering questions about my spending.",
       story: [
         [
           "How WALL-Et learns from my input",

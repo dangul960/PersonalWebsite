@@ -161,8 +161,8 @@ export function room(s: T.Scene) {
   // Street and masonry
   s.background = new T.Color(0x112647);
   for (let i = 0; i < 25; i++)
-    box(0, -0.06, i * 0.44 - 3.5, 13, 0.11, 0.434, oak);
-  box(0, 2.9, -3.65, 22, 6, 0.22, 0x442d2f);
+    box(0.85, -0.06, i * 0.44 - 3.5, 11.95, 0.11, 0.434, oak);
+  box(1.72, 2.9, -3.65, 10.04, 6, 0.22, 0x442d2f);
   for (let j = 0; j < 22; j++)
     for (let i = 0; i < 21; i++)
       box(
@@ -175,56 +175,141 @@ export function room(s: T.Scene) {
         [0x904939, 0x754039, 0x814433, 0x9d5843][Math.floor(rand() * 4)],
         0.014,
       );
-  box(-4.38, 2.8, -3.46, 3.05, 5.6, 0.22, iron).visible = false;
-  const night = paint((c) => {
-    c.fillStyle = "#132c54";
-    c.fillRect(0, 0, 1024, 1024);
-    for (let i = 0; i < 9; i++) {
-      let x = i * 124,
-        y = rand() * 210;
-      c.fillStyle = i % 2 ? "#101f38" : "#192845";
-      c.fillRect(x, y, 120, 800);
-      for (let k = 0; k < 5; k++)
-        for (let j = 0; j < 3; j++) {
-          c.fillStyle = rand() < 0.24 ? "#e6ac68" : "#254267";
-          c.fillRect(x + 12 + j * 36, y + 45 + k * 104, 19, 48);
-        }
-    }
-    c.fillStyle = "#223d59";
-    c.fillRect(0, 776, 1024, 248);
-    for (let x of [163, 551, 828]) {
-      c.fillStyle = "#111c34";
-      c.fillRect(x, 468, 10, 335);
-      c.shadowBlur = 55;
-      c.shadowColor = "#ffb152";
-      c.fillStyle = "#ffdb93";
-      c.fillRect(x - 9, 443, 28, 45);
-      for (let j = 0; j < 55; j++) {
-        c.fillStyle = "#ffc38258";
-        c.fillRect(x - 26 + rand() * 45, 804 + rand() * 220, rand() * 44, 2);
+  // The street sits beyond the glass so lamps and windows move at different rates.
+  const blue = flat(0x101c32),
+    roof = flat(0x10182a),
+    sill = flat(0x304362);
+  const panes = [
+    0x30456b, 0x162843, 0x253859, 0x536c91, 0xd39964, 0xffcb87,
+  ].map(flat);
+  box(-9, -0.14, -5, 25, 0.2, 32, flat(0x1b3251));
+  function townhouse(x: number, z: number, side: boolean) {
+    const face = (
+      u: number,
+      y: number,
+      d: number,
+      w: number,
+      h: number,
+      b: number,
+      f: Finish,
+    ) =>
+      side
+        ? box(x + d, y, z + u, b, h, w, f)
+        : box(x + u, y, z + d, w, h, b, f);
+    face(0, 4, 0, 3.96, 9, 0.48, rand() > 0.5 ? blue : flat(0x1d2c48));
+    for (let k = 0; k < 4; k++) {
+      const y = 1.27 + k * 2.1;
+      face(0, y + 0.91, 0.3, 4, 0.078, 0.23, roof);
+      for (let u of [-1.24, 0, 1.24]) {
+        face(u, y, 0.29, 0.9, 1.5, 0.08, roof);
+        const glass =
+          panes[
+            rand() < 0.28 ? 4 + Math.floor(rand() * 2) : Math.floor(rand() * 4)
+          ];
+        face(u, y, 0.35, 0.72, 1.31, 0.04, glass);
+        face(u, y + 0.26, 0.39, 0.79, 0.052, 0.04, blue);
+        face(u, y, 0.39, 0.045, 1.33, 0.04, blue);
+        face(u, y - 0.76, 0.39, 1.02, 0.085, 0.3, sill);
+        if (glass === panes[5])
+          face(u, y + 0.48, 0.41, 0.73, 0.39, 0.04, panes[4]);
       }
-      c.shadowBlur = 0;
     }
-    for (let i = 0; i < 2600; i++) {
-      c.fillStyle = "#b5deff46";
-      c.fillRect(
-        rand() * 1024,
-        rand() * 1024,
-        1 + rand() * 2,
-        rand() ** 5 * 26 + 2,
-      );
+    face(0, 2.14, 0.66, 3.85, 0.12, 0.91, blue).rotation[side ? "z" : "x"] =
+      side ? -0.25 : 0.25;
+  }
+  for (let i = 0; i < 6; i++) townhouse(-11, -12 + 4 * i, true);
+  for (let i = 0; i < 5; i++) townhouse(-9 + i * 4, -13, false);
+  const reflections = paint((c) => {
+    for (let i = 0; i < 1600; i++) {
+      c.fillStyle = "rgba(255,186,103," + rand() * 0.38 + ")";
+      const y = rand() * 1024,
+        w = rand() * Math.max(0, 490 - y * 0.44);
+      c.fillRect(512 - w * 0.5 + (rand() - 0.5) * 170, y, w, 1 + rand() * 5);
     }
   });
-  const street = new T.MeshBasicMaterial({ map: night });
-  box(-4.86, 2.74, -3.39, 3.16, 5.5, 0.04, street);
-  box(-5.15, 2.74, 1.1, 0.04, 5.5, 9, street);
-  for (let i = 0; i < 7; i++)
+  for (const [x, z] of [
+    [-6.2, 2.3],
+    [-6.7, -2.35],
+    [-6.31, -6.28],
+    [-4.25, -9.1],
+  ]) {
+    cyl(x, 1.39, z, 0.045, 2.9, roof, 0.087);
+    cyl(x, 0.28, z, 0.12, 0.67, roof, 0.17);
+    cyl(x, 2.92, z, 0.161, 0.46, bulb, 0.107);
+    cyl(x, 3.24, z, 0.026, 0.21, roof, 0.224);
+    cyl(x, 2.69, z, 0.16, 0.073, roof);
+    haze(x, 2.91, z, 2.55, 0xffac57, 0.72);
+    haze(x, 2.91, z, 0.9, 0xffffc7, 0.64);
+    mesh(
+      new T.PlaneGeometry(2.2, 5.5),
+      x,
+      -0.025,
+      z + 2,
+      new T.MeshBasicMaterial({
+        map: reflections,
+        transparent: true,
+        depthWrite: false,
+      }),
+    ).rotation.x = -Math.PI / 2;
+  }
+  const rainMap = paint((c) => {
+    for (let i = 0; i < 1550; i++) {
+      let x = rand() * 1024,
+        y = rand() * 1024;
+      c.fillStyle = "rgba(185,215,255," + (0.08 + rand() * 0.26) + ")";
+      c.fillRect(x, y, 1.2 + rand(), rand() ** 8 * 40 + 2);
+    }
+  });
+  rainMap.wrapT = T.RepeatWrapping;
+  const glass = new T.MeshBasicMaterial({
+    map: rainMap,
+    transparent: true,
+    depthWrite: false,
+    opacity: 0.66,
+    side: T.DoubleSide,
+  });
+  mesh(new T.PlaneGeometry(1.85, 5.75), -4.21, 2.74, -3.38, glass);
+  mesh(new T.PlaneGeometry(12, 5.75), -5.13, 2.74, 2.5, glass).rotation.y =
+    Math.PI / 2;
+  const drops = new Float32Array(420 * 6);
+  for (let i = 0; i < drops.length; i += 6) {
+    const x = -5.3 - rand() * 4,
+      y = rand() * 6,
+      z = -10 + rand() * 17;
+    drops.set([x, y, z, x + 0.013, y - 0.11 - rand() * 0.13, z], i);
+  }
+  const rainfall = new T.LineSegments(
+    new T.BufferGeometry().setAttribute(
+      "position",
+      new T.BufferAttribute(drops, 3),
+    ),
+    new T.LineBasicMaterial({
+      color: 0xb7dfff,
+      transparent: true,
+      opacity: 0.32,
+      depthWrite: false,
+    }),
+  );
+  s.add(rainfall);
+  // Ceiling, window ledges and the paneled return wall close the edges of the set.
+  box(0.87, 5.52, 2.45, 12, 0.2, 12, 0x372324);
+  box(6.76, 2.7, 2.42, 0.18, 5.6, 12, 0x384333);
+  for (let i = 0; i < 14; i++) {
+    box(6.62, 2.7, -3.4 + i * 0.87, 0.09, 5.4, 0.056, dark);
+    box(0.86, 5.34, -3.4 + i * 0.87, 11.94, 0.17, 0.13, dark);
+  }
+  for (let y of [0.12, 1.25, 4.55]) box(6.58, y, 2.42, 0.16, 0.13, 12, oak);
+  box(-5.07, 0.46, 2.43, 0.18, 0.96, 12, dark);
+  box(-5, 0.975, 2.43, 0.42, 0.085, 12, oak);
+  box(-4.17, 0.46, -3.31, 1.88, 0.96, 0.17, dark);
+  box(-4.17, 0.975, -3.23, 1.88, 0.085, 0.42, oak);
+  for (let i = 0; i < 9; i++)
     box(-5.05, 2.7, -3.23 + i * 1.42, 0.16, 5.6, 0.12, iron);
   for (let i = 0; i < 3; i++)
     box(-4.98 + i * 0.84, 2.7, -3.27, 0.11, 5.6, 0.16, iron);
   for (let y of [0.95, 3.74, 4.02]) {
     box(-4.18, y, -3.22, 1.94, 0.09, 0.14, iron);
-    box(-5, y, 1, 0.18, 0.09, 8.5, iron);
+    box(-5, y, 2.43, 0.18, 0.09, 12, iron);
   }
   function plant(x: number, y: number, z: number, k: number) {
     cyl(x, y + 0.21 * k, z, 0.25 * k, 0.42 * k, 0xb35f39, 0.18 * k);
@@ -247,7 +332,7 @@ export function room(s: T.Scene) {
     }
   }
   plant(-4.24, 0, -2, 1.76);
-  plant(-4.38, 0, 3.12, 1.9);
+  plant(-4.51, 0, 2.29, 1.18);
   function bench(x: number, z: number, w: number) {
     box(x, 0.34, z, w, 0.58, 1.06, dark, 0.05);
     for (let i = 0; i < 4; i++)
@@ -596,8 +681,225 @@ export function room(s: T.Scene) {
       box(x, y, -2.94, 0.122, 0.141, 0.01, cream);
     }
   }
-  plant(4.67, 0, 2.55, 1.8);
-  plant(-3.66, 0, 3.9, 1.7);
+  // A curled ginger cat on the reading chair. Keep moving parts out of the static batch.
+  const cat = new T.Group(),
+    head = new T.Group();
+  s.add(cat);
+  cat.position.set(4.58, 1.01, 3.13);
+  cat.rotation.y = -0.42;
+  cat.add(head);
+  head.position.set(-0.32, 0.234, 0.196);
+  head.rotation.z = -0.16;
+  const fur = 0xda813e,
+    tabby = 0x8b421f,
+    bib = 0xffdfaf;
+  function tuft(
+    parent: T.Group,
+    x: number,
+    y: number,
+    z: number,
+    a: number,
+    b: number,
+    d: number,
+    f: Finish,
+  ) {
+    const part = oval(x, y, z, a, b, d, f);
+    parent.add(part);
+    return part;
+  }
+  function stroke(parent: T.Group, pts: number[][], width: number, f: Finish) {
+    const curve = new T.CatmullRomCurve3(
+      pts.map(([x, y, z]) => new T.Vector3(x, y, z)),
+    );
+    const m = mesh(new T.TubeGeometry(curve, 20, width, 8, false), 0, 0, 0, f);
+    parent.add(m);
+    return m;
+  }
+  const back = new T.Group();
+  cat.add(back);
+  tuft(back, 0.12, 0.25, -0.076, 0.57, 0.333, 0.417, fur);
+  for (let i = 0; i < 3; i++) {
+    const x = 0.08 + i * 0.133;
+    stroke(
+      back,
+      [
+        [x - 0.08, 0.484, -0.28],
+        [x, 0.58 - i * i * 0.006, -0.075],
+        [x + 0.062, 0.532 - i * i * 0.012, 0.12],
+        [x + 0.08, 0.46 - i * i * 0.012, 0.215],
+      ],
+      0.024,
+      tabby,
+    );
+  }
+  tuft(head, 0, 0, 0, 0.308, 0.246, 0.25, fur);
+  for (let a of [-1, 1]) {
+    const ear = new T.Group();
+    head.add(ear);
+    ear.position.set(0.192 * a, 0.219, 0);
+    ear.rotation.z = -a * 0.31;
+    const tip = mesh(new T.ConeGeometry(0.134, 0.292, 12), 0, 0, 0, fur);
+    tip.scale.z = 0.68;
+    ear.add(tip);
+    const inner = mesh(
+      new T.ConeGeometry(0.084, 0.192, 12),
+      0,
+      0.004,
+      0.045,
+      0xd58074,
+    );
+    inner.scale.z = 0.43;
+    ear.add(inner);
+    tuft(head, a * 0.067, -0.071, 0.228, 0.092, 0.069, 0.047, bib);
+    stroke(
+      head,
+      [
+        [a * 0.05, 0.02, 0.245],
+        [a * 0.112, 0.001, 0.236],
+        [a * 0.179, 0.035, 0.203],
+      ],
+      0.011,
+      0x341e21,
+    );
+    tuft(cat, -0.37 + a * 0.109, 0.065, 0.396, 0.128, 0.072, 0.129, bib);
+    for (let i = 0; i < 3; i++)
+      stroke(
+        head,
+        [
+          [a * 0.1, -0.068 - i * 0.018, 0.262],
+          [a * 0.22, -0.058 - i * 0.026, 0.26],
+          [a * 0.36, -0.04 - i * 0.045, 0.222],
+        ],
+        0.0028,
+        bib,
+      );
+  }
+  tuft(head, 0, -0.044, 0.277, 0.032, 0.022, 0.019, 0x763c37);
+  for (let i = -1; i <= 1; i++)
+    tuft(head, 0.064 * i, 0.165, 0.181, 0.017, 0.081, 0.017, tabby).rotation.x =
+      -0.76;
+  stroke(
+    cat,
+    [
+      [0.53, 0.22, -0.12],
+      [0.636, 0.19, 0.17],
+      [0.49, 0.118, 0.394],
+      [0.207, 0.108, 0.475],
+      [-0.012, 0.12, 0.432],
+    ],
+    0.102,
+    fur,
+  );
+  const tail = tuft(cat, -0.05, 0.12, 0.43, 0.139, 0.104, 0.106, bib);
+  const seat = new T.Group();
+  s.add(seat);
+  seat.position.copy(cat.position);
+  seat.rotation.y = cat.rotation.y;
+  seat.add(
+    box(0, -0.175, 0, 1.85, 0.35, 1.5, olive, 0.165),
+    box(0, 0.134, -0.675, 1.91, 1.28, 0.32, olive, 0.15),
+  );
+  for (let a of [-1, 1]) {
+    seat.add(box(a * 0.92, -0.03, 0, 0.23, 0.61, 1.53, olive, 0.108));
+    for (let z of [-0.52, 0.52])
+      seat.add(cyl(a * 0.74, -0.654, z, 0.083, 0.72, dark, 0.064));
+  }
+  for (let i = -2; i <= 2; i++)
+    seat.add(oval(0.313 * i, 0.48, -0.516, 0.034, 0.034, 0.02, 0x353c24));
+  shade(4.58, 1.018, 3.13, 1.94, 1.47);
+  shade(4.58, 0.006, 3.13, 3.6, 2.5);
+  plant(5.95, 0, 0.18, 2.07);
+  cyl(5.62, 1.51, 2.1, 0.035, 2.99, brass);
+  cyl(5.62, 0.069, 2.1, 0.341, 0.12, dark);
+  cyl(
+    5.62,
+    2.93,
+    2.1,
+    0.31,
+    0.62,
+    new T.MeshStandardMaterial({ color: 0xe5984e, emissive: 0xae5a22 }),
+    0.474,
+  );
+  cyl(5.62, 2.62, 2.1, 0.477, 0.043, bulb);
+  const lamp = new T.PointLight(0xffbd74, 7, 5);
+  lamp.position.set(5.55, 2.49, 2.21);
+  s.add(lamp);
+  haze(5.62, 2.53, 2.1, 1.62, 0xffb862, 0.35);
+  // Occasional passing headlights and their reflection in the wet street.
+  const passing = new T.Group();
+  s.add(passing);
+  for (let dx of [-0.48, 0.48]) {
+    passing.add(
+      oval(dx, 0.58, 0.01, 0.14, 0.075, 0.067, flat(0xffdfb3)),
+      haze(dx, 0.58, 0, 1.36, 0xffdfbd, 0.87),
+    );
+    passing.add(
+      mesh(
+        new T.PlaneGeometry(1.31, 3.2),
+        dx,
+        -0.012,
+        1.48,
+        new T.MeshBasicMaterial({
+          map: reflections,
+          transparent: true,
+          depthWrite: false,
+          opacity: 0.84,
+        }),
+      ),
+    );
+    passing.children.at(-1)!.rotation.x = -Math.PI / 2;
+  }
+  passing.add(
+    box(0, 0.61, -1.49, 1.58, 0.54, 2.96, roof, 0.18),
+    box(0, 1, -1.75, 1.42, 0.48, 1.54, blue, 0.21),
+  );
+
+  plant(-4.56, 0, 4.02, 0.89);
+  // Brass clock above the reading chair, set to café time.
+  const clock = new T.Group();
+  s.add(clock);
+  clock.position.set(6.49, 3.35, 2.26);
+  clock.rotation.y = -Math.PI / 2;
+  for (const [radius, depth, f] of [
+    [0.79, 0, dark],
+    [0.742, 0.069, brass],
+    [0.69, 0.098, cream],
+  ]) {
+    const disk = cyl(0, 0, depth, radius, 0.086, f);
+    disk.rotation.x = Math.PI / 2;
+    clock.add(disk);
+  }
+  for (let i = 0; i < 60; i++) {
+    let angle = (i * Math.PI) / 30;
+    const tick = box(
+      0.588 * Math.sin(angle),
+      0.588 * Math.cos(angle),
+      0.148,
+      i % 5 ? 0.009 : 0.031,
+      i % 5 ? 0.046 : 0.117,
+      0.008,
+      iron,
+    );
+    tick.rotation.z = -angle;
+    clock.add(tick);
+  }
+  const hands = [0.33, 0.5, 0.55].map((length, i) => {
+    const pivot = new T.Group();
+    clock.add(pivot);
+    pivot.add(
+      box(
+        0,
+        length * 0.4,
+        0.16 + i * 0.014,
+        i === 2 ? 0.012 : 0.036,
+        length * 1.2,
+        0.014,
+        i === 2 ? 0xba301a : dark,
+      ),
+    );
+    return pivot;
+  });
+  clock.add(oval(0, 0, 0.204, 0.047, 0.047, 0.024, brass));
   // Batch static surfaces by finish
   for (const mat of mats.values()) {
     const list = s.children.filter(
@@ -613,12 +915,39 @@ export function room(s: T.Scene) {
     s.remove(...list);
     s.add(new T.Mesh(mergeGeometries(geo), mat));
   }
-  return (time: number) =>
+  return (time: number) => {
+    const sec = time * 0.001;
+    const seconds = 9 * 3600 + 38 * 60 + sec;
+    hands.forEach(
+      (hand, i) =>
+        (hand.rotation.z = (-Math.PI * 2 * seconds) / [43200, 3600, 60][i]),
+    );
+    rainMap.offset.y = sec * 0.025;
+    for (let i = 1; i < drops.length; i += 6) {
+      const y = 6 - ((sec * (2.6 + (i % 17) * 0.112) + i * 0.754) % 6);
+      drops[i] = y;
+      drops[i + 3] = y - 0.137;
+    }
+    rainfall.geometry.attributes.position.needsUpdate = true;
+    passing.position.set(-8.23, 0, -12 + ((sec + 2) % 26) * 2.75);
+    passing.visible = passing.position.z < 11;
+    const breath = Math.sin(sec * 1.69);
+    back.scale.y = 1 + 0.034 * breath;
+    head.position.y = 0.234 + 0.006 * breath;
+    head.rotation.z = -0.16 + 0.011 * breath;
+    tail.position.y =
+      0.12 +
+      0.042 *
+        Math.pow(Math.max(0, Math.cos(sec * 0.72)), 12) *
+        (0.5 + 0.5 * Math.sin(sec * 9));
+    lamp.intensity = 7 + 0.07 * Math.sin(sec * 1.38);
+
     steam.forEach((a, i) => {
       let t = (i / 12 + time * 0.00032) % 1;
       a.position.y = 1.4 + t * 0.68;
       a.position.x = 0.53 + Math.sin(t * 8 + time * 0.001) * 0.072;
-      a.material.opacity = 0.16 * (1 - t);
+      a.material.opacity = 0.25 * (1 - t);
       a.scale.setScalar(0.14 + t * 0.24);
     });
+  };
 }

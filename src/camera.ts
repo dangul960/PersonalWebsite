@@ -17,6 +17,7 @@ export function start(canvas: HTMLCanvasElement) {
     w = 0,
     h = 0,
     drag = 0,
+    pan = 0,
     anchor = 0,
     last = "",
     since = 0,
@@ -87,8 +88,15 @@ export function start(canvas: HTMLCanvasElement) {
   window.addEventListener("hashchange", () => (dirty = true));
   function frame(t: number) {
     requestAnimationFrame(frame);
-    if (!dirty && t - since > 1100 && (reduced.matches || t - prev < 32))
+    if (
+      !dirty &&
+      t - since > 1100 &&
+      (reduced.matches || t - prev < (pan === drag ? 32 : 15))
+    )
       return;
+    const dt = Math.min(0.1, (t - prev) / 1000);
+    pan = reduced.matches ? drag : T.MathUtils.damp(pan, drag, 16, dt);
+    if (Math.abs(pan - drag) < 0.0001) pan = drag;
     prev = t;
     dirty = false;
     if (w !== innerWidth || h !== innerHeight) {
@@ -109,16 +117,24 @@ export function start(canvas: HTMLCanvasElement) {
       at.copy(look);
       last = id;
     }
-    let focus = p
-      ? new v(...p.pos)
-      : new v(-drag * (mobile ? 6.2 : 1.3), 1.95, 0);
+    const narrow = w / h < 1.4;
+    const sweep = narrow ? (pan < 0 ? 6.84 : 7.12) : pan < 0 ? 3.52 : 2.78;
+    let focus = p ? new v(...p.pos) : new v(-pan * sweep, 1.95, 0);
     let dest = p
       ? focus.clone().add(new v(...p.view))
-      : new v(mobile ? -drag * 6.2 : drag * 3, 3.03, mobile ? 9.24 : 8.45);
+      : new v(
+          narrow ? -pan * (pan > 0 ? 3.55 : sweep) : pan * 1.35,
+          3.03,
+          narrow ? 9.24 : 8.45,
+        );
     c.clearViewOffset();
     let u = T.MathUtils.smootherstep(t - since, 0, 900);
     shift = T.MathUtils.lerp(startShift, p ? 1 : 0, u);
-    c.zoom = 1 - (mobile ? 0.32 : 0) * shift;
+    c.zoom = T.MathUtils.lerp(
+      T.MathUtils.clamp(c.aspect / 1.93, 1, 1.065),
+      mobile ? 0.68 : 1,
+      shift,
+    );
     c.setViewOffset(
       w,
       h,
@@ -139,7 +155,12 @@ export function start(canvas: HTMLCanvasElement) {
         el.style.left = x + "px";
         el.style.top = y + "px";
         el.style.visibility =
-          x < 21 || x > w - 21 || y < 65 || y > h - 54 ? "hidden" : "visible";
+          x < 21 ||
+          x > w - 21 ||
+          y < Math.min(65, h * 0.14) ||
+          y > h - Math.min(54, h * 0.1)
+            ? "hidden"
+            : "visible";
       }
     animate(reduced.matches ? 0 : t);
     r.render(s, c);

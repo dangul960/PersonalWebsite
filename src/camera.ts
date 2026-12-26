@@ -60,10 +60,9 @@ export function start(canvas: HTMLCanvasElement) {
   const sizes: Record<string, [number, number, number]> = {
     finance: [0.62, 0.09, 0.98],
     halflife: [0.72, 0.42, 0.67],
-    software: [1.16, 0.83, 0.66],
+    pokemon: [0.57, 0.56, 0.56],
     chess: [1.14, 0.28, 1.14],
-    rocket: [0.32, 1.32, 0.26],
-    shelf: [2.52, 1.65, 0.46],
+    rocket: [0.49, 1.85, 0.46],
     projects: [2.6, 1.66, 0.14],
     resume: [1.04, 1.35, 0.16],
     about: [0.68, 0.12, 0.83],
@@ -112,10 +111,10 @@ export function start(canvas: HTMLCanvasElement) {
     }
     let focus = p
       ? new v(...p.pos)
-      : new v(-drag * (mobile ? 6.2 : 1.3), 1.79, 0);
+      : new v(-drag * (mobile ? 6.2 : 1.3), 1.95, 0);
     let dest = p
       ? focus.clone().add(new v(...p.view))
-      : new v(mobile ? -drag * 6.2 : drag * 3, 4.34, mobile ? 9.24 : 8.45);
+      : new v(mobile ? -drag * 6.2 : drag * 3, 3.03, mobile ? 9.24 : 8.45);
     c.clearViewOffset();
     let u = T.MathUtils.smootherstep(t - since, 0, 900);
     shift = T.MathUtils.lerp(startShift, p ? 1 : 0, u);

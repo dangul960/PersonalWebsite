@@ -310,12 +310,67 @@ export function room(s: T.Scene) {
   }
   box(-1.94, 2.25, -3, 2.65, 0.115, 0.73, oak);
   plant(-2.76, 2.31, -3, 0.8);
-  cyl(-0.96, 2.85, -2.9, 0.108, 1, cream);
-  cyl(-0.96, 3.51, -2.9, 0.004, 0.33, 0xb73525, 0.11);
-  for (let y of [2.5, 3.14]) cyl(-0.96, y, -2.9, 0.11, 0.086, iron);
-  for (let i of [-1, 1])
-    box(-0.96 + i * 0.144, 2.5, -2.9, 0.09, 0.35, 0.04, 0xbf4025).rotation.z =
-      i * 0.33;
+  // Turned nose and swept, bevelled fins on a brass museum stand
+  const rx = -1.45,
+    rz = -2.9,
+    red = 0xa4231d,
+    silver = 0xc5c7c5;
+  cyl(rx, 2.35, rz, 0.335, 0.08, dark, 0.36);
+  cyl(rx, 2.397, rz, 0.313, 0.02, brass);
+  cyl(rx, 2.47, rz, 0.036, 0.16, iron);
+  cyl(rx, 2.56, rz, 0.056, 0.132, iron, 0.086);
+  cyl(rx, 3.102, rz, 0.096, 1.055, 0xfff7e4);
+  for (let [y, h, f] of [
+    [2.65, 0.14, red],
+    [2.755, 0.025, iron],
+    [3.28, 0.04, red],
+    [3.36, 0.073, iron],
+    [3.594, 0.061, silver],
+  ])
+    cyl(rx, y, rz, 0.098, h, f);
+  mesh(
+    new T.LatheGeometry(
+      Array.from(
+        { length: 22 },
+        (_, i) =>
+          new T.Vector2(0.097 * (1 - (i / 21) ** 1.85), (0.452 * i) / 21),
+      ),
+      48,
+    ),
+    rx,
+    3.625,
+    rz,
+    red,
+  );
+  const fin = new T.Shape();
+  fin.moveTo(0.084, 0);
+  fin.lineTo(0.277, -0.049);
+  fin.lineTo(0.26, 0.08);
+  fin.lineTo(0.084, 0.39);
+  fin.closePath();
+  for (let i = 0; i < 4; i++)
+    mesh(
+      new T.ExtrudeGeometry(fin, {
+        depth: 0.018,
+        bevelSize: 0.005,
+        bevelThickness: 0.005,
+        bevelSegments: 2,
+      }),
+      rx,
+      2.59,
+      rz,
+      red,
+    ).rotation.y = 0.47 + (i * Math.PI) / 2;
+  for (let i = 0; i < 4; i++)
+    box(
+      rx + (i - 1.5) * 0.025,
+      3.05,
+      rz + 0.096,
+      0.013,
+      0.19 - i * 0.03,
+      0.004,
+      iron,
+    );
   // Bar
   box(3.08, 0.68, -1.68, 5, 1.34, 1, oak);
   for (let i = 0; i < 60; i++)
@@ -384,10 +439,10 @@ export function room(s: T.Scene) {
   // Pendant lights
   s.add(new T.HemisphereLight(0xffe3cf, 0xa97b86, 0.83));
   for (let [x, y, z] of [
-    [-3.48, 3.64, 0.14],
-    [-0.28, 4.49, 2.54],
-    [3.38, 3.72, 0.25],
-    [1.44, 5.2, -2.3],
+    [-3.48, 3.52, 0.14],
+    [-0.15, 3.99, 2.54],
+    [3.18, 3.88, 1.22],
+    [1.44, 5.65, -2.3],
   ]) {
     cyl(x, y + 1.56, z, 0.017, 3, iron);
     cyl(x, y + 0.24, z, 0.098, 0.26, brass);
@@ -405,7 +460,6 @@ export function room(s: T.Scene) {
   for (let [x, z, w, d, y] of [
     [-0.31, 2.96, 3.35, 1.58, 1],
     [-3, 0.84, 2, 1.26, 1.08],
-    [2.97, 1.49, 2.29, 1.54, 1.1],
   ]) {
     shade(x, 0.006, z, w * 1.65, d * 1.8);
     box(x, y - 0.084, z, w, 0.16, d, oak, 0.068);
@@ -459,27 +513,52 @@ export function room(s: T.Scene) {
     sign(["Field notes", "✦", "D. GULLER"]),
   ).rotation.y = 0.15;
   cyl(-1.9, 1.022, 2.75, 0.023, 0.67, brass).rotation.x = 1.57;
-  box(3.05, 1.136, 1.34, 1.18, 0.067, 0.78, 0x848991, 0.031);
-  box(3.05, 1.53, 0.98, 1.18, 0.78, 0.063, iron, 0.03);
-  box(
-    3.05,
-    1.53,
-    1.018,
-    1.1,
-    0.69,
-    0.012,
-    new T.MeshBasicMaterial({
-      map: sign(["< / >", "~ danny", "> build", "> ready _"]),
-    }),
-  );
-  for (let i = 0; i < 12; i++)
-    for (let j = 0; j < 4; j++)
-      box(2.56 + i * 0.089, 1.174, 1.1 + j * 0.083, 0.079, 0.01, 0.072, iron);
-  box(2.25, 1.124, 1.82, 0.61, 0.045, 0.43, 0x17604d);
-  box(2.26, 1.165, 1.82, 0.21, 0.052, 0.19, iron);
-  for (let i = 0; i < 12; i++)
-    for (let a of [-1, 1])
-      box(2 + i * 0.045, 1.16, 1.82 + a * 0.15, 0.023, 0.048, 0.06, brass);
+  // Reading table and collectible
+  shade(2.88, 0.01, 1.43, 2.45, 1.99);
+  cyl(2.88, 0.07, 1.43, 0.39, 0.13, iron, 0.58);
+  cyl(2.88, 0.61, 1.43, 0.081, 1.07, iron);
+  cyl(2.88, 0.99, 1.43, 0.94, 0.048, brass);
+  cyl(2.88, 1.06, 1.43, 0.965, 0.12, oak);
+  for (let [y, a, f] of [
+    [1.16, 0.06, 0x3b5146],
+    [1.244, -0.11, 0x853829],
+  ]) {
+    for (let dy of [-0.035, 0.035])
+      box(2.57, y + dy, 1.5, 0.73, 0.015, 0.57, f, 0.006).rotation.y = a;
+    box(2.57, y, 1.5, 0.7, 0.06, 0.54, cream).rotation.y = a;
+  }
+  plant(3.27, 1.12, 1.19, 0.73);
+  const px = 2.56,
+    py = 1.52,
+    pz = 1.5;
+  shade(px, 1.292, pz, 0.65, 0.54);
+  const shell = new T.MeshStandardMaterial({
+    color: 0xdb1e21,
+    roughness: 0.22,
+  });
+  for (let i = 0; i < 2; i++)
+    mesh(
+      new T.SphereGeometry(
+        0.238,
+        48,
+        24,
+        0,
+        Math.PI * 2,
+        i ? Math.PI / 2 + 0.085 : 0,
+        Math.PI / 2 - 0.085,
+      ),
+      px,
+      py,
+      pz,
+      i ? 0xfff8ee : shell,
+    );
+  cyl(px, py, pz, 0.238, 0.043, iron);
+  for (let [size, z, f] of [
+    [0.084, 0.23, iron],
+    [0.059, 0.249, 0xffffff],
+    [0.043, 0.258, cream],
+  ])
+    cyl(px, py, pz + z, size, 0.022, f).rotation.x = Math.PI / 2;
   box(-3, 1.103, 0.84, 1.14, 0.045, 1.14, dark);
   for (let i = 0; i < 8; i++)
     for (let j = 0; j < 8; j++) {
@@ -499,10 +578,10 @@ export function room(s: T.Scene) {
     cyl(x, 1.1, -0.45, 0.309, 0.146, olive);
     cyl(x, 0.51, -0.45, 0.19, 0.031, brass);
   }
-  shade(-3, 1.004, 0.84, 2, 1.4);
+  shade(-3, 1.084, 0.84, 2, 1.4);
   shade(-1.5, 1.006, 2.68, 1.23, 1.43);
   shade(-0.59, 1.006, 3, 1.33, 1.65);
-  shade(3, 1.104, 1.38, 2.4, 1.8);
+
   shade(3.68, 1.439, -1.39, 1.68, 0.92);
   shade(1.6, 1.439, -1.68, 2.5, 1.5);
   shade(-2.9, 0.01, -0.33, 6.4, 3.2);

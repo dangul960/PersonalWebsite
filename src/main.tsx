@@ -40,9 +40,9 @@ function App() {
     <>
       <canvas aria-hidden="true" />
       <header>
-        <a href="#" aria-label="Danny Guller home">
+        <a href="#" aria-label="Daniel Guller home">
           <img src="./moon.svg" width="25" />
-          Danny Guller
+          Daniel Guller
         </a>
         <nav>
           <a href="#projects">Projects</a>
@@ -113,7 +113,16 @@ function App() {
             <p>{p.stack?.join(" · ")}</p>
             <section>
               {Object.entries(p.links || {}).map(([k, url]) => (
-                <a key={k} href={url}>
+                <a
+                  key={k}
+                  href={url}
+                  target={
+                    url.startsWith("http") || url.endsWith(".pdf")
+                      ? "_blank"
+                      : undefined
+                  }
+                  rel="noopener noreferrer"
+                >
                   {k} ↗
                 </a>
               ))}

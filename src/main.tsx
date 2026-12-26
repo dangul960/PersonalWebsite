@@ -3,6 +3,52 @@ import { createRoot } from "react-dom/client";
 import { useEffect, useState, useRef } from "react";
 import { entries } from "./data";
 import "./style.css";
+import board from "./board.jpg";
+import liftoff from "./liftoff.jpg";
+import climb from "./climb.jpg";
+import high from "./high.jpg";
+import descent from "./descent.jpg";
+import holding from "./holding.jpg";
+import recovered from "./recovered.jpg";
+
+const flight = [
+  [liftoff, "Liftoff from Pad 4"],
+  [climb, "Climbing above the field"],
+  [high, "High above the pad, trailing smoke"],
+  [descent, "Descent under the orange parachute"],
+  [holding, "Holding the assembled rocket"],
+  [recovered, "Beside the recovered rocket"],
+];
+
+function FlightGallery() {
+  const rail = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  function move(delta: number) {
+    const el = rail.current!;
+    el.scrollTo({left: (index + delta) * el.clientWidth});
+  }
+  return (
+    <section className="flight" aria-label="Rocket flight photos"
+      onKeyDown={e => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          move(e.key === "ArrowRight" ? 1 : -1);
+        }
+      }}>
+      <div className="rail" ref={rail} tabIndex={0} role="group" aria-label="Flight sequence"
+        onScroll={({currentTarget: el}) => {
+          if (el.clientWidth) setIndex(Math.max(0, Math.min(flight.length - 1, Math.round(el.scrollLeft / el.clientWidth))));
+        }}>
+        {flight.map(([src, alt]) => <img key={src} src={src} alt={alt} />)}
+      </div>
+      <div className="flight-controls">
+        <button aria-label="Previous photo" disabled={!index} onClick={() => move(-1)}>←</button>
+        <span aria-live="polite">{index + 1} / {flight.length} · {flight[index][1]}</span>
+        <button aria-label="Next photo" disabled={index === flight.length - 1} onClick={() => move(1)}>→</button>
+      </div>
+    </section>
+  );
+}
 function App() {
   const [id, set] = useState(location.hash.slice(1)),
     ref = useRef<HTMLDialogElement>(null);
@@ -86,6 +132,8 @@ function App() {
             {id !== "resume" && <small>{p.object}</small>}
             <h1 id="title">{id === "resume" ? p.object : p.title}</h1>
             {id !== "resume" && <p>{p.intro}</p>}
+            {id === "rocket" && <FlightGallery />}
+            {id === "chess" && <img className="board-photo" src={board} alt="Blue and white chess pieces on the sensor board, with exposed wiring, controller and display" />}
             {id === "halflife" && <iframe title="Interactive HalfLife caffeine tracker" style={{display:"block",width:"100%",maxWidth:410,height:"min(72dvh,760px)",margin:"1rem auto",borderRadius:18}} src="https://dangul960.github.io/CaffeineTracker/" />}
             {id === "resume" && p.profile && (
               <section className="cv">

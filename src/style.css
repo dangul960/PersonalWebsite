@@ -237,7 +237,7 @@ dialog {
   width: clamp(350px, 39vw, 660px);
   overscroll-behavior: contain;
 }
-dialog button {
+dialog button[aria-label="Close"] {
   position: sticky;
   top: 8px;
   z-index: 2;
@@ -321,3 +321,17 @@ dialog:has(.cv) h1 {margin:0 0 16px}
 .cv dd {margin:0}
 .cv dd .cv-secondary {font-size:14px}
 .cv > div + div {border-top:1px solid #ffffff20;padding-top:10px}
+
+.flight, .board-photo {display:block; margin: 18px auto; border-radius:12px}
+.flight {max-width:58dvh}
+.board-photo {max-width:46dvh; height:auto}
+.rail {
+  display:flex; overflow-x:auto; overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:12px;
+}
+.rail img {flex:0 0 100%; min-width:0; aspect-ratio:1; object-fit:contain; scroll-snap-align:start}
+.flight-controls {display:flex; align-items:center; justify-content:space-between; margin-top:6px; text-align:center; font-size:14px; color:#efbf83}
+.flight-controls button {float:none; margin:0; flex:none; font-size:23px; border-radius:50%; background:#ffffff0d}
+.flight-controls button:disabled {opacity:.32; cursor:default}
+.flight-controls button:enabled:hover {background:#ffffff20}
+@media (prefers-reduced-motion:no-preference) {.rail {scroll-behavior:smooth}}

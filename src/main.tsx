@@ -29,23 +29,24 @@ const flight = [
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 function Gallery({photos, label}: {photos:string[][]; label:string}) {
-  const rail = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const drag = useRef<{id:number; x:number; y:number} | null>(null);
+  const lastWheel = useRef(-Infinity);
+  function move(delta: number) {
+    setIndex(i => Math.max(0, Math.min(photos.length - 1, i + delta)));
+  }
   useEffect(() => {
-    const el = rail.current!;
     const reset = () => {
-      el.scrollTo({left: 0, behavior: "instant"});
+      drag.current = null;
       setIndex(0);
     };
-    reset();
+    window.addEventListener("pagehide", reset);
     window.addEventListener("pageshow", reset);
-    return () => window.removeEventListener("pageshow", reset);
+    return () => {
+      window.removeEventListener("pagehide", reset);
+      window.removeEventListener("pageshow", reset);
+    };
   }, []);
-  function move(delta: number) {
-    const el = rail.current!;
-    const slide = el.children[index + delta] as HTMLElement | undefined;
-    if (slide) el.scrollTo({left: slide.offsetLeft});
-  }
   return (
     <section className="flight" aria-label={label}
       onKeyDown={e => {
@@ -54,12 +55,30 @@ function Gallery({photos, label}: {photos:string[][]; label:string}) {
           move(e.key === "ArrowRight" ? 1 : -1);
         }
       }}>
-      <div className={photos === chess ? "rail chess-rail" : "rail"} ref={rail} tabIndex={0} role="group" aria-label={label}
-        onScroll={({currentTarget: el}) => {
-          const step = (el.children[1] as HTMLElement).offsetLeft;
-          if (step) setIndex(Math.max(0, Math.min(photos.length - 1, Math.round(el.scrollLeft / step))));
+      <div className={photos === chess ? "rail chess-rail" : "rail"} tabIndex={0} role="group" aria-label={label}
+        onPointerDown={e => {
+          if (!e.isPrimary || e.button !== 0) return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          drag.current = {id:e.pointerId, x:e.clientX, y:e.clientY};
+        }}
+        onPointerUp={e => {
+          const start = drag.current;
+          if (start?.id !== e.pointerId) return;
+          drag.current = null;
+          const dx = start.x - e.clientX;
+          if (Math.abs(dx) > Math.max(28, Math.abs(start.y - e.clientY))) move(Math.sign(dx));
+        }}
+        onPointerCancel={() => { drag.current = null; }}
+        onWheel={e => {
+          if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+          const pause = e.timeStamp - lastWheel.current;
+          lastWheel.current = e.timeStamp;
+          if (pause > 170) move(Math.sign(e.deltaX));
         }}>
-        {photos.map(([src, alt]) => <img key={src} src={src} alt={alt} />)}
+        {photos.map(([src, alt], i) => (
+          <img key={src} src={src} alt={alt} draggable={false} aria-hidden={i !== index}
+            style={{transform: `translateX(calc(${(i-index)*100}% + ${(i-index)*16}px))`}} />
+        ))}
       </div>
       <div className="flight-controls">
         <button aria-label="Previous photo" disabled={!index} onClick={() => move(-1)}>←</button>

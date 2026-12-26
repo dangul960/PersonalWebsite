@@ -326,15 +326,17 @@ dialog:has(.cv) h1 {margin:0 0 16px}
 .flight {max-width:58dvh}
 
 .rail {
-  display:flex; align-items:center; overflow-x:auto; overscroll-behavior-x:contain;
-  scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:12px;
+  display:grid; grid-template-columns:100%; aspect-ratio:1;
+  overflow:clip; border-radius:12px; touch-action:pan-y pinch-zoom;
+  user-select:none; cursor:grab;
 }
-.rail img {flex:0 0 100%; min-width:0; height:auto; max-height:58dvh; object-fit:contain; scroll-snap-align:start}
+.rail:active {cursor:grabbing}
+.rail img {grid-area:1/1; min-width:0; min-height:0; height:100%; object-fit:contain; pointer-events:none}
 .flight-controls {display:flex; align-items:center; justify-content:space-between; margin-top:6px; text-align:center; font-size:14px; color:#efbf83}
 .flight-controls button {float:none; margin:0; flex:none; font-size:23px; border-radius:50%; background:#ffffff0d}
 .flight-controls button:disabled {opacity:.32; cursor:default}
 .flight-controls button:enabled:hover {background:#ffffff20}
-@media (prefers-reduced-motion:no-preference) {.rail {scroll-behavior:smooth}}
+@media (prefers-reduced-motion:no-preference) {.rail img {transition:transform .26s ease-out}}
 
 dialog:has(.tracker) {max-height:96dvh; margin-block:auto}
 dialog:has(.tracker) .panel-content {padding:16px}
@@ -348,9 +350,8 @@ dialog:has(.tracker) h1 {margin:0; font-size:28px}
 .chess-rail {
   width:100%;
   aspect-ratio:1;
-  overflow-y:hidden;
   background:#091629;
 }
 .chess-rail img {height:100%; object-fit:contain; border-radius:0}
 dialog:has(.chess-rail) {max-height:86dvh}
-.rail {position:relative; column-gap:16px}
+

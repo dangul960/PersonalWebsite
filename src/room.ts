@@ -592,7 +592,7 @@ export function room(s: T.Scene) {
     tuft(worker,side*.196,2.18,.283,.019,.019,.009,brass)
   }
   face.position.set(0,2.744,.056)
-  sculpt(face,[[-.248,.042,.036,.115],[-.229,.101,.085,.079],[-.17,.162,.14,.048],[-.07,.192,.19,.018],[.025,.203,.207,0],[.126,.2,.213,-.011],[.2,.172,.168,-.02],[.26,.086,.105,-.02],[.273,0,0,0]],skin)
+  sculpt(face,[[-.232,.042,.036,.115],[-.214,.101,.085,.079],[-.161,.162,.14,.048],[-.07,.192,.19,.018],[.025,.203,.207,0],[.126,.2,.213,-.011],[.2,.172,.168,-.02],[.26,.086,.105,-.02],[.273,0,0,0]],skin)
   // A swept hairline, with a single continuous dark silhouette around the ears.
   tuft(face,0,.094,-.081,.211,.201,.182,hair)
   // Close sides and short waves brushed up from the forehead.
@@ -635,7 +635,7 @@ export function room(s: T.Scene) {
   }
   jaw.geometry.setAttribute("color",new T.Float32BufferAttribute(tint,3))
   jaw.material=new T.MeshStandardMaterial({vertexColors:true,roughness:.84,emissive:0x361f17})
-  stroke(face,[[-.063,-.12,.193],[-.025,-.133,.199],[.009,-.134,.2],[.038,-.13,.198],[.063,-.118,.193]],.0073,0x88483e)
+  stroke(face,[[-.063,-.115,.193],[-.025,-.128,.199],[.009,-.129,.2],[.038,-.125,.198],[.063,-.113,.193]],.0073,0x88483e)
   // The two wrists follow the pitcher and cup. Solve elbow positions from shoulder and wrist.
   const vec = T.Vector3,
     up = new vec(0, 1, 0);

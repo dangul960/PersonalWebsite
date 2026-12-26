@@ -18,7 +18,7 @@ function App() {
     if (p) {
       d.showModal();
       d.scrollTop = 0;
-      d.querySelector("button")?.focus();
+      d.querySelector<HTMLElement>(".panel-content")?.focus({ preventScroll: true });
     } else d.close();
   }, [p]);
   function close() {
@@ -79,7 +79,7 @@ function App() {
         }}
       >
         {p && (
-          <div key={p.id}>
+          <div key={p.id} className="panel-content" tabIndex={-1} style={{outline:"none"}}>
             <button aria-label="Close" onClick={close}>
               ×
             </button>

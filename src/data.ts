@@ -23,19 +23,19 @@ export const entries: Item[] = (
       pos: [-0.59, 1.06, 3],
       view: [0.12, 1.42, 0.86],
       intro:
-        "WALL-Et is the AI assistant I built into Finance Hub. It uses Gemini to answer questions across my accounts, like “How much of this month’s increase came from my trip?”",
+        "I built Finance Hub to see where my money goes across bank accounts, credit cards, Venmo and cash. From my phone, I can track net worth, compare two months of spending and drill down from a category total to the purchases behind it.",
       story: [
         [
-          "Tracking spending across accounts",
-          "Tiller syncs balances and transactions to Google Sheets. My Apps Script workflow has processed thousands of transactions, with Gemini helping categorize purchases. Reconciliation checks flag discrepancies for review.",
+          "Keeping the numbers accurate",
+          "Tiller syncs balances and transactions to Google Sheets. My Apps Script workflow has processed thousands of transactions. It checks for duplicates and flags possible transfers so a credit card payment doesn’t count as a second purchase. I can review uncertain matches and correct categories in bulk.",
         ],
         [
-          "Splitting a receipt",
-          "Finance Hub matches a PDF receipt to a transaction by merchant, date and amount. It splits the tax across items so groceries and household supplies can go into separate categories while still adding up to the original bill.",
+          "From a receipt to individual purchases",
+          "A single store visit might include groceries and cleaning supplies. I upload the PDF from my phone, and Finance Hub matches it to a transaction by merchant, date and amount. It assigns each item to a category, distributes the tax and checks that the items add up to the bill.",
         ],
         [
-          "Comparing months",
-          "I group the trip purchases and ask WALL-Et to compare both months with and without them. That shows how much my everyday spending changed.",
+          "Asking WALL-Et about spending",
+          "WALL-Et is the AI assistant I built into Finance Hub. Gemini helps categorize purchases and interpret questions like “How much more did I spend this month, and how much of that was my trip?” WALL-Et compares both months with and without the purchases I grouped for the trip, so I can see whether my everyday spending changed.",
         ],
       ],
       stack: ["JavaScript", "Apps Script", "Sheets", "Gemini"],
@@ -48,15 +48,15 @@ export const entries: Item[] = (
       pos: [0.53, 1.26, 2.8],
       view: [0.48, 0.83, 1.36],
       intro:
-        "Before I order another coffee, I use HalfLife to estimate how much caffeine could still be in my system at bedtime.",
+        "HalfLife is a caffeine tracker I built to help me decide whether to have another coffee. It shows how much caffeine I’ve logged today, how much may be active now and how much could remain at bedtime.",
       story: [
         [
-          "Why timing matters",
-          "A morning coffee and an evening coffee can contain the same dose. HalfLife uses the time of each drink to estimate how much caffeine I’ve absorbed and how much may remain at bedtime.",
+          "Why drink timing matters",
+          "Two days can have the same caffeine total and very different bedtime estimates. HalfLife uses the time and dose of each drink to model absorption and how slowly caffeine leaves the body. The estimate changes throughout the day, even between drinks.",
         ],
         [
-          "Trying a different schedule",
-          "Log a drink, its caffeine content and the time you had it. Adjust bedtime or the estimated caffeine half-life to see how the prediction changes.",
+          "Try it in the tracker",
+          "Choose a preset or enter a custom drink, its caffeine content in milligrams and the time you had it. Try moving the same coffee from breakfast to late afternoon and compare the bedtime estimates. You can adjust your bedtime and assumed caffeine half-life in Settings or use the calendar to revisit earlier days.",
         ],
       ],
       links: { "Open HalfLife in a new tab": "https://dangul960.github.io/CaffeineTracker/" },
@@ -68,11 +68,15 @@ export const entries: Item[] = (
       pos: [-3, 1.21, 0.84],
       view: [0.2, 1.55, 1.69],
       intro:
-        "Stockfish provides an AI opponent and hints on two physical chessboards we built for our UIUC senior design project. Friends can also play each other and exchange messages over separate Wi-Fi networks.",
+        "For our senior design project at the University of Illinois, we built two physical chessboards for people playing miles apart. Players move real pieces, follow the same game over separate Wi-Fi networks and exchange messages. If a board loses power, it can rejoin with the position and turn intact.",
       story: [
         [
-          "Detecting and syncing moves",
-          "I built the move-validation logic for 128 Hall-effect sensors across two boards. Magnetic polarity identifies each piece’s color. A finite-state machine tracks lifts, placements and captures. The ESP32 boards sync moves through a REST API in under 700 milliseconds.",
+          "How the board recognizes a capture",
+          "A capture involves lifting two pieces and putting one back. I designed a state machine that interprets those events as a single move. Across both boards, 128 Hall-effect sensors detect magnets in the pieces. Polarity distinguishes white from black, and analog-to-digital converters turn sensor readings into values the ESP32 controllers can process.",
+        ],
+        [
+          "Remote play and solo practice",
+          "The boards exchange moves through a REST API in under 700 milliseconds. For solo practice, players can face Stockfish on the same physical board or request a hint to explore a position.",
         ],
         [
           "Demo highlights",
@@ -89,15 +93,15 @@ export const entries: Item[] = (
       pos: [-2.08, 3.21, -2.9],
       view: [0.52, 0.13, 3.23],
       intro:
-        "I designed, built and flew a reusable high-power rocket to 2,500 feet.",
+        "I designed, built and flight-tested a reusable high-power rocket that reached 2,500 feet. The flight had two goals. The rocket needed to stay stable on the way up and return gently enough to protect the airframe for another launch.",
       story: [
         [
-          "Airframe design",
-          "I refined the airframe’s shape and materials to improve stability and efficiency during ascent.",
+          "Balancing strength and weight",
+          "The airframe had to withstand launch and landing while carrying the recovery hardware. I refined its shape and material choices with those loads in mind, paying particular attention to stability and efficiency during ascent.",
         ],
         [
-          "Recovery",
-          "An onboard altimeter tracked altitude and guided parachute deployment so the rocket could land with its airframe intact.",
+          "From ascent to recovery",
+          "An onboard altimeter tracked the rocket’s altitude and guided parachute deployment. Once the canopy opened, the added drag slowed the descent. That made the recovery system as important to reusability as the structure itself.",
         ],
       ],
       youtube: "DgkGnjE7YaQ",
@@ -109,15 +113,15 @@ export const entries: Item[] = (
       pos: [2.04, 1.49, 1.11],
       view: [0.15, 0.65, 1.56],
       intro:
-        "I built an AI assistant in Palantir Foundry that recommends Pokémon cards based on what collectors own and which sets they want to complete.",
+        "I built a dashboard for Pokémon collectors to search roughly 30,000 cards and products, keep track of what they own and plan their next purchase. A collector working on a set can narrow the catalog, inspect individual cards and update their collection in the same view.",
       story: [
         [
-          "A searchable catalog",
-          "I standardized records for roughly 30,000 cards and products in Foundry. Collectors can filter the catalog, inspect individual cards and update their collections.",
+          "Connecting the catalog to a collection",
+          "The source records used different formats, which made products difficult to compare. I built data pipelines in Palantir Foundry to standardize the records and power the dashboard. Collectors can add a new find or remove a card after a trade while keeping the full catalog available to search.",
         ],
         [
-          "Personalized recommendations",
-          "Collectors can ask how their holdings have changed or which cards to buy next. My AIP workflow uses their collection history and goals to suggest purchases.",
+          "Finding the next card",
+          "I used Foundry’s Artificial Intelligence Platform (AIP) to build an assistant that answers questions about the collection. A collector can ask how their holdings have changed or what to look for next. The assistant uses their history and goals to tailor suggestions, such as cards that would help finish a set.",
         ],
       ],
       stack: ["Palantir Foundry", "AIP", "LLMs"],

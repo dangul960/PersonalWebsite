@@ -595,9 +595,10 @@ export function room(s: T.Scene) {
   sculpt(face,[[-.248,.024,.036,.109],[-.231,.091,.081,.078],[-.17,.155,.14,.048],[-.07,.192,.19,.018],[.025,.203,.207,0],[.126,.2,.213,-.011],[.2,.172,.168,-.02],[.26,.086,.105,-.02],[.273,0,0,0]],skin)
   // A swept hairline, with a single continuous dark silhouette around the ears.
   tuft(face,0,.094,-.081,.222,.211,.19,hair)
-  tuft(face,-.018,.213,.015,.235,.108,.202,hair).rotation.z=.13
-  tuft(face,-.054,.187,.137,.181,.07,.095,0x19181c).rotation.z=.27
-  tuft(face,.143,.161,.084,.09,.074,.113,hair).rotation.z=-.58
+  tuft(face,-.013,.241,.008,.226,.136,.201,hair).rotation.z=.24
+  tuft(face,-.048,.264,.126,.184,.093,.105,0x19181c).rotation.z=.49
+  tuft(face,.043,.305,.068,.164,.081,.126,hair).rotation.z=.48
+  tuft(face,.146,.199,.076,.092,.095,.116,hair).rotation.z=-.7
   tuft(face,0,-.061,.205,.023,.041,.024,0xe4a27d)
   for(const side of [-1,1]){
     tuft(face,side*.195,-.044,-.006,.036,.062,.035,skin)

@@ -114,7 +114,7 @@ dialog[open] {
 dialog::backdrop {
   background: #110c081a;
 }
-dialog div {
+dialog > div {
   padding: 32px;
 }
 small {
@@ -125,7 +125,7 @@ small {
 }
 h1 {
   font: normal clamp(30px, 3vw, 52px)/1.06 Georgia;
-  margin: 21px 0;
+  margin: 12px 0;
 }
 p {
   color: #e3d9cc;
@@ -201,7 +201,7 @@ article {
     margin: auto auto 1vh;
     max-height: 48dvh;
   }
-  dialog div {
+  dialog > div {
     padding: 23px;
   }
   footer {
@@ -247,13 +247,13 @@ dialog button {
 dialog h2 {
   font: normal 24px/1.2 Georgia;
   color: #f4cf9c;
-  margin: 26px 0 8px;
+  margin: 18px 0 5px;
 }
 dialog section p {
-  margin-top: 0;
+  margin: 0;
 }
 figure {
-  margin: 20px 0;
+  margin: 16px 0;
 }
 iframe {
   display: block;
@@ -302,3 +302,15 @@ dialog:has(.cv) {
     max-height: 86dvh;
   }
 }
+dialog h1 {padding-right: 30px; text-wrap: balance}
+dialog p {line-height:1.48; text-wrap:pretty}
+dialog .stack {margin:14px 0}
+dialog:has(.cv) h1 {margin:0 0 16px}
+.cv {display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 8px}
+.cv > div, .cv > a:last-child {grid-column:1/-1}
+.cv h3 {margin:0;color:#f4cf9c;font:normal 21px/1.24 Georgia}
+.cv p {margin:3px 0 0;white-space:pre-line}
+.cv > a {padding:0;border:0}
+.cv > a:first-of-type {font-size:14px;padding:6px 0}
+.cv > a:last-child {margin-top:-4px}
+.cv img {border-radius:5px}

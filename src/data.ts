@@ -23,19 +23,19 @@ export const entries: Item[] = (
       pos: [-0.59, 1.06, 3],
       view: [0.12, 1.42, 0.86],
       intro:
-        "WALL-Et is the AI assistant I built into Finance Hub. It uses Gemini to answer questions about my spending in plain English, drawing on transactions from across my accounts. I can ask “How much more did I spend this month, and how much of that was my trip?”",
+        "WALL-Et is the AI assistant I built into Finance Hub. It uses Gemini to answer questions across my accounts, like “How much of this month’s increase came from my trip?”",
       story: [
         [
-          "From balances to purchases",
-          "Tiller brings transactions and account balances into Google Sheets. My Apps Script pipeline has processed thousands of transactions. Gemini helps categorize purchases, and reconciliation checks flag discrepancies for review.",
+          "Tracking spending across accounts",
+          "Tiller syncs balances and transactions to Google Sheets. My Apps Script workflow has processed thousands of transactions, with Gemini helping categorize purchases. Reconciliation checks flag discrepancies for review.",
         ],
         [
-          "One receipt, several categories",
-          "A single store visit might cover groceries and household supplies. Finance Hub reads the PDF, matches the merchant, date and amount to a transaction, then allocates tax across individual items. The category totals still add up to the original bill.",
+          "Splitting a receipt",
+          "Finance Hub matches a PDF receipt to a transaction by merchant, date and amount. It splits the tax across items so groceries and household supplies can go into separate categories while still adding up to the original bill.",
         ],
         [
-          "Explaining a spending change",
-          "I group the trip’s purchases together, then ask WALL-Et to compare the two months again without that group. That separates a one-time travel expense from changes in my usual spending.",
+          "Comparing months",
+          "I group the trip purchases and ask WALL-Et to compare both months with and without them. That shows how much my everyday spending changed.",
         ],
       ],
       stack: ["JavaScript", "Apps Script", "Sheets", "Gemini"],
@@ -48,18 +48,18 @@ export const entries: Item[] = (
       pos: [0.53, 1.26, 2.8],
       view: [0.48, 0.83, 1.36],
       intro:
-        "If I order another coffee now, how much caffeine might still be in my system at bedtime? I built HalfLife to answer that question before I order.",
+        "Before I order another coffee, I use HalfLife to estimate how much caffeine could still be in my system at bedtime.",
       story: [
         [
-          "The same dose, hours apart",
-          "A coffee at breakfast and one after dinner can add the same amount to a daily total. HalfLife uses the time of each drink to estimate how much caffeine has been absorbed and how much may remain at bedtime.",
+          "Why timing matters",
+          "A morning coffee and an evening coffee can contain the same dose. HalfLife uses the time of each drink to estimate how much caffeine I’ve absorbed and how much may remain at bedtime.",
         ],
         [
-          "Planning the next cup",
-          "I log the drink name, caffeine in milligrams and time consumed. Changing the bedtime and metabolism settings lets me see how those assumptions affect the estimate. It’s a planning tool, not a measurement of caffeine in the body.",
+          "Trying a different schedule",
+          "Log a drink, its caffeine content and the time you had it. Adjust bedtime or the estimated caffeine half-life to see how the prediction changes.",
         ],
       ],
-      links: { "Try HalfLife": "https://dangul960.github.io/CaffeineTracker/" },
+      links: { "Open HalfLife in a new tab": "https://dangul960.github.io/CaffeineTracker/" },
     },
     {
       id: "chess",
@@ -68,15 +68,15 @@ export const entries: Item[] = (
       pos: [-3, 1.21, 0.84],
       view: [0.2, 1.55, 1.69],
       intro:
-        "Stockfish gives players an AI opponent and on-demand hints on a physical chessboard. For our UIUC senior design project, we built two boards that also let friends play and exchange messages over separate Wi-Fi networks.",
+        "Stockfish provides an AI opponent and hints on two physical chessboards we built for our UIUC senior design project. Friends can also play each other and exchange messages over separate Wi-Fi networks.",
       story: [
         [
-          "How a board reads a move",
-          "I designed the move-validation logic around 128 Hall-effect sensors across two boards. Magnetic polarity distinguishes white from black. A finite-state machine interprets the sequence of pieces lifted and placed, including captures. The ESP32 boards synchronize moves through a REST API in under 700 milliseconds.",
+          "Detecting and syncing moves",
+          "I built the move-validation logic for 128 Hall-effect sensors across two boards. Magnetic polarity identifies each piece’s color. A finite-state machine tracks lifts, placements and captures. The ESP32 boards sync moves through a REST API in under 700 milliseconds.",
         ],
         [
-          "What to watch for",
-          "At 1:16, en passant removes a pawn from a square the capturing piece never lands on. At 1:27, a board loses power and rejoins on the correct side with the position intact. At 1:46, both boards reflect a pawn promotion. At 2:07, Stockfish finds a mating move.",
+          "Demo highlights",
+          "Watch en passant at 1:16. At 1:27, a board reconnects after losing power with its position and turn intact. Both boards show a pawn promotion at 1:46, and Stockfish finds a mating move at 2:07.",
         ],
       ],
       stack: ["ESP32", "AWS", "REST", "Stockfish"],
@@ -89,15 +89,15 @@ export const entries: Item[] = (
       pos: [-2.08, 3.21, -2.9],
       view: [0.52, 0.13, 3.23],
       intro:
-        "I designed, built and flight-tested a reusable high-power rocket that reached 2,500 feet. An onboard altimeter guided parachute deployment for recovery.",
+        "I designed, built and flew a reusable high-power rocket to 2,500 feet.",
       story: [
         [
-          "Designing for the ascent",
-          "I iterated on the materials and shape of the airframe to improve stability and flight efficiency. The flight test took the rocket to 2,500 feet, just under half a mile.",
+          "Airframe design",
+          "I refined the airframe’s shape and materials to improve stability and efficiency during ascent.",
         ],
         [
-          "Bringing the airframe back",
-          "Reusability made recovery part of the design. The onboard altimeter tracked altitude and guided parachute deployment. That gave the rocket a way to slow its descent and return with the airframe intact.",
+          "Recovery",
+          "An onboard altimeter tracked altitude and guided parachute deployment so the rocket could land with its airframe intact.",
         ],
       ],
       youtube: "DgkGnjE7YaQ",
@@ -109,15 +109,15 @@ export const entries: Item[] = (
       pos: [2.04, 1.49, 1.11],
       view: [0.15, 0.65, 1.56],
       intro:
-        "I built an AI assistant in Palantir Foundry that recommends Pokémon cards based on a collector’s history and goals. Collectors can ask questions about their holdings and explore a catalog of roughly 30,000 cards and products.",
+        "I built an AI assistant in Palantir Foundry that recommends Pokémon cards based on what collectors own and which sets they want to complete.",
       story: [
         [
-          "Making the catalog searchable",
-          "The source records used inconsistent formats. I built Foundry pipelines to clean them, standardize the schema and organize the product metadata. A collector can filter the dashboard, open a product and add or remove it from their collection.",
+          "A searchable catalog",
+          "I standardized records for roughly 30,000 cards and products in Foundry. Collectors can filter the catalog, inspect individual cards and update their collections.",
         ],
         [
-          "Recommendations grounded in the collection",
-          "A collector looking to finish a set has a different goal from someone exploring a new one. My AIP workflow uses individual history and goals to suggest purchases. A conversational interface lets collectors ask questions about what they own and how their collection is changing.",
+          "Personalized recommendations",
+          "Collectors can ask how their holdings have changed or which cards to buy next. My AIP workflow uses their collection history and goals to suggest purchases.",
         ],
       ],
       stack: ["Palantir Foundry", "AIP", "LLMs"],
@@ -134,7 +134,7 @@ export const entries: Item[] = (
         [
           "Current role", "Forward Deployed Software Engineer at Palantir Technologies"], [
           "Education",
-          "B.S. in Computer Engineering, University of Illinois Urbana-Champaign · Minor in Materials Science (Nanotechnology and Electronics)",
+          "B.S. in Computer Engineering, University of Illinois Urbana-Champaign\nMinor in Materials Science, focused on nanotechnology and electronics",
         ],
       ],
     },

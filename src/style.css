@@ -285,3 +285,20 @@ figcaption,
     height: clamp(240px, 48dvh, 460px);
   }
 }
+dialog:has(.cv) {
+  width: min(54vw, 740px);
+  max-height: 92dvh;
+}
+.cv a {
+  color: #ffd598;
+}
+.cv img {
+  display: block;
+  background: white;
+}
+@media (max-width: 739px) {
+  dialog:has(.cv) {
+    width: 96vw;
+    max-height: 86dvh;
+  }
+}

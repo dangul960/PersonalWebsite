@@ -23,11 +23,11 @@ export const entries: Item[] = (
       pos: [-0.59, 1.06, 3],
       view: [0.12, 1.42, 0.86],
       intro:
-        "How much of a spending increase came from a single trip? I built a mobile dashboard that brings accounts together, groups purchases and lets me ask WALL-Et questions about the numbers.",
+        "WALL-Et is the AI assistant I built into Finance Hub. It uses Gemini to answer questions about my spending in plain English, drawing on transactions from across my accounts. I can ask “How much more did I spend this month, and how much of that was my trip?”",
       story: [
         [
           "From balances to purchases",
-          "Tiller brings transactions and account balances into Google Sheets. My Apps Script pipeline has processed over 1,300 transactions. Gemini helps categorize purchases, and reconciliation checks flag discrepancies for review.",
+          "Tiller brings transactions and account balances into Google Sheets. My Apps Script pipeline has processed thousands of transactions. Gemini helps categorize purchases, and reconciliation checks flag discrepancies for review.",
         ],
         [
           "One receipt, several categories",
@@ -35,7 +35,7 @@ export const entries: Item[] = (
         ],
         [
           "Explaining a spending change",
-          "I can group purchases from a trip, compare months and ask WALL-Et how the comparison changes if I leave that trip out.",
+          "I group the trip’s purchases together, then ask WALL-Et to compare the two months again without that group. That separates a one-time travel expense from changes in my usual spending.",
         ],
       ],
       stack: ["JavaScript", "Apps Script", "Sheets", "Gemini"],
@@ -68,7 +68,7 @@ export const entries: Item[] = (
       pos: [-3, 1.21, 0.84],
       view: [0.2, 1.55, 1.69],
       intro:
-        "Our UIUC senior design team built two physical chessboards that let friends play across different Wi-Fi networks. Players move real pieces, exchange messages and can ask Stockfish for a hint or play against it.",
+        "Stockfish gives players an AI opponent and on-demand hints on a physical chessboard. For our UIUC senior design project, we built two boards that also let friends play and exchange messages over separate Wi-Fi networks.",
       story: [
         [
           "How a board reads a move",
@@ -86,7 +86,7 @@ export const entries: Item[] = (
       id: "rocket",
       title: "Reusable High-Power Rocket",
       object: "Flight model",
-      pos: [-1.45, 3.21, -2.9],
+      pos: [-2.08, 3.21, -2.9],
       view: [0.52, 0.13, 3.23],
       intro:
         "I designed, built and flight-tested a reusable high-power rocket that reached 2,500 feet. An onboard altimeter guided parachute deployment for recovery.",
@@ -109,7 +109,7 @@ export const entries: Item[] = (
       pos: [2.56, 1.49, 1.5],
       view: [0.15, 0.65, 1.56],
       intro:
-        "I turned roughly 30,000 Pokémon card and product records into a searchable collection. Collectors can filter the catalog, inspect individual products and add or remove items as their collection changes.",
+        "I built an AI assistant in Palantir Foundry that recommends Pokémon cards based on a collector’s history and goals. Collectors can ask questions about their holdings and explore a catalog of roughly 30,000 cards and products.",
       story: [
         [
           "Making the catalog searchable",
@@ -124,31 +124,22 @@ export const entries: Item[] = (
       youtube: "-mIkK2fCvDU",
     },
     {
-      id: "about",
-      title: "Daniel Guller",
-      object: "Field notes",
-      pos: [-1.48, 1.06, 2.68],
-      view: [0.1, 1.4, 1.35],
-      intro:
-        "I’m a computer engineer who likes building things I can use, from a coffee tracker to chessboards that connect across cities. I studied computer engineering at the University of Illinois Urbana-Champaign and minored in materials science, focusing on nanotechnology and electronics.",
-      detail:
-        "I’m fluent in Russian. From 2018 to 2026, I also ran an SAT and math tutoring business that served more than 200 students.",
-      links: { Résumé: "#resume", LinkedIn: linkedin },
-    },
-    {
       id: "resume",
       title: "Résumé",
       object: "Daniel Guller",
       pos: [4.08, 2.84, -3.32],
       view: [-0.58, 0.05, 2.57],
-      intro:
-        "I’m a Forward Deployed Software Engineer at Palantir. I work directly with users to design Foundry applications for daily decisions. One workflow went from days to minutes, a reduction of more than 90%.",
-      detail:
-        "At Northrop Grumman, I automated sensor data processing during my software internship, cutting processing time by about 80%. I returned as a hardware engineering intern and wrote verification plans for more than 20 circuit card assemblies.",
-      links: {
-        "Open résumé (PDF)": "./Daniel-Guller-Resume.pdf",
-        LinkedIn: linkedin,
-      },
+      intro: "Forward Deployed Software Engineer at Palantir Technologies",
+      story: [
+        [
+          "Previously",
+          "Electronic Hardware Engineering Intern and Software Engineering Intern at Northrop Grumman · SAT and math tutor and business owner",
+        ],
+        [
+          "Education",
+          "B.S. in Computer Engineering, University of Illinois Urbana-Champaign · Minor in Materials Science (Nanotechnology and Electronics)",
+        ],
+      ],
     },
     {
       id: "contact",
@@ -161,14 +152,13 @@ export const entries: Item[] = (
         "dguller24@gmail.com": "mailto:dguller24@gmail.com",
         "(847) 948-0412": "tel:+18479480412",
         LinkedIn: linkedin,
-        GitHub: "https://github.com/dangul960",
       },
     },
     {
       id: "projects",
       title: "Projects",
       object: "Chalkboard",
-      pos: [1.32, 2.94, -3.35],
+      pos: [2.29, 3.32, -3.35],
       view: [0, 0.1, 3.7],
       intro: "Explore the five projects in the café.",
     },

@@ -1,3 +1,4 @@
+import resume from "./resume.png";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState, useRef } from "react";
 import { entries } from "./data";
@@ -26,9 +27,7 @@ function App() {
   const directory = (
     <section>
       {entries
-        .filter(
-          (a) => !["about", "resume", "contact", "projects"].includes(a.id),
-        )
+        .filter((a) => !["resume", "contact", "projects"].includes(a.id))
         .map((a) => (
           <a key={a.id} href={"#" + a.id}>
             {a.title} ↗
@@ -46,7 +45,7 @@ function App() {
         </a>
         <nav>
           <a href="#projects">Projects</a>
-          <a href="#about">About</a>
+
           <a href="#resume">Résumé</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -87,6 +86,27 @@ function App() {
             <small>{p.object}</small>
             <h1 id="title">{p.title}</h1>
             <p>{p.intro}</p>
+            {id === "resume" && (
+              <section className="cv">
+                <a
+                  href="./Daniel-Guller-Resume.pdf"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open résumé PDF ↗
+                </a>
+                <a
+                  href="./Daniel-Guller-Resume.pdf"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <img
+                    src={resume}
+                    alt="Daniel Guller’s one-page résumé. Open the full PDF in a new tab."
+                  />
+                </a>
+              </section>
+            )}
             {id === "projects" ? directory : null}
             {p.media?.map((m) =>
               m.video ? (

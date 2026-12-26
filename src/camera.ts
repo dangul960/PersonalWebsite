@@ -64,9 +64,8 @@ export function start(canvas: HTMLCanvasElement) {
     pokemon: [0.57, 0.56, 0.56],
     chess: [1.14, 0.28, 1.14],
     rocket: [0.49, 1.85, 0.46],
-    projects: [2.6, 1.66, 0.14],
+    projects: [2.18, 1.55, 0.14],
     resume: [1.04, 1.35, 0.16],
-    about: [0.68, 0.12, 0.83],
   };
   canvas.onclick = (e) => {
     if (Math.abs(e.clientX - origin) < 6) {
@@ -91,7 +90,7 @@ export function start(canvas: HTMLCanvasElement) {
     if (
       !dirty &&
       t - since > 1100 &&
-      (reduced.matches || t - prev < (pan === drag ? 32 : 15))
+      (reduced.matches ? t - prev < 1000 : t - prev < (pan === drag ? 32 : 15))
     )
       return;
     const dt = Math.min(0.1, (t - prev) / 1000);

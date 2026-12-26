@@ -358,9 +358,9 @@ export function room(s: T.Scene) {
         0.082,
       ).rotation.x = -0.15;
   }
-  bench(-2.9, -0.42, 3.68);
-  bench(-0.15, 1.72, 3.21);
-  for (let x of [-1.28, 0.97])
+  bench(-3.41, -0.32, 2.62);
+  bench(-0.05, 1.72, 2.68);
+  for (let x of [-0.98, 0.94])
     box(
       x,
       1.14,
@@ -394,9 +394,9 @@ export function room(s: T.Scene) {
     }
   }
   box(-1.94, 2.25, -3, 2.65, 0.115, 0.73, oak);
-  plant(-2.76, 2.31, -3, 0.8);
+  plant(-2.87, 2.31, -3, 0.63);
   // Turned nose and swept, bevelled fins on a brass museum stand
-  const rx = -1.45,
+  const rx = -2.08,
     rz = -2.9,
     red = 0xa4231d,
     silver = 0xc5c7c5;
@@ -457,17 +457,36 @@ export function room(s: T.Scene) {
       iron,
     );
   // Bar
-  box(3.08, 0.68, -1.68, 5, 1.34, 1, oak);
-  for (let i = 0; i < 60; i++)
-    box(0.65 + i * 0.082, 0.67, -1.15, 0.045, 1.3, 0.076, dark);
-  box(3.08, 1.36, -1.66, 5.24, 0.15, 1.28, oak, 0.05);
-  box(3.08, 1.23, -1.09, 5, 0.032, 0.034, bulb);
+  // Fluted walnut counter, brass rail and illuminated work surface
+  box(1.81, 0.67, -1.53, 7.62, 1.34, 1.08, dark);
+  for (let i = 0; i < 90; i++)
+    box(-1.95 + i * 0.084, 0.68, -0.969, 0.048, 1.2, 0.073, oak);
+  box(1.81, 1.36, -1.53, 7.82, 0.15, 1.24, oak, 0.047);
+  box(1.81, 1.254, -0.916, 7.76, 0.027, 0.034, bulb);
+  box(1.81, 0.23, -0.91, 7.73, 0.032, 0.042, brass);
+  for (let x of [-1.9, -0.1, 1.75, 3.67, 5.53])
+    box(x, 0.71, -0.917, 0.048, 1.14, 0.038, brass);
+  // Glazed tile backsplash beneath the menu
+  for (let i = 0; i < 13; i++)
+    for (let j = 0; j < 4; j++)
+      box(
+        -0.46 + i * 0.39,
+        1.44 + j * 0.228,
+        -3.424,
+        0.379,
+        0.215,
+        0.044,
+        [0x315049, 0x455e50, 0x40574e][(i + 2 * j) % 3],
+        0.012,
+      );
+  box(1.86, 2.283, -3.35, 5.06, 0.065, 0.22, oak);
+  box(1.86, 2.249, -3.231, 5.06, 0.017, 0.023, bulb);
   for (let [x, y, w, h, t] of [
     [
-      1.32,
-      2.94,
-      2.55,
-      1.57,
+      2.29,
+      3.32,
+      2.17,
+      1.49,
       sign([
         "Evening Café",
         "—   HOUSE MENU   —",
@@ -499,13 +518,248 @@ export function room(s: T.Scene) {
     box(x, y, -3.39, w + 0.16, h + 0.16, 0.19, oak, 0.04);
     box(x, y, -3.28, w, h, 0.04, t);
   }
-  box(1.6, 1.86, -1.66, 1.36, 0.81, 0.72, 0x697072, 0.1);
-  box(1.6, 1.79, -1.29, 1.21, 0.5, 0.1, iron);
-  for (let x of [1.28, 1.91]) {
-    cyl(x, 1.97, -1.19, 0.136, 0.13, brass);
-    box(x + 0.15, 1.91, -1.14, 0.34, 0.05, 0.06, iron);
-    cyl(x, 1.61, -1.2, 0.134, 0.2, cream, 0.084);
-    cyl(x, 2.36, -1.56, 0.12, 0.2, cream);
+  // Coffee station and register
+  const black = 0x14141a,
+    skin = 0xf1b58e,
+    hair = 0x100f15;
+  box(-1.19, 1.83, -1.51, 1.27, 0.79, 0.68, 0x35524d, 0.09);
+  box(-1.19, 1.764, -1.153, 1.12, 0.485, 0.085, iron, 0.034);
+  box(-1.19, 2.105, -1.14, 1.22, 0.043, 0.042, brass);
+  box(-1.19, 1.479, -1.131, 1.22, 0.073, 0.302, silver, 0.024);
+  for (let x of [-1.47, -0.92]) {
+    cyl(x, 1.971, -1.091, 0.127, 0.11, brass);
+    box(x + 0.126, 1.935, -1.032, 0.29, 0.04, 0.059, iron, 0.019);
+    cyl(x, 1.61, -1.079, 0.115, 0.2, cream, 0.079);
+    cyl(x, 2.32, -1.51, 0.125, 0.19, cream, 0.098);
+    oval(x, 2.158, -1.164, 0.029, 0.029, 0.022, bulb);
+  }
+  for (let i = 0; i < 4; i++)
+    cyl(2.28, 1.47 + i * 0.051, -1.41, 0.192, 0.052, cream, 0.161);
+  box(1.36, 1.51, -1.49, 0.857, 0.151, 0.62, black, 0.045);
+  box(1.36, 1.531, -1.163, 0.704, 0.021, 0.014, brass);
+  cyl(1.36, 1.704, -1.5, 0.085, 0.34, iron);
+  box(1.36, 1.954, -1.5, 0.825, 0.496, 0.082, black, 0.039).rotation.x = -0.27;
+  const tillFace = paint((c) => {
+    c.fillStyle = "#102021";
+    c.fillRect(0, 0, 1024, 1024);
+    c.fillStyle = "#ffd495";
+    c.font = "112px Georgia";
+    c.textAlign = "center";
+    c.fillText("Evening Café", 512, 325);
+    c.font = "180px monospace";
+    c.fillText("$8.80", 512, 720);
+  });
+  box(
+    1.36,
+    1.963,
+    -1.452,
+    0.742,
+    0.401,
+    0.014,
+    new T.MeshBasicMaterial({ map: tillFace }),
+  ).rotation.x = -0.27;
+  box(1.36, 1.974, -1.562, 0.719, 0.383, 0.018, 0x38494c).rotation.x = -0.27;
+  const taskLight = new T.PointLight(0xffd5a0, 3.8, 3.6);
+  taskLight.position.set(-0.16, 3.64, -1.26);
+  s.add(taskLight);
+  const worker = new T.Group(),
+    face = new T.Group();
+  s.add(worker);
+  worker.add(face);
+  worker.position.set(0.18, 0, -2.42);
+  const shoulders = 0x1e1e23;
+  worker.add(cyl(0, 1.854, 0, 0.386, 1.018, black, 0.324));
+  worker.children.at(-1)!.scale.z = 0.653;
+  tuft(worker, 0, 2.317, 0, 0.473, 0.181, 0.255, shoulders);
+  worker.add(
+    cyl(0, 2.523, 0, 0.138, 0.319, skin),
+    cyl(0, 2.456, 0, 0.189, 0.112, black),
+  );
+  for (let i = 0; i < 3; i++)
+    worker.add(cyl(0, 2.425 + i * 0.031, 0, 0.191, 0.013, 0x2b2b31));
+  face.position.set(0, 2.86, 0.033);
+  tuft(face, 0, 0.038, 0, 0.282, 0.328, 0.268, skin);
+  tuft(face, 0, -0.086, 0.035, 0.249, 0.236, 0.224, skin);
+  tuft(face, 0, -0.068, 0.26, 0.043, 0.062, 0.043, 0xe9a17a);
+  for (let side of [-1, 1]) {
+    tuft(face, side * 0.257, -0.035, 0.006, 0.051, 0.084, 0.056, skin);
+    tuft(face, side * 0.256, 0.081, -0.013, 0.036, 0.144, 0.147, hair);
+    stroke(
+      face,
+      [
+        [side * 0.049, 0.065, 0.248],
+        [side * 0.108, 0.083, 0.236],
+        [side * 0.174, 0.069, 0.206],
+      ],
+      0.013,
+      hair,
+    );
+    tuft(face, side * 0.107, 0.003, 0.244, 0.026, 0.032, 0.012, 0x20171a);
+    tuft(face, side * 0.112, 0.014, 0.255, 0.006, 0.006, 0.005, cream);
+    stroke(
+      face,
+      [
+        [side * 0.006, -0.126, 0.256],
+        [side * 0.062, -0.132, 0.247],
+        [side * 0.09, -0.146, 0.234],
+      ],
+      0.006,
+      0x795445,
+    );
+    stroke(
+      face,
+      [
+        [side * 0.038, -0.275, 0.178],
+        [side * 0.131, -0.224, 0.173],
+        [side * 0.205, -0.135, 0.14],
+        [side * 0.241, -0.064, 0.09],
+      ],
+      0.012,
+      0x89614c,
+    );
+  }
+  stroke(
+    face,
+    [
+      [-0.07, -0.157, 0.238],
+      [0, -0.166, 0.243],
+      [0.07, -0.157, 0.238],
+    ],
+    0.008,
+    0x7f4136,
+  );
+  tuft(face, 0, 0.19, -0.05, 0.307, 0.244, 0.279, hair);
+  for (let i = 0; i < 7; i++)
+    tuft(
+      face,
+      -0.221 + i * 0.071,
+      0.243 + 0.04 * Math.sin(i * 0.84),
+      0.143,
+      0.09,
+      0.142,
+      0.131,
+      i % 2 ? hair : 0x19171b,
+    ).rotation.z = -0.62;
+  // The two wrists follow the pitcher and cup. Solve elbow positions from shoulder and wrist.
+  const vec = T.Vector3,
+    up = new vec(0, 1, 0);
+  const motionRig = new T.Group();
+  s.add(motionRig);
+  function arm(side: number) {
+    const upper = cyl(0, 0, 0, 0.116, 1, shoulders, 0.139),
+      lower = cyl(0, 0, 0, 0.089, 1, black, 0.118);
+    const joint = oval(0, 0, 0, 0.119, 0.121, 0.119, shoulders),
+      hand = oval(0, 0, 0, 0.092, 0.088, 0.115, skin);
+    const thumb = oval(0, 0, 0, 0.044, 0.048, 0.079, skin);
+    const cuff = cyl(0, 0, 0, 0.095, 0.095, 0x2e2b2b);
+    motionRig.add(upper, lower, joint, hand, thumb, cuff);
+    const axis = new vec();
+    function bone(m: T.Mesh, a: T.Vector3, b: T.Vector3) {
+      m.position.lerpVectors(a, b, 0.5);
+      axis.subVectors(b, a);
+      m.scale.y = axis.length();
+      m.quaternion.setFromUnitVectors(up, axis.normalize());
+    }
+    const start = new vec(),
+      jointDir = new vec(),
+      bend = new vec();
+    return (target: T.Vector3) => {
+      start
+        .set(side * 0.391, 2.29, 0.008)
+        .applyQuaternion(worker.quaternion)
+        .add(worker.position);
+      jointDir.subVectors(target, start);
+      const flex = Math.sqrt(
+        Math.max(0.003, 0.56 ** 2 - jointDir.lengthSq() * 0.25),
+      );
+      jointDir.normalize();
+      bend.set(side * 0.62, -1, -0.28);
+      bend.addScaledVector(jointDir, -bend.dot(jointDir)).normalize();
+      joint.position
+        .lerpVectors(start, target, 0.5)
+        .addScaledVector(bend, flex);
+      bone(upper, start, joint.position);
+      bone(lower, joint.position, target);
+      cuff.quaternion.copy(lower.quaternion);
+      cuff.position.lerpVectors(joint.position, target, 0.83);
+      hand.position.copy(target);
+      thumb.position.copy(target);
+      thumb.position.y += 0.059;
+      thumb.position.x -= side * 0.048;
+    };
+  }
+  const leftArm = arm(-1),
+    rightArm = arm(1);
+  const jug = new T.Group(),
+    mug = new T.Group();
+  s.add(jug, mug);
+  jug.add(
+    cyl(0, 0, 0, 0.115, 0.289, silver, 0.139),
+    cyl(0, 0.146, 0, 0.105, 0.006, cream),
+    box(0.111, 0.123, 0, 0.09, 0.052, 0.064, silver, 0.022),
+  );
+  jug.add(mesh(new T.TorusGeometry(0.094, 0.019, 8, 24), -0.139, 0, 0, silver));
+  mug.position.set(0.33, 1.575, -1.69);
+  mug.add(
+    cyl(0, 0, 0, 0.153, 0.233, cream, 0.092),
+    cyl(0, 0.117, 0, 0.144, 0.006, 0x833e17),
+    mesh(new T.TorusGeometry(0.073, 0.019, 8, 24), 0.153, 0.018, 0, cream),
+  );
+  cyl(0.33, 1.451, -1.69, 0.243, 0.03, cream);
+  const milk = cyl(0, 0, 0, 0.013, 1, cream);
+  const foam = cyl(0.33, 1.7, -1.69, 0.107, 0.005, cream);
+  motionRig.add(milk, foam);
+  const mist = Array.from({ length: 7 }, () =>
+    haze(0.33, 1.75, -1.69, 0.14, 0xfff6df, 0.13),
+  );
+  const lip = new vec(),
+    wrist = new vec(),
+    support = new vec(),
+    end = new vec(0.33, 1.703, -1.69);
+  function serve(sec: number) {
+    const t = sec % 14;
+    const ease = (a: number, b: number) => T.MathUtils.smootherstep(t, a, b);
+    const lift = ease(1, 3) - ease(7, 9),
+      pour = ease(3, 4) - ease(6, 7);
+    const register = ease(9, 10.8) - ease(12.6, 14);
+    worker.position.x = 0.163 + 0.601 * register;
+    worker.rotation.y = 0.27 * register - 0.082 * lift;
+    worker.position.y = 0.009 * Math.sin(sec * 2.1);
+    face.rotation.x = 0.273 + 0.105 * lift + 0.035 * Math.cos(sec * 2);
+    face.rotation.y = 0.25 * register - 0.14 * Math.cos(sec * 0.8);
+    jug.rotation.z = -1.06 * pour;
+    jug.position.set(
+      -0.239 + 0.287 * lift + 0.018 * Math.sin(sec * 7) * pour,
+      1.585 + 0.46 * lift - 0.1 * pour,
+      -1.68,
+    );
+    wrist.set(-0.184, 0, 0).applyQuaternion(jug.quaternion).add(jug.position);
+    wrist.lerp(support.set(0.51, 1.55, -1.818), register);
+    leftArm(wrist);
+    const tap = Math.sin(t * 10);
+    support
+      .set(0.551, 1.58 + 0.024 * lift, -1.686)
+      .lerp(
+        wrist.set(
+          1.24 + 0.102 * Math.cos(t * 6),
+          1.966 + 0.042 * tap,
+          -1.696 + 0.052 * tap,
+        ),
+        register,
+      );
+    rightArm(support);
+    lip.set(0.149, 0.136, 0).applyQuaternion(jug.quaternion).add(jug.position);
+    milk.visible = pour > 0.64;
+    milk.position.lerpVectors(lip, end, 0.5);
+    milk.scale.y = lip.distanceTo(end);
+    milk.quaternion.setFromUnitVectors(up, lip.sub(end).normalize());
+    foam.scale.setScalar(0.05 + 0.95 * (ease(3.7, 6.6) - ease(12, 14)));
+    mist.forEach((m, i) => {
+      let u = (i / 7 + sec * 0.5) % 1;
+      m.position.y = 1.72 + u * 0.45;
+      m.position.x = 0.33 + 0.057 * Math.sin(7 * u + sec);
+      m.material.opacity = 0.17 * (1 - u);
+    });
   }
   plant(4.94, 1.44, -1.55, 0.82);
   box(3.68, 1.56, -1.39, 0.82, 0.23, 0.51, 0x802521, 0.095);
@@ -525,9 +779,9 @@ export function room(s: T.Scene) {
   s.add(new T.HemisphereLight(0xffe3cf, 0xa97b86, 0.83));
   for (let [x, y, z] of [
     [-3.48, 3.52, 0.14],
-    [-0.15, 3.99, 2.54],
-    [3.18, 3.88, 1.22],
-    [1.44, 5.65, -2.3],
+    [-0.98, 4.08, 2.54],
+    [3.69, 4.23, 1.22],
+    [0.25, 4.69, -2.65],
   ]) {
     cyl(x, y + 1.56, z, 0.017, 3, iron);
     cyl(x, y + 0.24, z, 0.098, 0.26, brass);
@@ -543,7 +797,7 @@ export function room(s: T.Scene) {
   sky.position.set(-5, 4, 2);
   s.add(sky);
   for (let [x, z, w, d, y] of [
-    [-0.31, 2.96, 3.35, 1.58, 1],
+    [-0.04, 2.96, 2.62, 1.58, 1],
     [-3, 0.84, 2, 1.26, 1.08],
   ]) {
     shade(x, 0.006, z, w * 1.65, d * 1.8);
@@ -587,17 +841,6 @@ export function room(s: T.Scene) {
   const steam = Array.from({ length: 12 }, () =>
     haze(0.53, 1.44, 2.8, 0.2, 0xffedda, 0.12),
   );
-  box(-1.48, 1.045, 2.68, 0.63, 0.083, 0.79, 0x214141, 0.035).rotation.y = 0.15;
-  box(
-    -1.48,
-    1.09,
-    2.68,
-    0.57,
-    0.01,
-    0.73,
-    sign(["Field notes", "✦", "D. GULLER"]),
-  ).rotation.y = 0.15;
-  cyl(-1.9, 1.022, 2.75, 0.023, 0.67, brass).rotation.x = 1.57;
   // Reading table and collectible
   shade(2.88, 0.01, 1.43, 2.45, 1.99);
   cyl(2.88, 0.07, 1.43, 0.39, 0.13, iron, 0.58);
@@ -657,18 +900,18 @@ export function room(s: T.Scene) {
         oval(x, 1.15 + h, z, 0.041, 0.041, 0.041, f);
       }
     }
-  for (let x of [1, 2.42, 3.84]) {
+  for (let x of [-1.2, 0.33, 1.91, 3.51, 4.96]) {
     cyl(x, 0.58, -0.45, 0.049, 1.12, iron);
     cyl(x, 0.04, -0.45, 0.24, 0.066, iron);
     cyl(x, 1.1, -0.45, 0.309, 0.146, olive);
     cyl(x, 0.51, -0.45, 0.19, 0.031, brass);
   }
   shade(-3, 1.084, 0.84, 2, 1.4);
-  shade(-1.5, 1.006, 2.68, 1.23, 1.43);
+
   shade(-0.59, 1.006, 3, 1.33, 1.65);
 
   shade(3.68, 1.439, -1.39, 1.68, 0.92);
-  shade(1.6, 1.439, -1.68, 2.5, 1.5);
+  shade(-1.18, 1.439, -1.5, 2.1, 1.33);
   shade(-2.9, 0.01, -0.33, 6.4, 3.2);
   shade(0, 0.01, 1.72, 6, 3);
   for (let i = 0; i < 4; i++) {
@@ -681,7 +924,7 @@ export function room(s: T.Scene) {
       box(x, y, -2.94, 0.122, 0.141, 0.01, cream);
     }
   }
-  // A curled ginger cat on the reading chair. Keep moving parts out of the static batch.
+  // A curled gray tabby on the reading chair. Keep moving parts out of the static batch.
   const cat = new T.Group(),
     head = new T.Group();
   s.add(cat);
@@ -690,9 +933,9 @@ export function room(s: T.Scene) {
   cat.add(head);
   head.position.set(-0.32, 0.234, 0.196);
   head.rotation.z = -0.16;
-  const fur = 0xda813e,
-    tabby = 0x8b421f,
-    bib = 0xffdfaf;
+  const fur = 0x89909e,
+    tabby = 0x0d1017,
+    bib = 0xd9dce0;
   function tuft(
     parent: T.Group,
     x: number,
@@ -855,7 +1098,7 @@ export function room(s: T.Scene) {
   );
 
   plant(-4.56, 0, 4.02, 0.89);
-  // Brass clock above the reading chair, set to café time.
+  // Brass clock above the reading chair, set to local time.
   const clock = new T.Group();
   s.add(clock);
   clock.position.set(6.49, 3.35, 2.26);
@@ -917,7 +1160,13 @@ export function room(s: T.Scene) {
   }
   return (time: number) => {
     const sec = time * 0.001;
-    const seconds = 9 * 3600 + 38 * 60 + sec;
+    const now = new Date();
+    const seconds =
+      (now.getHours() % 12) * 3600 +
+      now.getMinutes() * 60 +
+      now.getSeconds() +
+      (time === 0 ? 0 : now.getMilliseconds() * 0.001);
+    serve(sec);
     hands.forEach(
       (hand, i) =>
         (hand.rotation.z = (-Math.PI * 2 * seconds) / [43200, 3600, 60][i]),

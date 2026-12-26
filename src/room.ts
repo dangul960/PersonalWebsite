@@ -605,16 +605,16 @@ export function room(s: T.Scene) {
     if(i%2===1) tuft(face,x*.159+.009,.192+.127*arch+.014*Math.sin(i*2),.106+.053*arch,.033,.032,.031,0x1b1818)
     tuft(face,x*.153,.206+.095*arch,.015,.057,.062,.077,hair)
   }
-  tuft(face,0,-.045,.205,.0204,.0524,.0204,skin)
-  tuft(face,0,-.08,.217,.0243,.0184,.0184,0xecab84)
+  tuft(face,0,-.037,.205,.0204,.0564,.0204,skin)
+  tuft(face,0,-.076,.217,.0243,.0184,.0184,0xecab84)
   for(const side of [-1,1]){
     tuft(face,side*.195,-.044,-.006,.036,.062,.035,skin)
     tuft(face,side*.185,.076,.008,.024,.105,.082,hair)
-    stroke(face,[[side*.03,.045,.205],[side*.086,.057,.19],[side*.115,.055,.17]],.0136,0x2a1b17)
-    stroke(face,[[side*.11,.055,.174],[side*.132,.049,.157],[side*.147,.039,.142]],.0087,0x2a1b17)
+    stroke(face,[[side*.03,.050,.205],[side*.086,.062,.19],[side*.115,.060,.17]],.0136,0x2a1b17)
+    stroke(face,[[side*.11,.060,.174],[side*.132,.054,.157],[side*.147,.044,.142]],.0087,0x2a1b17)
     const eye=new T.Group()
     face.add(eye)
-    eye.position.set(side*.085,-.012,.189)
+    eye.position.set(side*.085,.006,.19)
     eye.rotation.y=side*.43
     eye.scale.set(1.28,1.53,1.11)
     tuft(eye,0,0,0,.036,.014,.006,0xffe6cb)

@@ -481,6 +481,13 @@ export function room(s: T.Scene) {
       );
   box(1.86, 2.283, -3.35, 5.06, 0.065, 0.22, oak);
   box(1.86, 2.249, -3.231, 5.06, 0.017, 0.023, bulb);
+  const menu = [
+    {name:"Celsius", cents:400},
+    {name:"Black coffee", cents:300},
+    {name:"Diet Coke", cents:250},
+    {name:"Cinnamon roll", cents:450},
+  ]
+  const money = (cents:number) => (cents/100).toFixed(2)
   for (let [x, y, w, h, t] of [
     [
       1.86,
@@ -495,10 +502,10 @@ export function room(s: T.Scene) {
         c.fillText("Homebrewed Java",512,136)
         c.fillStyle="#dabe87"; c.font="38px Georgia"
         c.fillText("—   HOUSE MENU   —",512,210)
-        c.fillStyle="#fff0d5";c.font="66px Georgia"
-        ;["Espresso","Flat white","Cortado","Croissant"].forEach((item,i)=>{
-          c.textAlign="left";c.fillText(item,78,315+i*102)
-          c.textAlign="right";c.fillText(["3.00","4.50","4.00","3.50"][i],942,315+i*102)
+        c.fillStyle="#fff0d5";c.font="59px Georgia"
+        menu.forEach((item,i)=>{
+          c.textAlign="left";c.fillText(item.name,65,315+i*102)
+          c.textAlign="right";c.fillText(money(item.cents),942,315+i*102)
         })
       })}),
     ],
@@ -547,9 +554,9 @@ export function room(s: T.Scene) {
   const total=paint(c=>{
     c.scale(1,.72/.50)
     c.fillStyle="#132527";c.fillRect(0,0,1024,712)
-    c.textAlign="center";c.fillStyle="#f2cc8c";c.font="bold 110px sans-serif"
-    c.fillText("TOTAL",512,189)
-    c.fillStyle="#fff6da";c.font="bold 302px Georgia";c.fillText("$8.80",512,520)
+    c.textAlign="center";c.fillStyle="#f2cc8c";c.font="italic 154px Georgia"
+    c.fillText("Homebrewed",512,315)
+    c.font="italic 232px Georgia";c.fillText("Java",512,555)
   })
   display.add(box(0,0,0,.82,.60,.095,black,.045),
     mesh(new T.PlaneGeometry(.72,.50),0,0,.049,new T.MeshBasicMaterial({map:total})),
@@ -597,8 +604,19 @@ export function room(s: T.Scene) {
     tuft(face,side*.185,.076,.008,.034,.116,.095,hair)
     stroke(face,[[side*.04,.042,.204],[side*.085,.053,.191],[side*.13,.042,.159]],.011,0x33211f)
     stroke(face,[[side*.052,-.012,.201],[side*.084,-.019,.191],[side*.113,-.012,.173]],.008,0x301d19)
-    stroke(face,[[side*.064,-.217,.147],[side*.116,-.19,.126],[side*.15,-.151,.101]],.007,0x976853)
   }
+  // Fade a short beard into the cheeks along the sculpted jaw.
+  const jaw=face.children[0] as T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>
+  const tint=[], vertices=jaw.geometry.attributes.position
+  const beard=new T.Color(0x795341), complexion=new T.Color(skin)
+  for(let i=0;i<vertices.count;i++){
+    const x=Math.abs(vertices.getX(i)), y=vertices.getY(i)
+    const edge=-.143+.096*T.MathUtils.smoothstep(x,.07,.19)
+    const weight=.65*(1-T.MathUtils.smoothstep(y,edge-.092,edge+.035))
+    tint.push(...complexion.clone().lerp(beard,weight).toArray())
+  }
+  jaw.geometry.setAttribute("color",new T.Float32BufferAttribute(tint,3))
+  jaw.material=new T.MeshStandardMaterial({vertexColors:true,roughness:.92})
   stroke(face,[[-.055,-.123,.192],[0,-.137,.198],[.055,-.123,.192]],.007,0x8a463a)
   // The two wrists follow the pitcher and cup. Solve elbow positions from shoulder and wrist.
   const vec = T.Vector3,
@@ -776,20 +794,26 @@ export function room(s: T.Scene) {
     0.507,
     0.01,
     0.89,
-    sign(
-      [
-        "Homebrewed Java",
-        "TABLE  04",
-        "Flat white   4.50",
-        "Croissant    3.50",
-        "────────────────",
-        "Subtotal     8.00",
-        "Tax          0.80",
-        "TOTAL       $8.80",
-        "Thank you!",
-      ],
-      true,
-    ),
+    paint(c=>{
+      const subtotal=menu.reduce((sum,item)=>sum+item.cents,0)
+      const tax=Math.round(subtotal*.10)
+      c.scale(1,.507/.89)
+      c.fillStyle="#fff4de";c.fillRect(0,0,1024,1800)
+      c.fillStyle="#37231c";c.textAlign="center";c.font="italic 113px Georgia"
+      c.fillText("Homebrewed Java",512,183)
+      c.font="65px monospace";c.fillText("TABLE 04",512,308)
+      const line=(name:string, value:string,y:number)=>{
+        c.textAlign="left";c.fillText(name,58,y)
+        c.textAlign="right";c.fillText(value,966,y)
+      }
+      for(const y of [380,975,1320])c.fillRect(58,y,908,4)
+      c.font="74px Georgia"
+      menu.forEach(({name,cents},i)=>line(name,money(cents),510+i*130))
+      line("Subtotal",money(subtotal),1100)
+      line("Tax",money(tax),1230)
+      c.font="bold 96px Georgia";line("TOTAL","$"+money(subtotal+tax),1470)
+      c.textAlign="center";c.font="italic 80px Georgia";c.fillText("Thank you!",512,1660)
+    }),
   ).rotation.y = -0.06;
   shade(0.53, 1.004, 2.8, 1.26, 1);
   cyl(0.53, 1.032, 2.8, 0.372, 0.057, cream, 0.28);
@@ -802,23 +826,23 @@ export function room(s: T.Scene) {
     haze(0.53, 1.44, 2.8, 0.2, 0xffedda, 0.12),
   );
   // Reading table and collectible
-  shade(2.88, 0.01, 1.43, 2.45, 1.99);
-  cyl(2.88, 0.07, 1.43, 0.39, 0.13, iron, 0.58);
-  cyl(2.88, 0.61, 1.43, 0.081, 1.07, iron);
-  cyl(2.88, 0.99, 1.43, 0.94, 0.048, brass);
-  cyl(2.88, 1.06, 1.43, 0.965, 0.12, oak);
+  shade(2.26, 0.01, 1.04, 2.45, 1.99);
+  cyl(2.26, 0.07, 1.04, 0.39, 0.13, iron, 0.58);
+  cyl(2.26, 0.61, 1.04, 0.081, 1.07, iron);
+  cyl(2.26, 0.99, 1.04, 0.735, 0.048, brass);
+  cyl(2.26, 1.06, 1.04, 0.76, 0.12, oak);
   for (let [y, a, f] of [
     [1.16, 0.06, 0x3b5146],
     [1.244, -0.11, 0x853829],
   ]) {
     for (let dy of [-0.035, 0.035])
-      box(2.57, y + dy, 1.5, 0.73, 0.015, 0.57, f, 0.006).rotation.y = a;
-    box(2.57, y, 1.5, 0.7, 0.06, 0.54, cream).rotation.y = a;
+      box(2.05, y + dy, 1.11, 0.73, 0.015, 0.57, f, 0.006).rotation.y = a;
+    box(2.05, y, 1.11, 0.7, 0.06, 0.54, cream).rotation.y = a;
   }
-  plant(3.27, 1.12, 1.19, 0.73);
-  const px = 2.56,
+  plant(2.66, 1.12, 0.91, 0.53);
+  const px = 2.04,
     py = 1.52,
-    pz = 1.5;
+    pz = 1.11;
   shade(px, 1.292, pz, 0.65, 0.54);
   const shell = new T.MeshStandardMaterial({
     color: 0xdb1e21,
@@ -888,7 +912,7 @@ export function room(s: T.Scene) {
   const cat = new T.Group(),
     head = new T.Group();
   s.add(cat);
-  cat.position.set(3.63, 1.01, 2.18);
+  cat.position.set(4.15, 1.01, 1.94);
   cat.rotation.y = -0.42;
   cat.add(head);
   head.position.set(-0.32, 0.234, 0.196);
@@ -1009,8 +1033,8 @@ export function room(s: T.Scene) {
   }
   for (let i = -2; i <= 2; i++)
     seat.add(oval(0.313 * i, 0.48, -0.516, 0.034, 0.034, 0.02, 0x353c24));
-  shade(3.63, 1.018, 2.18, 1.94, 1.47);
-  shade(3.63, 0.006, 2.18, 3.6, 2.5);
+  shade(4.15, 1.018, 1.94, 1.94, 1.47);
+  shade(4.15, 0.006, 1.94, 3.6, 2.5);
   plant(5.95, 0, 0.18, 2.07);
   cyl(5.62, 1.51, 2.1, 0.035, 2.99, brass);
   cyl(5.62, 0.069, 2.1, 0.341, 0.12, dark);
@@ -1073,7 +1097,7 @@ export function room(s: T.Scene) {
     clock.add(disk);
   }
   const dial=paint(c=>{
-    c.fillStyle="#ffeacd";c.fillRect(0,0,1024,1024);c.translate(512,512)
+    c.fillStyle="#b89c76";c.fillRect(0,0,1024,1024);c.translate(512,512)
     c.fillStyle="#352720";c.textAlign="center";c.textBaseline="middle";c.font="bold 168px Georgia"
     for(let i=0;i<12;i++){
       const a=i*Math.PI/6

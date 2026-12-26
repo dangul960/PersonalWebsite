@@ -106,7 +106,7 @@ export const entries: Item[] = (
       id: "pokemon",
       title: "Pokémon Collection Analytics",
       object: "Poké Ball",
-      pos: [2.56, 1.49, 1.5],
+      pos: [2.04, 1.49, 1.11],
       view: [0.15, 0.65, 1.56],
       intro:
         "I built an AI assistant in Palantir Foundry that recommends Pokémon cards based on a collector’s history and goals. Collectors can ask questions about their holdings and explore a catalog of roughly 30,000 cards and products.",

@@ -40,7 +40,7 @@ function Gallery({photos, label}: {photos:string[][]; label:string}) {
           move(e.key === "ArrowRight" ? 1 : -1);
         }
       }}>
-      <div className="rail" style={photos === chess ? {aspectRatio:index ? "3/4" : "1262/918", maxHeight:"58dvh"} : undefined} ref={rail} tabIndex={0} role="group" aria-label={label}
+      <div className={photos === chess ? "rail chess-rail" : "rail"} ref={rail} tabIndex={0} role="group" aria-label={label}
         onScroll={({currentTarget: el}) => {
           if (el.clientWidth) setIndex(Math.max(0, Math.min(photos.length - 1, Math.round(el.scrollLeft / el.clientWidth))));
         }}>

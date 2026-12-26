@@ -592,7 +592,7 @@ export function room(s: T.Scene) {
     tuft(worker,side*.196,2.18,.283,.019,.019,.009,brass)
   }
   face.position.set(0,2.744,.056)
-  sculpt(face,[[-.248,.024,.036,.109],[-.231,.091,.081,.078],[-.17,.155,.14,.048],[-.07,.192,.19,.018],[.025,.203,.207,0],[.126,.2,.213,-.011],[.2,.172,.168,-.02],[.26,.086,.105,-.02],[.273,0,0,0]],skin)
+  sculpt(face,[[-.248,.042,.036,.115],[-.229,.101,.085,.079],[-.17,.162,.14,.048],[-.07,.192,.19,.018],[.025,.203,.207,0],[.126,.2,.213,-.011],[.2,.172,.168,-.02],[.26,.086,.105,-.02],[.273,0,0,0]],skin)
   // A swept hairline, with a single continuous dark silhouette around the ears.
   tuft(face,0,.094,-.081,.222,.211,.19,hair)
   // Close sides and short waves brushed up from the forehead.
@@ -604,12 +604,22 @@ export function room(s: T.Scene) {
     curl.rotation.set(-.55,.14*x,-.56+.22*Math.sin(i))
     tuft(face,x*.17,.227+.113*arch,.015,.069,.076,.088,hair)
   }
-  tuft(face,0,-.061,.205,.023,.041,.024,0xe4a27d)
+  tuft(face,0,-.047,.205,.018,.047,.017,skin)
+  tuft(face,0,-.079,.214,.022,.017,.017,0xecab84)
   for(const side of [-1,1]){
     tuft(face,side*.195,-.044,-.006,.036,.062,.035,skin)
     tuft(face,side*.185,.076,.008,.034,.116,.095,hair)
-    stroke(face,[[side*.031,.036,.206],[side*.081,.054,.194],[side*.143,.035,.151]],.015,0x221916)
-    stroke(face,[[side*.052,-.012,.201],[side*.084,-.004,.191],[side*.113,-.012,.173]],.008,0x301d19)
+    stroke(face,[[side*.035,.044,.205],[side*.086,.057,.19],[side*.115,.055,.17]],.012,0x2a1b17)
+    stroke(face,[[side*.11,.055,.174],[side*.132,.049,.157],[side*.147,.039,.142]],.008,0x2a1b17)
+    const eye=new T.Group()
+    face.add(eye)
+    eye.position.set(side*.085,-.012,.188)
+    eye.rotation.y=side*.43
+    tuft(eye,0,0,0,.036,.014,.006,0xffe6cb)
+    tuft(eye,-side*.003,-.001,.005,.015,.014,.006,0x432b22)
+    tuft(eye,-side*.003,-.001,.01,.009,.01,.003,0x170f12)
+    tuft(eye,-.006,.004,.014,.004,.004,.002,flat(0xfff5de))
+    stroke(eye,[[-side*.035,-.002,.002],[0,.012,.006],[side*.039,.005,.001]],.005,0x3e2720)
   }
   // Fade a short beard into the cheeks along the sculpted jaw.
   const jaw=face.children[0] as T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>
@@ -618,15 +628,12 @@ export function room(s: T.Scene) {
   for(let i=0;i<vertices.count;i++){
     const x=Math.abs(vertices.getX(i)), y=vertices.getY(i)
     const edge=-.143+.096*T.MathUtils.smoothstep(x,.07,.19)
-    const weight=.65*(1-T.MathUtils.smoothstep(y,edge-.092,edge+.035))
+    const weight=.56*(1-T.MathUtils.smoothstep(y,edge-.078,edge+.03))
     tint.push(...complexion.clone().lerp(beard,weight).toArray())
   }
   jaw.geometry.setAttribute("color",new T.Float32BufferAttribute(tint,3))
-  jaw.material=new T.MeshStandardMaterial({vertexColors:true,roughness:.92})
-  stroke(face,[[-.052,-.122,.189],[-.023,-.13,.196],[.009,-.131,.197],[.036,-.127,.194],[.054,-.119,.189]],.006,0x874d40)
-  for(const side of [-1,1]){
-    tuft(face,side*.083,-.013,.192,.013,.013,.007,0x261913)
-  }
+  jaw.material=new T.MeshStandardMaterial({vertexColors:true,roughness:.84,emissive:0x361f17})
+  stroke(face,[[-.057,-.117,.19],[-.023,-.13,.196],[.009,-.131,.197],[.036,-.127,.194],[.057,-.115,.19]],.0065,0x88483e)
   // The two wrists follow the pitcher and cup. Solve elbow positions from shoulder and wrist.
   const vec = T.Vector3,
     up = new vec(0, 1, 0);
@@ -704,15 +711,23 @@ export function room(s: T.Scene) {
     support = new vec(),
     end = new vec(0.33, 1.703, -1.69);
   function serve(sec: number) {
-    const t = sec % 14;
+    // Three orders per cycle, with a feeding break after the first sale.
+    const cycle = sec % 50, elapsed = cycle - 12
+    const t = (cycle - T.MathUtils.clamp(elapsed,0,8)) % 14
+    const step = (a:number,b:number)=>T.MathUtils.smootherstep(elapsed,a,b)
+    const walk = step(0,2.15)-step(5.75,8)
+    const reach = step(1.32,2.94)-step(4.35,5.58)
+    const sprinkle = step(2.85,3.12)-step(4.12,4.35)
+    const stride = Math.sin(walk*Math.PI)*Math.sin(4*Math.PI*walk)
+
     const ease = (a: number, b: number) => T.MathUtils.smootherstep(t, a, b);
     const lift = ease(1, 3) - ease(7, 9),
       pour = ease(3, 4) - ease(6, 7);
     const register = ease(9, 10.8) - ease(12.6, 14);
-    worker.position.x = 0.163 + 0.601 * register;
-    worker.rotation.y = 0.42 * register + 0.12 * lift;
-    worker.position.y = 0.009 * Math.sin(sec * 2.1);
-    face.rotation.x = 0.12 + 0.17 * lift + 0.035 * Math.cos(sec * 2);
+    worker.position.x = 0.163 + 0.601 * register + 1.33*walk;
+    worker.rotation.y = 0.42 * register + 0.12 * lift - .28*walk;
+    worker.position.y = 0.009 * Math.sin(sec * 2.1)+.032*stride;
+    face.rotation.x = 0.12 + 0.17 * lift + 0.035 * Math.cos(sec * 2)+.29*walk;
     face.rotation.y = 0.24 * register + .23 * lift - .09 * Math.cos(sec * .8);
     jug.rotation.z = -1.06 * pour;
     jug.position.set(
@@ -722,6 +737,9 @@ export function room(s: T.Scene) {
     );
     wrist.set(-0.184, 0, 0).applyQuaternion(jug.quaternion).add(jug.position);
     wrist.lerp(support.set(0.51, 1.55, -1.818), register);
+    wrist.x += 1.28*walk
+    wrist.y += .19*walk
+    wrist.z -= .12*walk
     leftArm(wrist);
     const tap = Math.sin(t * 10);
     support
@@ -734,6 +752,12 @@ export function room(s: T.Scene) {
         ),
         register,
       );
+    // Raise the hand clear of the till before crossing to the open tank.
+    support.x += 1.22*walk + .16*Math.sin(Math.PI*walk)
+    support.z -= .25*Math.sin(Math.PI*walk)
+    support.y += .25*walk
+    support.lerp(wrist.set(2.39+.042*Math.sin(elapsed*12)*sprinkle,
+      2.535+.032*Math.cos(elapsed*12)*sprinkle,-1.476),reach)
     rightArm(support);
     lip.set(0.149, 0.136, 0).applyQuaternion(jug.quaternion).add(jug.position);
     milk.visible = pour > 0.64;
@@ -1134,8 +1158,14 @@ export function room(s: T.Scene) {
   clock.add(oval(0, 0, 0.204, 0.047, 0.047, 0.024, brass));
   const tank=new T.Group()
   tank.scale.setScalar(.81);tank.position.set(2.53,1.44,-1.48);s.add(tank)
-  for(const y of [0,.87]) tank.add(box(0,y,0,1.66,.068,.67,dark,.022),box(0,y+.019,.34,1.61,.014,.01,brass))
-  tank.add(box(0,.43,-.3,1.6,.85,.02,flat(0x175059)),box(0,.815,0,1.57,.014,.59,flat(0x91dacf)))
+  tank.add(box(0,0,0,1.66,.068,.67,dark,.022))
+  for(const d of [-1,1]){
+    tank.add(box(0,.87,d*.3,1.66,.068,.07,dark,.022),box(d*.79,.87,0,.08,.068,.56,dark,.016))
+  }
+  for(const y of [0,.87]) tank.add(box(0,y+.019,.34,1.61,.014,.01,brass))
+  const flakes = Array.from({length:5},()=>oval(0,0,0,.021,.015,.017,flat(0xffda70)))
+  flakes.forEach(m=>tank.add(m))
+  tank.add(box(0,.43,-.3,1.6,.85,.02,flat(0x175059)),box(0,.815,-.27,1.57,.014,.04,flat(0x91dacf)))
   for(const d of [-1,1]){
     tank.add(box(d*.79,.43,.31,.025,.83,.025,brass))
     for(let j=0;j<6;j++)tank.add(oval(d*(.56+.037*j),.21,-.13,.045,.13+.16*rand(),.04,0x4a9865))
@@ -1198,10 +1228,23 @@ export function room(s: T.Scene) {
       now.getSeconds() +
       (time === 0 ? 0 : now.getMilliseconds() * 0.001);
     serve(sec);
-    const phase=sec*.62, beat=Math.sin(sec*5)
-    fish.position.set(.396*Math.sin(phase),.44+.056*Math.sin(2*phase),.102*Math.cos(phase))
-    fish.rotation.y=Math.atan2(.102*Math.sin(phase),.396*Math.cos(phase))
-    fish.rotation.z=.075*Math.cos(phase*2)
+    const feeding = sec%50-12
+    const approach = T.MathUtils.smootherstep(feeding,1.85,3.6)-T.MathUtils.smootherstep(feeding,5,6.8)
+    const phase=sec*Math.PI/5, beat=Math.sin(sec*5)
+    const swim = 1-approach
+    const nibble = Math.sin(feeding*13)*approach
+    fish.position.set(.396*Math.sin(phase)*swim,.44+.056*Math.sin(2*phase)*swim+.137*approach+.013*nibble,.102*Math.cos(phase)*swim)
+    fish.rotation.y=Math.atan2(.102*Math.sin(phase)*swim,.396*Math.cos(phase)*swim-approach)
+    fish.rotation.z=.075*Math.cos(phase*2)*swim+.39*approach+.07*nibble
+    flakes.forEach((flake,i)=>{
+      const release=3.12+i*.235, age=feeding-release
+      flake.visible=age>=0 && age<.86
+      if(!flake.visible)return
+      const drift=T.MathUtils.smoothstep(age,.24,.86)
+      const x=(-.14+.042*Math.sin(release*12))/.81
+      const y=(2.535+.032*Math.cos(release*12)-.088-1.44)/.81
+      flake.position.set(T.MathUtils.lerp(x,-.16,drift),age<.24?y-(y-.81)*(age/.24)**2:.81-.175*drift,.025*Math.sin(i+age*6))
+    })
     fan.rotation.y=.48*beat
     fins.forEach((wing,i)=>{
       wing.rotation.y=(i?1:-1)*(.29+.19*Math.sin(sec*4))

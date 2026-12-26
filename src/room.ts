@@ -601,21 +601,22 @@ export function room(s: T.Scene) {
     const x=(i-4)/4, arch=1-x*x
     const curl=tuft(face,x*.162,.166+.128*arch+.014*Math.sin(i*2),
       .067+.054*arch,.048,.072+.009*arch,.063,i%3===1?0x201b19:hair)
-    curl.rotation.set(-.55,.14*x,-.56+.22*Math.sin(i))
+    curl.rotation.set(-.55,.14*x,-.51+.39*Math.sin(i*1.55))
+    if(i%2===1) tuft(face,x*.159+.009,.192+.127*arch+.014*Math.sin(i*2),.106+.053*arch,.033,.032,.031,0x1b1818)
     tuft(face,x*.153,.206+.095*arch,.015,.057,.062,.077,hair)
   }
-  tuft(face,0,-.045,.205,.021,.054,.021,skin)
-  tuft(face,0,-.08,.217,.025,.019,.019,0xecab84)
+  tuft(face,0,-.045,.205,.0204,.0524,.0204,skin)
+  tuft(face,0,-.08,.217,.0243,.0184,.0184,0xecab84)
   for(const side of [-1,1]){
     tuft(face,side*.195,-.044,-.006,.036,.062,.035,skin)
     tuft(face,side*.185,.076,.008,.024,.105,.082,hair)
-    stroke(face,[[side*.03,.045,.205],[side*.086,.057,.19],[side*.115,.055,.17]],.014,0x2a1b17)
-    stroke(face,[[side*.11,.055,.174],[side*.132,.049,.157],[side*.147,.039,.142]],.009,0x2a1b17)
+    stroke(face,[[side*.03,.045,.205],[side*.086,.057,.19],[side*.115,.055,.17]],.0136,0x2a1b17)
+    stroke(face,[[side*.11,.055,.174],[side*.132,.049,.157],[side*.147,.039,.142]],.0087,0x2a1b17)
     const eye=new T.Group()
     face.add(eye)
     eye.position.set(side*.085,-.012,.189)
     eye.rotation.y=side*.43
-    eye.scale.set(1.32,1.58,1.14)
+    eye.scale.set(1.28,1.53,1.11)
     tuft(eye,0,0,0,.036,.014,.006,0xffe6cb)
     tuft(eye,-side*.003,-.001,.005,.015,.014,.006,0x432b22)
     tuft(eye,-side*.003,-.001,.01,.009,.01,.003,0x170f12)
@@ -634,7 +635,7 @@ export function room(s: T.Scene) {
   }
   jaw.geometry.setAttribute("color",new T.Float32BufferAttribute(tint,3))
   jaw.material=new T.MeshStandardMaterial({vertexColors:true,roughness:.84,emissive:0x361f17})
-  stroke(face,[[-.065,-.12,.193],[-.025,-.133,.199],[.009,-.134,.2],[.038,-.13,.198],[.065,-.118,.193]],.0075,0x88483e)
+  stroke(face,[[-.063,-.12,.193],[-.025,-.133,.199],[.009,-.134,.2],[.038,-.13,.198],[.063,-.118,.193]],.0073,0x88483e)
   // The two wrists follow the pitcher and cup. Solve elbow positions from shoulder and wrist.
   const vec = T.Vector3,
     up = new vec(0, 1, 0);

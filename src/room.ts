@@ -483,12 +483,12 @@ export function room(s: T.Scene) {
   box(1.86, 2.249, -3.231, 5.06, 0.017, 0.023, bulb);
   for (let [x, y, w, h, t] of [
     [
-      2.29,
-      3.32,
+      1.86,
+      3.41,
       2.17,
       1.49,
       sign([
-        "Evening Café",
+        "Homebrewed Java",
         "—   HOUSE MENU   —",
         "Espresso     3.00",
         "Flat white   4.50",
@@ -497,8 +497,8 @@ export function room(s: T.Scene) {
       ]),
     ],
     [
-      4.08,
-      2.84,
+      -1.17,
+      3.41,
       1,
       1.34,
       sign(
@@ -533,8 +533,6 @@ export function room(s: T.Scene) {
     cyl(x, 2.32, -1.51, 0.125, 0.19, cream, 0.098);
     oval(x, 2.158, -1.164, 0.029, 0.029, 0.022, bulb);
   }
-  for (let i = 0; i < 4; i++)
-    cyl(2.28, 1.47 + i * 0.051, -1.41, 0.192, 0.052, cream, 0.161);
   box(1.36, 1.51, -1.49, 0.857, 0.151, 0.62, black, 0.045);
   box(1.36, 1.531, -1.163, 0.704, 0.021, 0.014, brass);
   cyl(1.36, 1.704, -1.5, 0.085, 0.34, iron);
@@ -545,7 +543,7 @@ export function room(s: T.Scene) {
     c.fillStyle = "#ffd495";
     c.font = "112px Georgia";
     c.textAlign = "center";
-    c.fillText("Evening Café", 512, 325);
+    c.fillText("Homebrewed Java", 512, 325, 920);
     c.font = "180px monospace";
     c.fillText("$8.80", 512, 720);
   });
@@ -577,10 +575,10 @@ export function room(s: T.Scene) {
   );
   for (let i = 0; i < 3; i++)
     worker.add(cyl(0, 2.425 + i * 0.031, 0, 0.191, 0.013, 0x2b2b31));
-  face.position.set(0, 2.86, 0.033);
+  face.scale.set(.81,.87,.83); face.position.set(0, 2.80, 0.033);
   tuft(face, 0, 0.038, 0, 0.282, 0.328, 0.268, skin);
   tuft(face, 0, -0.086, 0.035, 0.249, 0.236, 0.224, skin);
-  tuft(face, 0, -0.068, 0.26, 0.043, 0.062, 0.043, 0xe9a17a);
+  tuft(face, 0, -0.068, 0.26, 0.032, 0.054, 0.03, 0xe9a17a);
   for (let side of [-1, 1]) {
     tuft(face, side * 0.257, -0.035, 0.006, 0.051, 0.084, 0.056, skin);
     tuft(face, side * 0.256, 0.081, -0.013, 0.036, 0.144, 0.147, hair);
@@ -594,18 +592,8 @@ export function room(s: T.Scene) {
       0.013,
       hair,
     );
-    tuft(face, side * 0.107, 0.003, 0.244, 0.026, 0.032, 0.012, 0x20171a);
+    tuft(face, side * 0.107, 0.003, 0.244, 0.023, 0.018, 0.012, 0x20171a);
     tuft(face, side * 0.112, 0.014, 0.255, 0.006, 0.006, 0.005, cream);
-    stroke(
-      face,
-      [
-        [side * 0.006, -0.126, 0.256],
-        [side * 0.062, -0.132, 0.247],
-        [side * 0.09, -0.146, 0.234],
-      ],
-      0.006,
-      0x795445,
-    );
     stroke(
       face,
       [
@@ -725,7 +713,7 @@ export function room(s: T.Scene) {
     worker.position.x = 0.163 + 0.601 * register;
     worker.rotation.y = 0.27 * register - 0.082 * lift;
     worker.position.y = 0.009 * Math.sin(sec * 2.1);
-    face.rotation.x = 0.273 + 0.105 * lift + 0.035 * Math.cos(sec * 2);
+    face.rotation.x = 0.16 + 0.105 * lift + 0.035 * Math.cos(sec * 2);
     face.rotation.y = 0.25 * register - 0.14 * Math.cos(sec * 0.8);
     jug.rotation.z = -1.06 * pour;
     jug.position.set(
@@ -818,7 +806,7 @@ export function room(s: T.Scene) {
     0.89,
     sign(
       [
-        "Evening Café",
+        "Homebrewed Java",
         "TABLE  04",
         "Flat white   4.50",
         "Croissant    3.50",
@@ -928,7 +916,7 @@ export function room(s: T.Scene) {
   const cat = new T.Group(),
     head = new T.Group();
   s.add(cat);
-  cat.position.set(4.58, 1.01, 3.13);
+  cat.position.set(3.63, 1.01, 2.18);
   cat.rotation.y = -0.42;
   cat.add(head);
   head.position.set(-0.32, 0.234, 0.196);
@@ -1049,8 +1037,8 @@ export function room(s: T.Scene) {
   }
   for (let i = -2; i <= 2; i++)
     seat.add(oval(0.313 * i, 0.48, -0.516, 0.034, 0.034, 0.02, 0x353c24));
-  shade(4.58, 1.018, 3.13, 1.94, 1.47);
-  shade(4.58, 0.006, 3.13, 3.6, 2.5);
+  shade(3.63, 1.018, 2.18, 1.94, 1.47);
+  shade(3.63, 0.006, 2.18, 3.6, 2.5);
   plant(5.95, 0, 0.18, 2.07);
   cyl(5.62, 1.51, 2.1, 0.035, 2.99, brass);
   cyl(5.62, 0.069, 2.1, 0.341, 0.12, dark);
@@ -1101,8 +1089,8 @@ export function room(s: T.Scene) {
   // Brass clock above the reading chair, set to local time.
   const clock = new T.Group();
   s.add(clock);
-  clock.position.set(6.49, 3.35, 2.26);
-  clock.rotation.y = -Math.PI / 2;
+  clock.position.set(3.94, 3.45, -3.36);
+  clock.scale.setScalar(.91);
   for (const [radius, depth, f] of [
     [0.79, 0, dark],
     [0.742, 0.069, brass],
@@ -1143,6 +1131,37 @@ export function room(s: T.Scene) {
     return pivot;
   });
   clock.add(oval(0, 0, 0.204, 0.047, 0.047, 0.024, brass));
+  const dial = paint(c=>{
+    c.fillStyle="#fff2cf"; c.fillRect(0,0,1024,1024);
+    c.fillStyle="#402820"; c.font="bold 100px Georgia"; c.textAlign="center"; c.textBaseline="middle";
+    for(let i=1;i<=12;i++){
+      const a=i*Math.PI/6;
+      c.fillText(String(i),512+390*Math.sin(a),512-390*Math.cos(a))
+    }
+    c.font="italic 42px Georgia"; c.fillText("Homebrewed",512,315)
+  })
+  const enamel=new T.Mesh(new T.CircleGeometry(.52,64),new T.MeshBasicMaterial({map:dial}))
+  enamel.position.z=.145;clock.add(enamel)
+  const tank=new T.Group()
+  tank.scale.setScalar(.81);tank.position.set(2.53,1.44,-1.48);s.add(tank)
+  for(const y of [0,.87]) tank.add(box(0,y,0,1.66,.068,.67,dark,.022),box(0,y+.019,.34,1.61,.014,.01,brass))
+  tank.add(box(0,.43,-.3,1.6,.85,.02,flat(0x175059)),box(0,.815,0,1.57,.014,.59,flat(0x91dacf)))
+  for(const d of [-1,1]){
+    tank.add(box(d*.79,.43,.31,.025,.83,.025,brass))
+    for(let j=0;j<6;j++)tank.add(oval(d*(.56+.037*j),.21,-.13,.045,.13+.16*rand(),.04,0x4a9865))
+  }
+  for(let j=0;j<35;j++)tank.add(oval(rand()*1.46-.73,.063,rand()*.47-.23,.08,.047,.064,j%2?0xcab18e:0x64797b))
+  tank.add(box(0,.43,0,1.58,.81,.62,new T.MeshBasicMaterial({transparent:true,opacity:.08,color:0xa1ffff,depthWrite:false})))
+  const koi=new T.Group(),koiTail=new T.Group()
+  tank.add(koi);koi.add(koiTail);koiTail.position.x=-.16
+  const orange=flat(0xff781e)
+  koi.add(oval(0,0,0,.216,.112,.089,orange),oval(-.056,.006,0,.048,.115,.092,cream),oval(.065,.068,0,.063,.058,.06,cream))
+  for(const d of [-1,1]){
+    const tip=oval(-.086,d*.044,0,.114,.046,.018,orange)
+    tip.rotation.z=-d*.5;koiTail.add(tip)
+    koi.add(oval(.142,.019,d*.066,.019,.019,.012,iron),oval(.03,-.049,d*.085,.069,.03,.021,cream))
+  }
+  const pearls=Array.from({length:6},()=>{const m=oval(0,0,.16,.014,.014,.014,flat(0xb7e9e2));tank.add(m);return m})
   // Batch static surfaces by finish
   for (const mat of mats.values()) {
     const list = s.children.filter(
@@ -1167,6 +1186,9 @@ export function room(s: T.Scene) {
       now.getSeconds() +
       (time === 0 ? 0 : now.getMilliseconds() * 0.001);
     serve(sec);
+    const phase=sec*.73; koi.position.set(.43*Math.sin(phase),.45+.09*Math.sin(2*phase),.118*Math.cos(phase));
+    koi.rotation.y=Math.atan2(.118*Math.sin(phase),.43*Math.cos(phase));koiTail.rotation.y=.55*Math.sin(sec*5);
+    pearls.forEach((p,i)=>p.position.set(-.57+.04*Math.sin(sec+i),.12+(i*.112+sec*.14)%.67,.16))
     hands.forEach(
       (hand, i) =>
         (hand.rotation.z = (-Math.PI * 2 * seconds) / [43200, 3600, 60][i]),

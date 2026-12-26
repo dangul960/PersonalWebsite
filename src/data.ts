@@ -127,15 +127,12 @@ export const entries: Item[] = (
       id: "resume",
       title: "Résumé",
       object: "Daniel Guller",
-      pos: [4.08, 2.84, -3.32],
+      pos: [-1.17, 3.41, -3.32],
       view: [-0.58, 0.05, 2.57],
       intro: "Forward Deployed Software Engineer at Palantir Technologies",
       story: [
         [
-          "Previously",
-          "Electronic Hardware Engineering Intern and Software Engineering Intern at Northrop Grumman · SAT and math tutor and business owner",
-        ],
-        [
+          "Current role", "Forward Deployed Software Engineer at Palantir Technologies"], [
           "Education",
           "B.S. in Computer Engineering, University of Illinois Urbana-Champaign · Minor in Materials Science (Nanotechnology and Electronics)",
         ],
@@ -158,7 +155,7 @@ export const entries: Item[] = (
       id: "projects",
       title: "Projects",
       object: "Chalkboard",
-      pos: [2.29, 3.32, -3.35],
+      pos: [1.86, 3.41, -3.35],
       view: [0, 0.1, 3.7],
       intro: "Explore the five projects in the café.",
     },

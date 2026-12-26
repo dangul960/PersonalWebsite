@@ -67,7 +67,7 @@ function App() {
         ↔　Drag to explore　 ·　 Select a glowing dot
       </footer>
       <article>
-        <h1>Evening Café</h1>
+        <h1>Homebrewed Java</h1>
         {directory}
       </article>
       <dialog
@@ -83,11 +83,13 @@ function App() {
             <button aria-label="Close" onClick={close}>
               ×
             </button>
-            <small>{p.object}</small>
-            <h1 id="title">{p.title}</h1>
-            <p>{p.intro}</p>
+            {id !== "resume" && <small>{p.object}</small>}
+            <h1 id="title">{id === "resume" ? p.object : p.title}</h1>
+            {id !== "resume" && <p>{p.intro}</p>}
+            {id === "halflife" && <iframe title="Interactive HalfLife caffeine tracker" style={{display:"block",width:"100%",maxWidth:410,height:"min(72dvh,760px)",margin:"1rem auto",borderRadius:18}} src="https://dangul960.github.io/CaffeineTracker/" />}
             {id === "resume" && (
               <section className="cv">
+                {p.story?.map(([title,body])=><div key={title}><h3>{title}</h3><p>{body}</p></div>)}<h3>Résumé</h3>
                 <a
                   href="./Daniel-Guller-Resume.pdf"
                   target="_blank"
@@ -152,7 +154,7 @@ function App() {
               </figure>
             )}
             {p.detail && <p>{p.detail}</p>}
-            {p.story?.map(([title, body]) => (
+            {id !== "resume" && p.story?.map(([title, body]) => (
               <section key={title}>
                 <h2>{title}</h2>
                 <p>{body}</p>

@@ -487,14 +487,20 @@ export function room(s: T.Scene) {
       3.41,
       2.17,
       1.49,
-      sign([
-        "Homebrewed Java",
-        "—   HOUSE MENU   —",
-        "Espresso     3.00",
-        "Flat white   4.50",
-        "Cortado      4.00",
-        "Croissant    3.50",
-      ]),
+      new T.MeshBasicMaterial({map:paint(c=>{
+        c.scale(1,2.17/1.49)
+        c.fillStyle="#153330"; c.fillRect(0,0,1024,704)
+        c.strokeStyle="#c99d62"; c.lineWidth=5; c.strokeRect(21,21,982,662)
+        c.textAlign="center"; c.fillStyle="#ffedca"; c.font="italic 89px Georgia"
+        c.fillText("Homebrewed Java",512,136)
+        c.fillStyle="#dabe87"; c.font="38px Georgia"
+        c.fillText("—   HOUSE MENU   —",512,210)
+        c.fillStyle="#fff0d5";c.font="66px Georgia"
+        ;["Espresso","Flat white","Cortado","Croissant"].forEach((item,i)=>{
+          c.textAlign="left";c.fillText(item,78,315+i*102)
+          c.textAlign="right";c.fillText(["3.00","4.50","4.00","3.50"][i],942,315+i*102)
+        })
+      })}),
     ],
     [
       -1.17,
@@ -535,28 +541,19 @@ export function room(s: T.Scene) {
   }
   box(1.36, 1.51, -1.49, 0.857, 0.151, 0.62, black, 0.045);
   box(1.36, 1.531, -1.163, 0.704, 0.021, 0.014, brass);
-  cyl(1.36, 1.704, -1.5, 0.085, 0.34, iron);
-  box(1.36, 1.954, -1.5, 0.825, 0.496, 0.082, black, 0.039).rotation.x = -0.27;
-  const tillFace = paint((c) => {
-    c.fillStyle = "#102021";
-    c.fillRect(0, 0, 1024, 1024);
-    c.fillStyle = "#ffd495";
-    c.font = "112px Georgia";
-    c.textAlign = "center";
-    c.fillText("Homebrewed Java", 512, 325, 920);
-    c.font = "180px monospace";
-    c.fillText("$8.80", 512, 720);
-  });
-  box(
-    1.36,
-    1.963,
-    -1.452,
-    0.742,
-    0.401,
-    0.014,
-    new T.MeshBasicMaterial({ map: tillFace }),
-  ).rotation.x = -0.27;
-  box(1.36, 1.974, -1.562, 0.719, 0.383, 0.018, 0x38494c).rotation.x = -0.27;
+  cyl(1.36, 1.65, -1.52, 0.064, 0.19, iron);
+  const display=new T.Group()
+  s.add(display);display.position.set(1.36,1.96,-1.5);display.rotation.x=-.14
+  const total=paint(c=>{
+    c.scale(1,.72/.50)
+    c.fillStyle="#132527";c.fillRect(0,0,1024,712)
+    c.textAlign="center";c.fillStyle="#f2cc8c";c.font="bold 110px sans-serif"
+    c.fillText("TOTAL",512,189)
+    c.fillStyle="#fff6da";c.font="bold 302px Georgia";c.fillText("$8.80",512,520)
+  })
+  display.add(box(0,0,0,.82,.60,.095,black,.045),
+    mesh(new T.PlaneGeometry(.72,.50),0,0,.049,new T.MeshBasicMaterial({map:total})),
+    box(0,0,-.056,.73,.51,.024,0x38494c,.012))
   const taskLight = new T.PointLight(0xffd5a0, 3.8, 3.6);
   taskLight.position.set(-0.16, 3.64, -1.26);
   s.add(taskLight);
@@ -565,69 +562,44 @@ export function room(s: T.Scene) {
   s.add(worker);
   worker.add(face);
   worker.position.set(0.18, 0, -2.42);
-  const shoulders = 0x1e1e23;
-  worker.add(cyl(0, 1.854, 0, 0.386, 1.018, black, 0.324));
-  worker.children.at(-1)!.scale.z = 0.653;
-  tuft(worker, 0, 2.317, 0, 0.473, 0.181, 0.255, shoulders);
-  worker.add(
-    cyl(0, 2.523, 0, 0.138, 0.319, skin),
-    cyl(0, 2.456, 0, 0.189, 0.112, black),
-  );
-  for (let i = 0; i < 3; i++)
-    worker.add(cyl(0, 2.425 + i * 0.031, 0, 0.191, 0.013, 0x2b2b31));
-  face.scale.set(.81,.87,.83); face.position.set(0, 2.80, 0.033);
-  tuft(face, 0, 0.038, 0, 0.282, 0.328, 0.268, skin);
-  tuft(face, 0, -0.086, 0.035, 0.249, 0.236, 0.224, skin);
-  tuft(face, 0, -0.068, 0.26, 0.032, 0.054, 0.03, 0xe9a17a);
-  for (let side of [-1, 1]) {
-    tuft(face, side * 0.257, -0.035, 0.006, 0.051, 0.084, 0.056, skin);
-    tuft(face, side * 0.256, 0.081, -0.013, 0.036, 0.144, 0.147, hair);
-    stroke(
-      face,
-      [
-        [side * 0.049, 0.065, 0.248],
-        [side * 0.108, 0.083, 0.236],
-        [side * 0.174, 0.069, 0.206],
-      ],
-      0.013,
-      hair,
-    );
-    tuft(face, side * 0.107, 0.003, 0.244, 0.023, 0.018, 0.012, 0x20171a);
-    tuft(face, side * 0.112, 0.014, 0.255, 0.006, 0.006, 0.005, cream);
-    stroke(
-      face,
-      [
-        [side * 0.038, -0.275, 0.178],
-        [side * 0.131, -0.224, 0.173],
-        [side * 0.205, -0.135, 0.14],
-        [side * 0.241, -0.064, 0.09],
-      ],
-      0.012,
-      0x89614c,
-    );
+  const shoulders = 0x201f24, linen=0x42554c, leather=0x975335
+  // Elliptical cross sections from hem to collar and chin to crown.
+  function sculpt(parent:T.Group, rows:number[][], finish:Finish){
+    const points:number[]=[],indices:number[]=[]
+    rows.forEach(([y,w,d,z],j)=>{
+      for(let i=0;i<32;i++){
+        const a=i*Math.PI/16,k=j*32+i,n=j*32+(i+1)%32
+        points.push(w*Math.sin(a),y,z+d*Math.cos(a))
+        if(j)indices.push(k-32,n-32,k,n-32,n,k)
+      }
+    })
+    const g=new T.BufferGeometry()
+    g.setAttribute("position",new T.Float32BufferAttribute(points,3));g.setIndex(indices);g.computeVertexNormals()
+    parent.add(mesh(g,0,0,0,finish))
   }
-  stroke(
-    face,
-    [
-      [-0.07, -0.157, 0.238],
-      [0, -0.166, 0.243],
-      [0.07, -0.157, 0.238],
-    ],
-    0.008,
-    0x7f4136,
-  );
-  tuft(face, 0, 0.19, -0.05, 0.307, 0.244, 0.279, hair);
-  for (let i = 0; i < 7; i++)
-    tuft(
-      face,
-      -0.221 + i * 0.071,
-      0.243 + 0.04 * Math.sin(i * 0.84),
-      0.143,
-      0.09,
-      0.142,
-      0.131,
-      i % 2 ? hair : 0x19171b,
-    ).rotation.z = -0.62;
+  sculpt(worker,[[1.27,.33,.22,0],[1.79,.327,.219,0],[2.14,.418,.248,0],[2.29,.465,.215,0],[2.36,.395,.19,0],[2.45,.15,.14,0],[2.45,0,0,0]],black)
+  worker.add(cyl(0,2.476,.012,.113,.236,skin,.139),cyl(0,2.44,0,.153,.078,shoulders,.176))
+  worker.add(box(0,1.806,.23,.54,.825,.059,linen,.029),box(0,2.017,.264,.286,.126,.013,0x35493f,.006))
+  for(const side of [-1,1]){
+    stroke(worker,[[side*.196,2.182,.258],[side*.222,2.31,.211],[side*.215,2.45,0],[side*.194,2.35,-.143]],.027,leather)
+    tuft(worker,side*.196,2.18,.283,.019,.019,.009,brass)
+  }
+  face.position.set(0,2.744,.056)
+  sculpt(face,[[-.248,.024,.036,.109],[-.231,.091,.081,.078],[-.17,.155,.14,.048],[-.07,.192,.19,.018],[.025,.203,.207,0],[.126,.2,.213,-.011],[.2,.172,.168,-.02],[.26,.086,.105,-.02],[.273,0,0,0]],skin)
+  // A swept hairline, with a single continuous dark silhouette around the ears.
+  tuft(face,0,.094,-.081,.222,.211,.19,hair)
+  tuft(face,-.018,.213,.015,.235,.108,.202,hair).rotation.z=.13
+  tuft(face,-.054,.187,.137,.181,.07,.095,0x19181c).rotation.z=.27
+  tuft(face,.143,.161,.084,.09,.074,.113,hair).rotation.z=-.58
+  tuft(face,0,-.061,.205,.023,.041,.024,0xe4a27d)
+  for(const side of [-1,1]){
+    tuft(face,side*.195,-.044,-.006,.036,.062,.035,skin)
+    tuft(face,side*.185,.076,.008,.034,.116,.095,hair)
+    stroke(face,[[side*.04,.042,.204],[side*.085,.053,.191],[side*.13,.042,.159]],.011,0x33211f)
+    stroke(face,[[side*.052,-.012,.201],[side*.084,-.019,.191],[side*.113,-.012,.173]],.008,0x301d19)
+    stroke(face,[[side*.064,-.217,.147],[side*.116,-.19,.126],[side*.15,-.151,.101]],.007,0x976853)
+  }
+  stroke(face,[[-.055,-.123,.192],[0,-.137,.198],[.055,-.123,.192]],.007,0x8a463a)
   // The two wrists follow the pitcher and cup. Solve elbow positions from shoulder and wrist.
   const vec = T.Vector3,
     up = new vec(0, 1, 0);
@@ -653,7 +625,7 @@ export function room(s: T.Scene) {
       bend = new vec();
     return (target: T.Vector3) => {
       start
-        .set(side * 0.391, 2.29, 0.008)
+        .set(side * 0.377, 2.257, 0.008)
         .applyQuaternion(worker.quaternion)
         .add(worker.position);
       jointDir.subVectors(target, start);
@@ -711,10 +683,10 @@ export function room(s: T.Scene) {
       pour = ease(3, 4) - ease(6, 7);
     const register = ease(9, 10.8) - ease(12.6, 14);
     worker.position.x = 0.163 + 0.601 * register;
-    worker.rotation.y = 0.27 * register - 0.082 * lift;
+    worker.rotation.y = 0.42 * register + 0.12 * lift;
     worker.position.y = 0.009 * Math.sin(sec * 2.1);
-    face.rotation.x = 0.16 + 0.105 * lift + 0.035 * Math.cos(sec * 2);
-    face.rotation.y = 0.25 * register - 0.14 * Math.cos(sec * 0.8);
+    face.rotation.x = 0.23 + 0.13 * lift + 0.035 * Math.cos(sec * 2);
+    face.rotation.y = 0.24 * register + .23 * lift - .09 * Math.cos(sec * .8);
     jug.rotation.z = -1.06 * pour;
     jug.position.set(
       -0.239 + 0.287 * lift + 0.018 * Math.sin(sec * 7) * pour,
@@ -1100,21 +1072,17 @@ export function room(s: T.Scene) {
     disk.rotation.x = Math.PI / 2;
     clock.add(disk);
   }
-  for (let i = 0; i < 60; i++) {
-    let angle = (i * Math.PI) / 30;
-    const tick = box(
-      0.588 * Math.sin(angle),
-      0.588 * Math.cos(angle),
-      0.148,
-      i % 5 ? 0.009 : 0.031,
-      i % 5 ? 0.046 : 0.117,
-      0.008,
-      iron,
-    );
-    tick.rotation.z = -angle;
-    clock.add(tick);
-  }
-  const hands = [0.33, 0.5, 0.55].map((length, i) => {
+  const dial=paint(c=>{
+    c.fillStyle="#ffeacd";c.fillRect(0,0,1024,1024);c.translate(512,512)
+    c.fillStyle="#352720";c.textAlign="center";c.textBaseline="middle";c.font="bold 168px Georgia"
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6
+      if(i%3===0)c.fillText(String(i||12),345*Math.sin(a),-345*Math.cos(a))
+      c.save();c.rotate(a);c.fillRect(-12,-486,24,70);c.restore()
+    }
+  })
+  clock.add(mesh(new T.CircleGeometry(.682,64),0,0,.146,new T.MeshBasicMaterial({map:dial})))
+  const hands = [0.294, 0.486, 0.54].map((length, i) => {
     const pivot = new T.Group();
     clock.add(pivot);
     pivot.add(
@@ -1122,7 +1090,7 @@ export function room(s: T.Scene) {
         0,
         length * 0.4,
         0.16 + i * 0.014,
-        i === 2 ? 0.012 : 0.036,
+        i === 2 ? 0.014 : i===0?.061:.038,
         length * 1.2,
         0.014,
         i === 2 ? 0xba301a : dark,
@@ -1131,17 +1099,6 @@ export function room(s: T.Scene) {
     return pivot;
   });
   clock.add(oval(0, 0, 0.204, 0.047, 0.047, 0.024, brass));
-  const dial = paint(c=>{
-    c.fillStyle="#fff2cf"; c.fillRect(0,0,1024,1024);
-    c.fillStyle="#402820"; c.font="bold 100px Georgia"; c.textAlign="center"; c.textBaseline="middle";
-    for(let i=1;i<=12;i++){
-      const a=i*Math.PI/6;
-      c.fillText(String(i),512+390*Math.sin(a),512-390*Math.cos(a))
-    }
-    c.font="italic 42px Georgia"; c.fillText("Homebrewed",512,315)
-  })
-  const enamel=new T.Mesh(new T.CircleGeometry(.52,64),new T.MeshBasicMaterial({map:dial}))
-  enamel.position.z=.145;clock.add(enamel)
   const tank=new T.Group()
   tank.scale.setScalar(.81);tank.position.set(2.53,1.44,-1.48);s.add(tank)
   for(const y of [0,.87]) tank.add(box(0,y,0,1.66,.068,.67,dark,.022),box(0,y+.019,.34,1.61,.014,.01,brass))

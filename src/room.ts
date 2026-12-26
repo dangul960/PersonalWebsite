@@ -311,28 +311,28 @@ export function room(s: T.Scene) {
     box(-4.18, y, -3.22, 1.94, 0.09, 0.14, iron);
     box(-5, y, 2.43, 0.18, 0.09, 12, iron);
   }
-  function plant(x: number, y: number, z: number, k: number) {
+  function plant(x: number, y: number, z: number, k: number, radius: number) {
     cyl(x, y + 0.21 * k, z, 0.25 * k, 0.42 * k, 0xb35f39, 0.18 * k);
     cyl(x, y + 0.4 * k, z, 0.27 * k, 0.07 * k, 0xd08150);
+    cyl(x, y + .436*k, z, .226*k, .008*k, 0x36221a);
+    // Grow from the soil to a tip inside the available horizontal clearance.
+    // Reserve the widest leaf cross section so edges also stay clear.
     for (let i = 0; i < 30; i++) {
-      let a = i * 2.4,
-        r = rand() * 0.34;
-      let l = oval(
-        x + k * r * Math.cos(a),
-        y + k * (0.95 - r),
-        z + k * r * Math.sin(a),
-        0.068 * k,
-        (0.65 - r * 0.64) * k,
-        0.048 * k,
+      const a = i * 2.4, spread = Math.sqrt(rand());
+      const base = .15*k*spread;
+      const tip = base + (radius - .063*k - base)*spread;
+      const rise = k*(1.18 - .62*spread*spread);
+      const mid = (base + tip)/2;
+      const leaf = oval(
+        x + mid*Math.cos(a), y + .42*k + rise/2, z + mid*Math.sin(a),
+        .045*k, Math.hypot(rise,tip-base)/2, .061*k,
         i % 2 ? 0x456031 : 0x75854a,
       );
-      l.rotation.order = "YXZ";
-      l.rotation.y = -a;
-      l.rotation.z = -r * 3.7;
+      leaf.rotation.set(0,-a,-Math.atan2(tip-base,rise),"YXZ");
     }
   }
-  plant(-4.24, 0, -2, 1.76);
-  plant(-4.51, 0, 2.29, 1.18);
+  plant(-4.03, 0, -2.05, 1.61, .71);
+  plant(-4.19, 0, 2.42, 1.08, .53);
   function bench(x: number, z: number, w: number) {
     box(x, 0.34, z, w, 0.58, 1.06, dark, 0.05);
     for (let i = 0; i < 4; i++)
@@ -394,7 +394,7 @@ export function room(s: T.Scene) {
     }
   }
   box(-1.94, 2.25, -3, 2.65, 0.115, 0.73, oak);
-  plant(-2.87, 2.31, -3, 0.63);
+  plant(-2.89, 2.308, -2.97, .60, .32);
   // Turned nose and swept, bevelled fins on a brass museum stand
   const rx = -2.08,
     rz = -2.9,
@@ -774,7 +774,7 @@ export function room(s: T.Scene) {
       m.material.opacity = 0.17 * (1 - u);
     });
   }
-  plant(4.94, 1.44, -1.55, 0.82);
+  plant(4.94, 1.435, -1.55, .76, .43);
   box(3.68, 1.56, -1.39, 0.82, 0.23, 0.51, 0x802521, 0.095);
   cyl(3.68, 1.68, -1.32, 0.177, 0.03, brass);
   for (let i = 0; i < 10; i++)
@@ -874,7 +874,7 @@ export function room(s: T.Scene) {
       box(2.05, y + dy, 1.11, 0.73, 0.015, 0.57, f, 0.006).rotation.y = a;
     box(2.05, y, 1.11, 0.7, 0.06, 0.54, cream).rotation.y = a;
   }
-  plant(2.66, 1.12, 0.91, 0.53);
+  plant(2.73, 1.12, .86, .47, .222);
   const px = 2.04,
     py = 1.52,
     pz = 1.11;
@@ -1070,7 +1070,7 @@ export function room(s: T.Scene) {
     seat.add(oval(0.313 * i, 0.48, -0.516, 0.034, 0.034, 0.02, 0x353c24));
   shade(4.15, 1.018, 1.94, 1.94, 1.47);
   shade(4.15, 0.006, 1.94, 3.6, 2.5);
-  plant(5.95, 0, 0.18, 2.07);
+  plant(5.52, 0, -.015, 1.65, .78);
   cyl(5.62, 1.51, 2.1, 0.035, 2.99, brass);
   cyl(5.62, 0.069, 2.1, 0.341, 0.12, dark);
   cyl(
@@ -1116,7 +1116,7 @@ export function room(s: T.Scene) {
     box(0, 1, -1.75, 1.42, 0.48, 1.54, blue, 0.21),
   );
 
-  plant(-4.56, 0, 4.02, 0.89);
+  plant(-4.24, 0, 4.18, .81, .41);
   // Brass clock above the reading chair, set to local time.
   const clock = new T.Group();
   s.add(clock);

@@ -11,6 +11,11 @@ import descent from "./descent.jpg";
 import holding from "./holding.jpg";
 import recovered from "./recovered.jpg";
 
+import paired from "./paired.jpg";
+const chess = [
+  [paired, "Both connected chessboards showing the same move"],
+  [board, "Sensor board, wiring and touchscreen beneath the blue and white pieces"],
+];
 const flight = [
   [liftoff, "Liftoff from Pad 4"],
   [climb, "Climbing above the field"],
@@ -20,7 +25,7 @@ const flight = [
   [recovered, "Beside the recovered rocket"],
 ];
 
-function FlightGallery() {
+function Gallery({photos, label}: {photos:string[][]; label:string}) {
   const rail = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   function move(delta: number) {
@@ -28,26 +33,43 @@ function FlightGallery() {
     el.scrollTo({left: (index + delta) * el.clientWidth});
   }
   return (
-    <section className="flight" aria-label="Rocket flight photos"
+    <section className="flight" aria-label={label}
       onKeyDown={e => {
         if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
           e.preventDefault();
           move(e.key === "ArrowRight" ? 1 : -1);
         }
       }}>
-      <div className="rail" ref={rail} tabIndex={0} role="group" aria-label="Flight sequence"
+      <div className="rail" style={photos === chess ? {aspectRatio:index ? "3/4" : "1262/918", maxHeight:"58dvh"} : undefined} ref={rail} tabIndex={0} role="group" aria-label={label}
         onScroll={({currentTarget: el}) => {
-          if (el.clientWidth) setIndex(Math.max(0, Math.min(flight.length - 1, Math.round(el.scrollLeft / el.clientWidth))));
+          if (el.clientWidth) setIndex(Math.max(0, Math.min(photos.length - 1, Math.round(el.scrollLeft / el.clientWidth))));
         }}>
-        {flight.map(([src, alt]) => <img key={src} src={src} alt={alt} />)}
+        {photos.map(([src, alt]) => <img key={src} src={src} alt={alt} />)}
       </div>
       <div className="flight-controls">
         <button aria-label="Previous photo" disabled={!index} onClick={() => move(-1)}>←</button>
-        <span aria-live="polite">{index + 1} / {flight.length} · {flight[index][1]}</span>
-        <button aria-label="Next photo" disabled={index === flight.length - 1} onClick={() => move(1)}>→</button>
+        <span aria-live="polite">{index + 1} / {photos.length}</span>
+        <button aria-label="Next photo" disabled={index === photos.length - 1} onClick={() => move(1)}>→</button>
       </div>
     </section>
   );
+}
+function Tracker() {
+  const frame = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = frame.current!;
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty("--fit", String(root.clientWidth / 390));
+    });
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+  return <>
+    <div className="try">Try it out · Tap a drink to log it</div>
+    <div ref={frame} className="tracker">
+      <iframe title="Interactive HalfLife caffeine tracker" src="https://dangul960.github.io/CaffeineTracker/" />
+    </div>
+  </>;
 }
 function App() {
   const [id, set] = useState(location.hash.slice(1)),
@@ -131,10 +153,10 @@ function App() {
             </button>
             {id !== "resume" && <small>{p.object}</small>}
             <h1 id="title">{id === "resume" ? p.object : p.title}</h1>
+            {id === "chess" && <Gallery photos={chess} label="Remote chessboards" />}
+            {id === "halflife" && <Tracker />}
             {id !== "resume" && <p>{p.intro}</p>}
-            {id === "rocket" && <FlightGallery />}
-            {id === "chess" && <img className="board-photo" src={board} alt="Blue and white chess pieces on the sensor board, with exposed wiring, controller and display" />}
-            {id === "halflife" && <iframe title="Interactive HalfLife caffeine tracker" style={{display:"block",width:"100%",maxWidth:410,height:"min(72dvh,760px)",margin:"1rem auto",borderRadius:18}} src="https://dangul960.github.io/CaffeineTracker/" />}
+            {id === "rocket" && <Gallery photos={flight} label="Rocket flight" />}
             {id === "resume" && p.profile && (
               <section className="cv">
                 <div>

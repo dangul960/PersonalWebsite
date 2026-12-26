@@ -933,17 +933,44 @@ export function room(s: T.Scene) {
   shade(-1.18, 1.439, -1.5, 2.1, 1.33);
   shade(-2.9, 0.01, -0.33, 6.4, 3.2);
   shade(0, 0.01, 1.72, 6, 3);
-  for (let i = 0; i < 4; i++) {
-    box(5.91, 2 + i * 0.72, -3.1, 2.1, 0.088, 0.6, oak);
-    for (let j = 0; j < 6; j++) {
-      let x = 5.14 + j * 0.29,
-        y = 2.26 + i * 0.72;
-      cyl(x, y, -3.06, 0.124, 0.41, j % 2 ? navy : dark);
-      cyl(x, y + 0.218, -3.06, 0.13, 0.05, brass);
-      box(x, y, -2.94, 0.122, 0.141, 0.01, cream);
-    }
+  // Back bar: service cups, a hand mill, recipe books and a tabletop radio.
+  for (let i=0;i<4;i++) box(5.75,2+i*.72,-3.1,1.78,.088,.6,oak);
+  const ring = (x:number,y:number,z:number,r:number,t:number,f:Finish) =>
+    mesh(new T.TorusGeometry(r,t,8,28),x,y,z,f);
+  for (const [x,f] of [[5.09,cream],[5.53,navy],[5.97,0xb45332],[6.37,cream]]) {
+    cyl(x,2.065,-3.055,.174,.04,cream);
+    cyl(x,2.19,-3.055,.14,.21,f,.101);
+    ring(x+.136,2.2,-3.055,.065,.019,f);
+    ring(x,2.295,-3.055,.134,.009,brass).rotation.x=Math.PI/2;
+    cyl(x,2.296,-3.055,.123,.004,dark);
   }
-  // A curled gray tabby on the reading chair. Keep moving parts out of the static batch.
+  box(5.26,2.897,-3.06,.44,.266,.36,oak,.025);
+  box(5.26,2.89,-2.87,.35,.17,.022,dark,.01);
+  oval(5.26,2.89,-2.84,.037,.037,.035,brass);
+  cyl(5.26,3.108,-3.06,.198,.156,brass,.085);
+  cyl(5.26,3.216,-3.06,.02,.085,iron);
+  box(5.38,3.26,-3.06,.28,.024,.04,brass);
+  oval(5.52,3.29,-3.06,.045,.054,.045,dark);
+  for(const x of [5.92,6.29]){
+    cyl(x,2.95,-3.06,.145,.37,navy);
+    cyl(x,3.15,-3.06,.15,.045,brass);
+    box(x,2.95,-2.92,.15,.14,.012,cream);
+  }
+  for(const [i,f] of [navy,0xb65039,cream,0x416374,oak].entries()){
+    const h=[.48,.53,.42,.49,.44][i], x=5.04+i*.138;
+    box(x,3.484+h/2,-3.06,.13,h,.37,f,.012);
+    for(const y of [3.55,3.484+h-.075])box(x,y,-2.873,.115,.018,.01,brass);
+  }
+  plant(6.14,3.484,-3.09,.43,.24);
+  box(5.51,4.436,-3.07,.99,.464,.38,oak,.062);
+  box(5.51,4.436,-2.88,.91,.39,.025,dark,.025);
+  for(let i=0;i<10;i++)box(5.12+.048*i,4.436,-2.86,.019,.31,.022,cream,.007);
+  box(5.776,4.516,-2.856,.295,.086,.015,bulb);
+  box(5.81,4.516,-2.844,.014,.08,.01,red);
+  for(const x of [5.69,5.87])cyl(x,4.344,-2.84,.059,.05,brass).rotation.x=Math.PI/2;
+  cyl(6.315,4.33,-3.08,.1,.25,cream,.16);
+  cyl(6.315,4.53,-3.08,.066,.15,cream,.1);
+  cyl(6.315,4.616,-3.08,.079,.025,brass);
   const cat = new T.Group(),
     head = new T.Group();
   s.add(cat);

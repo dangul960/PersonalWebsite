@@ -1133,14 +1133,36 @@ export function room(s: T.Scene) {
   }
   for(let j=0;j<35;j++)tank.add(oval(rand()*1.46-.73,.063,rand()*.47-.23,.08,.047,.064,j%2?0xcab18e:0x64797b))
   tank.add(box(0,.43,0,1.58,.81,.62,new T.MeshBasicMaterial({transparent:true,opacity:.08,color:0xa1ffff,depthWrite:false})))
-  const koi=new T.Group(),koiTail=new T.Group()
-  tank.add(koi);koi.add(koiTail);koiTail.position.x=-.16
-  const orange=flat(0xff781e)
-  koi.add(oval(0,0,0,.216,.112,.089,orange),oval(-.056,.006,0,.048,.115,.092,cream),oval(.065,.068,0,.063,.058,.06,cream))
+  // Miniature Magikarp modeled from the supplied side view. Local +X is forward.
+  const fish=new T.Group(), fan=new T.Group()
+  fish.scale.setScalar(.94);tank.add(fish);fish.add(fan);fan.position.x=-.139
+  const coral=new T.MeshStandardMaterial({color:0xf75936,emissive:0x9e2913,roughness:.55})
+  const goldFin=flat(0xffcd62), silk=flat(0xfff6f3), ink=flat(0x311d23)
+  const finShape=(parent:T.Group,points:number[][],finish:Finish)=>{
+    const shape=new T.Shape(points.map(([x,y])=>new T.Vector2(x,y)))
+    const part=mesh(new T.ExtrudeGeometry(shape,{depth:.008,bevelThickness:.003,bevelSize:.002,bevelSegments:2}),0,0,-.004,finish)
+    parent.add(part)
+  }
+  fish.add(oval(0,0,0,.166,.128,.099,coral),oval(.061,.006,0,.113,.121,.102,coral))
+  finShape(fish,[[.017,.105],[.034,.216],[-.009,.168],[-.068,.253],[-.067,.165],[-.113,.17],[-.065,.098]],goldFin)
+  finShape(fish,[[.067,-.092],[.081,-.167],[.046,-.151],[.013,-.202],[-.004,-.17],[-.071,-.187],[-.032,-.1]],goldFin)
+  finShape(fan,[[0,.012],[-.052,.045],[-.11,.064],[-.155,.065],[-.132,.038],[-.115,-.014],[-.089,-.045],[-.077,-.11],[-.046,-.145],[-.018,-.097],[.005,-.028]],silk)
+  stroke(fan,[[-.154,.067,0],[-.089,.064,0],[-.002,.019,0],[-.01,-.076,0],[-.046,-.145,0]],.007,coral)
+  const lips=mesh(new T.TorusGeometry(.04,.01,8,28),.175,0,0,flat(0xfba599))
+  lips.rotation.y=Math.PI/2;lips.scale.x=.72
+  fish.add(lips,oval(.175,0,0,.004,.037,.027,ink))
+  const fins:T.Group[]=[], barbels:T.Group[]=[]
   for(const d of [-1,1]){
-    const tip=oval(-.086,d*.044,0,.114,.046,.018,orange)
-    tip.rotation.z=-d*.5;koiTail.add(tip)
-    koi.add(oval(.142,.019,d*.066,.019,.019,.012,iron),oval(.03,-.049,d*.085,.069,.03,.021,cream))
+    fish.add(oval(.089,.037,d*.091,.042,.042,.018,ink),
+      oval(.089,.037,d*.095,.038,.038,.019,silk),
+      oval(.092,.041,d*.114,.008,.009,.004,ink))
+    const wing=new T.Group(),barbel=new T.Group()
+    fish.add(wing,barbel);fins.push(wing);barbels.push(barbel)
+    wing.position.set(.05,-.021,d*.103)
+    finShape(wing,[[0,0],[-.041,.042],[-.162,.046],[-.098,-.008],[-.086,-.065]],silk)
+    stroke(wing,[[0,0,0],[-.046,.044,0],[-.16,.047,0]],.006,coral)
+    barbel.position.set(.127,-.019,d*.075)
+    stroke(barbel,[[0,0,0],[-.026,-.032,d*.036],[-.038,-.13,d*.052],[-.072,-.205,d*.063],[-.12,-.228,d*.064]],.006,goldFin)
   }
   const pearls=Array.from({length:6},()=>{const m=oval(0,0,.16,.014,.014,.014,flat(0xb7e9e2));tank.add(m);return m})
   // Batch static surfaces by finish
@@ -1167,8 +1189,15 @@ export function room(s: T.Scene) {
       now.getSeconds() +
       (time === 0 ? 0 : now.getMilliseconds() * 0.001);
     serve(sec);
-    const phase=sec*.73; koi.position.set(.43*Math.sin(phase),.45+.09*Math.sin(2*phase),.118*Math.cos(phase));
-    koi.rotation.y=Math.atan2(.118*Math.sin(phase),.43*Math.cos(phase));koiTail.rotation.y=.55*Math.sin(sec*5);
+    const phase=sec*.62, beat=Math.sin(sec*5)
+    fish.position.set(.396*Math.sin(phase),.44+.056*Math.sin(2*phase),.102*Math.cos(phase))
+    fish.rotation.y=Math.atan2(.102*Math.sin(phase),.396*Math.cos(phase))
+    fish.rotation.z=.075*Math.cos(phase*2)
+    fan.rotation.y=.48*beat
+    fins.forEach((wing,i)=>{
+      wing.rotation.y=(i?1:-1)*(.29+.19*Math.sin(sec*4))
+      barbels[i].rotation.z=.13*Math.sin(sec*3+i*.5)
+    })
     pearls.forEach((p,i)=>p.position.set(-.57+.04*Math.sin(sec+i),.12+(i*.112+sec*.14)%.67,.16))
     hands.forEach(
       (hand, i) =>

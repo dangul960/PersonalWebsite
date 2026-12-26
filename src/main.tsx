@@ -25,12 +25,26 @@ const flight = [
   [recovered, "Beside the recovered rocket"],
 ];
 
+// Browser scroll restoration can move the rail after React initializes the counter.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
 function Gallery({photos, label}: {photos:string[][]; label:string}) {
   const rail = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const el = rail.current!;
+    const reset = () => {
+      el.scrollTo({left: 0, behavior: "instant"});
+      setIndex(0);
+    };
+    reset();
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
   function move(delta: number) {
     const el = rail.current!;
-    el.scrollTo({left: (index + delta) * el.clientWidth});
+    const slide = el.children[index + delta] as HTMLElement | undefined;
+    if (slide) el.scrollTo({left: slide.offsetLeft});
   }
   return (
     <section className="flight" aria-label={label}
@@ -42,7 +56,8 @@ function Gallery({photos, label}: {photos:string[][]; label:string}) {
       }}>
       <div className={photos === chess ? "rail chess-rail" : "rail"} ref={rail} tabIndex={0} role="group" aria-label={label}
         onScroll={({currentTarget: el}) => {
-          if (el.clientWidth) setIndex(Math.max(0, Math.min(photos.length - 1, Math.round(el.scrollLeft / el.clientWidth))));
+          const step = (el.children[1] as HTMLElement).offsetLeft;
+          if (step) setIndex(Math.max(0, Math.min(photos.length - 1, Math.round(el.scrollLeft / step))));
         }}>
         {photos.map(([src, alt]) => <img key={src} src={src} alt={alt} />)}
       </div>

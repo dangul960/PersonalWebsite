@@ -353,3 +353,4 @@ dialog:has(.tracker) h1 {margin:0; font-size:28px}
 }
 .chess-rail img {height:100%; object-fit:contain; border-radius:0}
 dialog:has(.chess-rail) {max-height:86dvh}
+.rail {position:relative; column-gap:16px}

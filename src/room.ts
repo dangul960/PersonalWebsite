@@ -592,30 +592,30 @@ export function room(s: T.Scene) {
     tuft(worker,side*.196,2.18,.283,.019,.019,.009,brass)
   }
   face.position.set(0,2.744,.056)
-  sculpt(face,[[-.253,.062,.044,.119],[-.243,.089,.074,.104],[-.179,.175,.139,.054],[-.155,.179,.154,.042],[-.105,.181,.178,.023],[-.046,.204,.194,.016],[.025,.203,.207,0],[.126,.2,.213,-.011],[.2,.172,.168,-.02],[.26,.086,.105,-.02],[.273,0,0,0]],skin)
+  sculpt(face,[[-.248,.042,.036,.115],[-.229,.101,.085,.079],[-.17,.162,.14,.048],[-.07,.192,.19,.018],[.025,.203,.207,0],[.126,.2,.213,-.011],[.2,.172,.168,-.02],[.26,.086,.105,-.02],[.273,0,0,0]],skin)
   // A swept hairline, with a single continuous dark silhouette around the ears.
-  tuft(face,0,.094,-.081,.222,.211,.19,hair)
+  tuft(face,0,.094,-.081,.211,.201,.182,hair)
   // Close sides and short waves brushed up from the forehead.
-  tuft(face,0,.217,-.006,.226,.158,.209,hair)
+  tuft(face,0,.207,-.006,.211,.136,.198,hair)
   for(let i=0;i<9;i++){
     const x=(i-4)/4, arch=1-x*x
-    const curl=tuft(face,x*.183,.18+.152*arch+.018*Math.sin(i*2),
-      .08+.055*arch,.058,.081+.012*arch,.078,i%3===1?0x201b19:hair)
+    const curl=tuft(face,x*.162,.166+.128*arch+.014*Math.sin(i*2),
+      .067+.054*arch,.048,.072+.009*arch,.063,i%3===1?0x201b19:hair)
     curl.rotation.set(-.55,.14*x,-.56+.22*Math.sin(i))
-    tuft(face,x*.17,.227+.113*arch,.015,.069,.076,.088,hair)
+    tuft(face,x*.153,.206+.095*arch,.015,.057,.062,.077,hair)
   }
   tuft(face,0,-.045,.205,.021,.054,.021,skin)
   tuft(face,0,-.08,.217,.025,.019,.019,0xecab84)
   for(const side of [-1,1]){
     tuft(face,side*.195,-.044,-.006,.036,.062,.035,skin)
-    tuft(face,side*.185,.076,.008,.034,.116,.095,hair)
+    tuft(face,side*.185,.076,.008,.024,.105,.082,hair)
     stroke(face,[[side*.03,.045,.205],[side*.086,.057,.19],[side*.115,.055,.17]],.014,0x2a1b17)
     stroke(face,[[side*.11,.055,.174],[side*.132,.049,.157],[side*.147,.039,.142]],.009,0x2a1b17)
     const eye=new T.Group()
     face.add(eye)
-    eye.position.set(side*.085,-.012,.192)
+    eye.position.set(side*.085,-.012,.189)
     eye.rotation.y=side*.43
-    eye.scale.set(1.14,1.21,1.08)
+    eye.scale.set(1.32,1.58,1.14)
     tuft(eye,0,0,0,.036,.014,.006,0xffe6cb)
     tuft(eye,-side*.003,-.001,.005,.015,.014,.006,0x432b22)
     tuft(eye,-side*.003,-.001,.01,.009,.01,.003,0x170f12)

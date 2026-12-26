@@ -123,7 +123,7 @@ function App() {
       <canvas aria-hidden="true" />
       <header>
         <a href="#" aria-label="Daniel Guller home">
-          <img src="./moon.svg" width="25" />
+          <img src="./moon.svg?v=2" width="25" height="25" alt="" />
           Daniel Guller
         </a>
         <nav>
@@ -150,7 +150,7 @@ function App() {
         ↔　Drag to explore　 ·　 Select a glowing dot
       </footer>
       <article>
-        <h1>Homebrewed Java</h1>
+        <h1>Personal Portfolio</h1>
         {directory}
       </article>
       <dialog

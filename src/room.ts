@@ -1,3 +1,4 @@
+import { resumeX } from "./data";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -144,20 +145,31 @@ export function room(s: T.Scene) {
     );
     a.rotation.x = -Math.PI / 2;
   }
-  function sign(lines: string[], paper = false) {
-    return paint((c) => {
-      c.fillStyle = paper ? "#fff4de" : "#142945";
-      c.fillRect(0, 0, 1024, 1024);
-      c.strokeStyle = c.fillStyle = paper ? "#37231c" : "#ffdfa1";
-      c.lineWidth = 5;
-      c.strokeRect(30, 30, 964, 964);
-      c.textAlign = "center";
-      lines.forEach((l, i) => {
-        c.font = i ? "54px monospace" : "italic 104px Georgia";
-        c.fillText(l, 512, 167 + (i * 800) / lines.length, 900);
-      });
-    });
-  }
+  const award = paint(c => {
+    c.scale(1,1/1.34);
+    c.fillStyle="#fff1ce";
+    c.fillRect(0,0,1024,1373);
+    const ink="#191e29", rust="#983d21";
+    c.strokeStyle=c.fillStyle=ink;
+    c.lineWidth=9;
+    c.strokeRect(32,32,960,1308);
+    c.lineWidth=3;
+    c.strokeRect(48,48,928,1276);
+    c.textAlign="center";
+    function print(text:string,y:number,font:string,color=ink){
+      c.fillStyle=color;
+      c.font=font;
+      c.fillText(text,512,y,860);
+    }
+    print("The Evening Post",171,"bold italic 111px Georgia");
+    for(const y of [209,290,997,1206]) c.fillRect(78,y,868,7);
+    print("★    R E A D E R S’   C H O I C E    ★",267,"bold 41px Georgia",rust);
+    print("#1",610,"bold 366px Georgia",rust);
+    print("COFFEE",818,"bold 207px Georgia");
+    print("IN THE CITY",959,"bold 135px Georgia");
+    print("Homebrewed Java",1136,"italic bold 104px Georgia");
+    print("D A N I E L    G U L L E R",1282,"bold 43px Georgia",rust);
+  });
   // Street and masonry
   s.background = new T.Color(0x112647);
   for (let i = 0; i < 25; i++)
@@ -510,22 +522,11 @@ export function room(s: T.Scene) {
       })}),
     ],
     [
-      -1.17,
+      resumeX,
       3.41,
       1,
       1.34,
-      sign(
-        [
-          "D. Guller",
-          "ENGINEERING",
-          "────────────",
-          "Experience",
-          "───────",
-          "Education",
-          "───────",
-        ],
-        true,
-      ),
+      new T.MeshBasicMaterial({map:award,color:0xe2bd98}),
     ],
   ] as const) {
     box(x, y, -3.39, w + 0.16, h + 0.16, 0.19, oak, 0.04);
@@ -1248,7 +1249,7 @@ export function room(s: T.Scene) {
     s.remove(...list);
     s.add(new T.Mesh(mergeGeometries(geo), mat));
   }
-  return (time: number) => {
+  function animate(time: number, pet: number) {
     const sec = time * 0.001;
     const now = new Date();
     const seconds =
@@ -1294,10 +1295,12 @@ export function room(s: T.Scene) {
     passing.position.set(-8.23, 0, -12 + ((sec + 2) % 26) * 2.75);
     passing.visible = passing.position.z < 11;
     const breath = Math.sin(sec * 1.69);
-    back.scale.y = 1 + 0.034 * breath;
-    head.position.y = 0.234 + 0.006 * breath;
-    head.rotation.z = -0.16 + 0.011 * breath;
-    tail.position.y =
+    const lift = Math.sin(Math.PI * pet) ** 2;
+    head.rotation.y = .24 * lift;
+    back.scale.y = 1 + .085 * lift + 0.034 * breath;
+    head.position.y = 0.234 + .115 * lift + 0.006 * breath;
+    head.rotation.z = -0.16 + .21 * lift + 0.011 * breath;
+    tail.position.y = .045 * lift * Math.sin(12 * pet) +
       0.12 +
       0.042 *
         Math.pow(Math.max(0, Math.cos(sec * 0.72)), 12) *
@@ -1312,4 +1315,5 @@ export function room(s: T.Scene) {
       a.scale.setScalar(0.14 + t * 0.24);
     });
   };
+  return {cat, animate};
 }

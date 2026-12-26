@@ -1,11 +1,41 @@
 import * as T from "three";
 import { room } from "./room";
 import { entries } from "./data";
+const duration = 2.8;
+let context: AudioContext | undefined;
+let rumble: AudioBuffer | undefined;
+
+// Irregular pulses through two damped resonances, with a softer inhale.
+async function purr() {
+  const ctx = context ??= new AudioContext();
+  await ctx.resume();
+  if (!rumble) {
+    const rate = ctx.sampleRate;
+    rumble = ctx.createBuffer(1, Math.floor(duration * rate), rate);
+    const samples = rumble.getChannelData(0);
+    let phase = 0, air = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const t = i / rate;
+      const breath = Math.sin(t * 2 * Math.PI / duration);
+      phase += (24 + 1.6 * breath + .4 * Math.sin(16 * t)) / rate;
+      const pulse = (phase % 1) / 25;
+      air += .072 * (Math.random() * 2 - 1 - air);
+      const voice = Math.sin(2*Math.PI*126*pulse) + .45*Math.sin(2*Math.PI*238*pulse);
+      const envelope = Math.min(1,t*5,(duration-t)*3) * (.38+.62*Math.abs(breath));
+      samples[i] = envelope * (.15 * (voice + air*3) * Math.exp(-95*pulse) + .035*air);
+    }
+  }
+  const source = ctx.createBufferSource();
+  source.buffer = rumble;
+  source.connect(ctx.destination);
+  source.start();
+}
 export function start(canvas: HTMLCanvasElement) {
   const s = new T.Scene(),
     r = new T.WebGLRenderer({ canvas, antialias: true }),
     c = new T.PerspectiveCamera(44, 1, 0.035, 40);
-  const animate = room(s),
+  let petStart = -Infinity;
+  const {cat, animate} = room(s),
     v = T.Vector3,
     reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const markers = entries.map((p) => ({
@@ -56,7 +86,8 @@ export function start(canvas: HTMLCanvasElement) {
         id = p.id;
       }
     }
-    return id;
+    const fur = ray.intersectObject(cat, true)[0];
+    return fur && fur.distance < best ? "cat" : id;
   }
   const sizes: Record<string, [number, number, number]> = {
     finance: [0.62, 0.09, 0.98],
@@ -70,7 +101,13 @@ export function start(canvas: HTMLCanvasElement) {
   canvas.onclick = (e) => {
     if (Math.abs(e.clientX - origin) < 6) {
       let id = hit(e);
-      if (id) location.hash = id;
+      if (id === "cat") {
+        const now = performance.now();
+        if (now - petStart < duration * 1000) return;
+        petStart = now;
+        dirty = true;
+        void purr().catch(() => {});
+      } else if (id) location.hash = id;
     }
   };
   canvas.onmousemove = (e) => {
@@ -161,7 +198,8 @@ export function start(canvas: HTMLCanvasElement) {
             ? "hidden"
             : "visible";
       }
-    animate(reduced.matches ? 0 : t);
+    const pet = T.MathUtils.clamp((t - petStart) / (1000 * duration), 0, 1);
+    animate(reduced.matches ? 0 : t, reduced.matches ? 0 : pet);
     r.render(s, c);
   }
   canvas.addEventListener("webglcontextlost", () =>

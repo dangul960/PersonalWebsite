@@ -1,3 +1,4 @@
+export const resumeX = -0.81;
 type Item = {
   id: string;
   title: string;
@@ -132,7 +133,7 @@ export const entries: Item[] = (
       id: "resume",
       title: "Résumé",
       object: "Daniel Guller",
-      pos: [-1.17, 3.41, -3.32],
+      pos: [resumeX, 3.41, -3.32],
       view: [-0.58, 0.05, 2.57],
       intro: "Forward Deployed Software Engineer at Palantir Technologies",
       profile: {

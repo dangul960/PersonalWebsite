@@ -13,6 +13,7 @@ import recovered from "./recovered.jpg";
 
 import paired from "./paired.jpg";
 const chess = [
+  ["./chess-move.mp4", "A blue piece moves on one chessboard and the move is mirrored on the other"],
   [paired, "Both connected chessboards showing the same move"],
   [board, "Sensor board, wiring and touchscreen beneath the blue and white pieces"],
 ];
@@ -30,6 +31,18 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 function Gallery({photos, label}: {photos:string[][]; label:string}) {
   const [index, setIndex] = useState(0);
+  const clip = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const showClip = photos === chess && index === 0;
+  useEffect(() => {
+    const video = clip.current;
+    if (!video) return;
+    if (!showClip) { video.pause(); video.currentTime = 0; return; }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.muted = true;
+      void video.play().catch(() => setPlaying(false));
+    }
+  }, [showClip]);
   const drag = useRef<{id:number; x:number; y:number} | null>(null);
   const lastWheel = useRef(-Infinity);
   function move(delta: number) {
@@ -55,7 +68,7 @@ function Gallery({photos, label}: {photos:string[][]; label:string}) {
           move(e.key === "ArrowRight" ? 1 : -1);
         }
       }}>
-      <div className={photos === chess ? "rail chess-rail" : "rail"} tabIndex={0} role="group" aria-label={label}
+      <div style={showClip ? {aspectRatio:"2 / 1"} : undefined} className={photos === chess ? "rail chess-rail" : "rail"} tabIndex={0} role="group" aria-label={label}
         onPointerDown={e => {
           if (!e.isPrimary || e.button !== 0) return;
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -75,15 +88,24 @@ function Gallery({photos, label}: {photos:string[][]; label:string}) {
           lastWheel.current = e.timeStamp;
           if (pause > 170) move(Math.sign(e.deltaX));
         }}>
-        {photos.map(([src, alt], i) => (
+        {photos.map(([src, alt], i) => src.endsWith('.mp4') ? (
+          <video key={src} ref={clip} src={src} muted playsInline loop preload="auto"
+            aria-label={alt} aria-hidden={!showClip} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+            style={{gridArea:"1/1", minWidth:0, minHeight:0, width:"100%", height:"100%", objectFit:"contain", pointerEvents:"none", transform:showClip ? "none" : "translateX(-110%)"}} />
+        ) : (
           <img key={src} src={src} alt={alt} draggable={false} aria-hidden={i !== index}
             style={{transform: `translateX(calc(${(i-index)*100}% + ${(i-index)*16}px))`}} />
         ))}
       </div>
       <div className="flight-controls">
-        <button aria-label="Previous photo" disabled={!index} onClick={() => move(-1)}>←</button>
+        <button aria-label={photos === chess ? "Previous slide" : "Previous photo"} disabled={!index} onClick={() => move(-1)}>←</button>
+        {showClip && <button aria-label={playing ? "Pause video" : "Play video"} onClick={() => {
+          const video = clip.current;
+          if (video?.paused) void video.play().catch(() => setPlaying(false));
+          else video?.pause();
+        }}>{playing ? "Ⅱ" : "▶"}</button>}
         <span aria-live="polite">{index + 1} / {photos.length}</span>
-        <button aria-label="Next photo" disabled={index === photos.length - 1} onClick={() => move(1)}>→</button>
+        <button aria-label={photos === chess ? "Next slide" : "Next photo"} disabled={index === photos.length - 1} onClick={() => move(1)}>→</button>
       </div>
     </section>
   );

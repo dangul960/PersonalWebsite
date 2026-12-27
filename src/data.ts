@@ -90,7 +90,7 @@ export const entries: Item[] = (
     },
     {
       id: "rocket",
-      title: "Sozin I — Reusable High-Power Rocket",
+      title: "Sozin I: Reusable High-Power Rocket",
       object: "Flight model",
       pos: [-2.08, 3.21, -2.9],
       view: [0.52, 0.13, 3.23],

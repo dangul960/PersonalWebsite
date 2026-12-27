@@ -822,6 +822,45 @@ export function room(s: T.Scene) {
       cyl(x + a * w * 0.32, 0.046, z, 0.338, 0.09, iron, 0.42);
     }
   }
+  // Window two-top. Diagonal seating keeps the aisle and view of the chessboard clear.
+  {
+    const x=-2.66, z=2.99;
+    shade(x,.008,z,2.35,2.12);
+    cyl(x,.043,z,.32,.086,iron,.39);
+    cyl(x,.46,z,.076,.82,iron,.093);
+    cyl(x,.137,z,.10,.05,brass);
+    cyl(x,.85,z,.246,.076,iron,.115);
+    cyl(x,.892,z,.675,.034,brass);
+    cyl(x,.945,z,.694,.095,oak);
+    cyl(x,.996,z,.675,.013,oak,.694);
+    for(const sign of [-1,1]){
+      const cx=x+sign*.55, cz=z+sign*.79;
+      shade(cx,.009,cz,1.08,1.04);
+      const a=Math.atan2(x-cx,z-cz);
+      function chairPart(u:number,y:number,v:number,w:number,h:number,d:number,f:Finish,r=0){
+        const part=box(cx+u*Math.cos(a)+v*Math.sin(a),y,cz-u*Math.sin(a)+v*Math.cos(a),w,h,d,f,r);
+        part.rotation.y=a;
+      }
+      chairPart(0,.538,0,.647,.098,.62,oak,.036);
+      chairPart(0,.626,0,.633,.127,.597,navy,.059);
+      for(const side of [-1,1]){
+        chairPart(side*.27,.259,.246,.054,.51,.054,oak,.012);
+        chairPart(side*.27,.593,-.26,.053,1.173,.055,oak,.012);
+        chairPart(side*.27,.213,0,.031,.034,.504,oak);
+      }
+      chairPart(0,1.075,-.27,.655,.27,.083,oak,.04);
+      chairPart(0,1.075,-.222,.556,.199,.054,navy,.026);
+    }
+    // A low votive leaves the sightline above the table open.
+    shade(x,1.005,z,.57,.57);
+    cyl(x,1.018,z,.124,.028,brass);
+    cyl(x,1.092,z,.084,.125,0xf4cf93,.093);
+    cyl(x,1.157,z,.079,.008,cream);
+    cyl(x,1.173,z,.006,.028,iron);
+    oval(x,1.201,z,.017,.037,.017,bulb);
+    haze(x,1.21,z,.39,0xffb04e,.52);
+    const votive=new T.PointLight(0xffaa55,.34,.95);votive.position.set(x,1.236,z);s.add(votive);
+  }
   box(-0.59, 1.022, 3, 0.62, 0.044, 0.99, 0x50291c, 0.021);
   box(
     -0.59,

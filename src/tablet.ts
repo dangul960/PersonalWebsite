@@ -91,10 +91,10 @@ function logo(c: C, id: string, x: number, y: number, size: number, art?: HTMLIm
 }
 // Names too long for one line are split here by hand.
 const names: Record<string, string[]> = {
-  finance: ["Personal Finance"],
+  finance: ["Personal", "Finance"],
   pairanoia: ["Pairanoia"],
   halflife: ["HalfLife"],
-  chess: ["Remote Chess"],
+  chess: ["Remote", "Chess"],
   rocket: ["Sozin I"],
   pokemon: ["Pokémon Card", "Analytics"],
 };
@@ -106,7 +106,21 @@ export function tablet() {
   const c = canvas.getContext("2d")!;
   const texture = new T.CanvasTexture(canvas);
   texture.colorSpace = T.SRGBColorSpace;
-  texture.minFilter = T.LinearMipmapNearestFilter;
+  // Sample four subpixels on the small display, keeping the rest of the café at its normal resolution.
+  const material = new T.ShaderMaterial({
+    uniforms: { slide: { value: texture } },
+    vertexShader: `varying vec2 st;
+      void main(){ st=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `uniform sampler2D slide;
+      varying vec2 st;
+      void main(){
+        vec2 a=dFdx(st)*0.21, b=dFdy(st)*0.21;
+        vec4 color = (texture2D(slide,st-a-b,-1.3)+texture2D(slide,st+a-b,-1.3)
+                    + texture2D(slide,st-a+b,-1.3)+texture2D(slide,st+a+b,-1.3))*0.25;
+        gl_FragColor=vec4(clamp((color.rgb-0.25)*1.12+0.25,0.0,1.0),1.0);
+        #include <colorspace_fragment>
+      }`
+  });
   let index = 0, age = 0, previous = -1, mix = 1, dirty = true;
   const slides = Object.keys(names).filter((id) => entries.some((e) => e.id === id));
 
@@ -131,11 +145,12 @@ export function tablet() {
     if (id === 'pairanoia' && pairLogo.naturalWidth) c.drawImage(pairLogo, W/2-330, 8, 660, 407);
     else logo(c, id, (W - 400) / 2, 18, 400, id === "pokemon" ? cards : undefined);
     c.fillStyle = CREAM;
-    c.font = "800 116px Arial, sans-serif";
+    c.font = "bold 136px Arial, sans-serif";
     c.textAlign = "center";
     c.textBaseline = "middle";
     const rows = names[id];
-    rows.forEach((row, j) => c.fillText(row, W / 2, (rows.length > 1 ? 477 : 528) + j * 108, W - 54));
+    if (rows.length > 1) c.font = "bold 119px Arial, sans-serif";
+    rows.forEach((row, j) => c.fillText(row, W / 2, (rows.length > 1 ? 477 : 535) + j * 114, W - 54));
     slides.forEach((_, j) =>
       block(c, W / 2 + (j - (slides.length - 1) / 2) * 42 - 9, H - 40, 18, 18, 9, j === i ? GOLD : "#ffffff40"));
   }
@@ -169,5 +184,5 @@ export function tablet() {
     texture.needsUpdate = true;
   }
   update(last, true, false);
-  return { texture, update, current: () => slides[index] ?? "" };
+  return { material, update, current: () => slides[index] ?? "" };
 }

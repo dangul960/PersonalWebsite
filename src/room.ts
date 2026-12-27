@@ -529,7 +529,7 @@ export function room(s: T.Scene) {
   const screen=tablet()
   display.scale.setScalar(1.15)
   display.add(box(0,0,0,.82,.60,.095,black,.045),
-    mesh(new T.PlaneGeometry(.72,.50),0,0,.049,new T.MeshBasicMaterial({map:screen.texture})),
+    mesh(new T.PlaneGeometry(.766,.533),0,0,.049,screen.material),
     box(0,0,-.056,.73,.51,.024,0x263751,.012))
   const taskLight = new T.PointLight(0xffd5a0, 3.8, 3.6);
   taskLight.position.set(-0.16, 3.64, -1.26);
@@ -907,22 +907,24 @@ export function room(s: T.Scene) {
         c.beginPath();c.arc(-side*26,0,60,0,Math.PI*2);c.fill();
       });
       const cx=x+.32+side*.085, cz=z+.15-side*.033;
-      const top=side<0?1.0225:1.0425;
-      const edge=box(cx,top-.01,cz,.244,.383,.02,side<0?0x704aa0:0xc3a4ed,.009);
+      const thickness=.027;
+      const top=1.0025+(side<0?1:2)*thickness;
+      const edge=box(cx,top-thickness/2,cz,.244,.383,thickness,side<0?0x704aa0:0xc3a4ed,.009);
       const card=mesh(new T.PlaneGeometry(.245,.384),cx,top+.0005,cz,
         new T.MeshBasicMaterial({map:face,alphaTest:.5}));
       card.rotation.set(-Math.PI/2,.38,-side*.25,'YXZ');
       edge.rotation.copy(card.rotation);
     }
     // A low votive leaves the sightline above the table open.
-    shade(x,1.005,z,.57,.57);
-    cyl(x,1.018,z,.124,.028,brass);
-    cyl(x,1.092,z,.084,.125,0xf4cf93,.093);
-    cyl(x,1.157,z,.079,.008,cream);
-    cyl(x,1.173,z,.006,.028,iron);
-    oval(x,1.201,z,.017,.037,.017,bulb);
-    haze(x,1.21,z,.39,0xffb04e,.52);
-    const votive=new T.PointLight(0xffaa55,.34,.95);votive.position.set(x,1.236,z);s.add(votive);
+    const vx=x-.105, vz=z-.065;
+    shade(vx,1.005,vz,.57,.57);
+    cyl(vx,1.018,vz,.124,.028,brass);
+    cyl(vx,1.092,vz,.084,.125,0xf4cf93,.093);
+    cyl(vx,1.157,vz,.079,.008,cream);
+    cyl(vx,1.173,vz,.006,.028,iron);
+    oval(vx,1.201,vz,.017,.037,.017,bulb);
+    haze(vx,1.21,vz,.39,0xffb04e,.52);
+    const votive=new T.PointLight(0xffaa55,.34,.95);votive.position.set(vx,1.236,vz);s.add(votive);
   }
   box(-0.59, 1.022, 3, 0.62, 0.044, 0.99, 0x50291c, 0.021);
   box(

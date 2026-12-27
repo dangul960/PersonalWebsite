@@ -407,67 +407,38 @@ export function room(s: T.Scene) {
   }
   box(-1.94, 2.25, -3, 2.65, 0.115, 0.73, oak);
   plant(-2.89, 2.308, -2.97, .60, .32);
-  // Turned nose and swept, bevelled fins on a brass museum stand
-  const rx = -2.08,
-    rz = -2.9,
-    red = 0xa4231d,
-    silver = 0xc5c7c5;
-  cyl(rx, 2.35, rz, 0.335, 0.08, dark, 0.36);
-  cyl(rx, 2.397, rz, 0.313, 0.02, brass);
-  cyl(rx, 2.47, rz, 0.036, 0.16, iron);
-  cyl(rx, 2.56, rz, 0.056, 0.132, iron, 0.086);
-  cyl(rx, 3.102, rz, 0.096, 1.055, 0xfff7e4);
-  for (let [y, h, f] of [
-    [2.65, 0.14, red],
-    [2.755, 0.025, iron],
-    [3.28, 0.04, red],
-    [3.36, 0.073, iron],
-    [3.594, 0.061, silver],
-  ])
-    cyl(rx, y, rz, 0.098, h, f);
-  mesh(
-    new T.LatheGeometry(
-      Array.from(
-        { length: 22 },
-        (_, i) =>
-          new T.Vector2(0.097 * (1 - (i / 21) ** 1.85), (0.452 * i) / 21),
-      ),
-      48,
-    ),
-    rx,
-    3.625,
-    rz,
-    red,
-  );
-  const fin = new T.Shape();
-  fin.moveTo(0.084, 0);
-  fin.lineTo(0.277, -0.049);
-  fin.lineTo(0.26, 0.08);
-  fin.lineTo(0.084, 0.39);
-  fin.closePath();
-  for (let i = 0; i < 4; i++)
-    mesh(
-      new T.ExtrudeGeometry(fin, {
-        depth: 0.018,
-        bevelSize: 0.005,
-        bevelThickness: 0.005,
-        bevelSegments: 2,
-      }),
-      rx,
-      2.59,
-      rz,
-      red,
-    ).rotation.y = 0.47 + (i * Math.PI) / 2;
-  for (let i = 0; i < 4; i++)
-    box(
-      rx + (i - 1.5) * 0.025,
-      3.05,
-      rz + 0.096,
-      0.013,
-      0.19 - i * 0.03,
-      0.004,
-      iron,
-    );
+  // Match the flight photo: 23 units across the tube for 294 from tail to tip.
+  const rx = -2.08, rz = -2.9, red = 0xa4231d, silver = 0xc5c7c5;
+  cyl(rx, 2.35, rz, .288, .08, dark, .31);
+  cyl(rx, 2.397, rz, .271, .02, brass);
+  cyl(rx, 2.463, rz, .021, .114, iron);
+  {
+    const tail = 2.53, unit = (4.077-tail)/294, radius=11.5*unit;
+    const graphite = new T.MeshStandardMaterial({color:0x151c29,roughness:.34,metalness:.14,emissive:0x05070c});
+    const skyBlue = new T.MeshStandardMaterial({color:0x54bdff,roughness:.32,emissive:0x08355c});
+    cyl(rx,tail-.009,rz,.042,.031,iron,.035);
+    cyl(rx,tail+.006,rz,radius+.001,.012,silver);
+    cyl(rx,tail+114*unit,rz,radius,226*unit,graphite);
+    // Tangent ogive, flush against the unpainted dark airframe.
+    const length=67*unit, rho=(length*length+radius*radius)/(2*radius);
+    const profile=Array.from({length:33},(_,i)=>{
+      const y=length*i/32;
+      return new T.Vector2(Math.max(0,Math.sqrt(rho*rho-y*y)+radius-rho),y);
+    });
+    mesh(new T.LatheGeometry(profile,48),rx,tail+227*unit,rz,skyBlue);
+    const outline=new T.Shape();
+    outline.moveTo(radius-.004,0);
+    outline.lineTo(39*unit,-7*unit);
+    outline.lineTo(39*unit,21*unit);
+    outline.lineTo(radius-.004,62*unit);
+    outline.closePath();
+    const colors=[0xd42c39,0x6bc3ed,0x203e76,0xeceff1];
+    colors.forEach((color,i)=>{
+      const panel=new T.ExtrudeGeometry(outline,{depth:.009,bevelSize:.0015,bevelThickness:.0015,bevelSegments:2});
+      panel.translate(0,0,-.0045);
+      mesh(panel,rx,tail,rz,color).rotation.y=.56+i*Math.PI/2;
+    });
+  }
   // Bar
   // Fluted walnut counter, brass rail and illuminated work surface
   box(1.81, 0.67, -1.53, 7.62, 1.34, 1.08, dark);

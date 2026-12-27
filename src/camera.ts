@@ -14,12 +14,13 @@ export function start(canvas: HTMLCanvasElement) {
     el: document.getElementById(p.id + "-pin")!,
     point: new v(...p.pos),
   }));
+  const openingPan = innerWidth / innerHeight >= 1.4 ? .09 : -.14;
   let shift = 0,
     startShift = 0,
     w = 0,
     h = 0,
-    drag = -0.14,
-    pan = -0.14,
+    drag = openingPan,
+    pan = openingPan,
     anchor = 0,
     last = "",
     since = 0,
@@ -131,7 +132,7 @@ export function start(canvas: HTMLCanvasElement) {
       ? focus.clone().add(new v(...p.view))
       : new v(
           narrow ? -pan * (pan > 0 ? 3.55 : sweep) : pan * 1.35,
-          3.03,
+          3.39,
           narrow ? 9.24 : 8.45,
         );
     c.clearViewOffset();

@@ -1,4 +1,4 @@
-export const resumeX = -0.81;
+export const resumeX = -0.64;
 type Item = {
   id: string;
   title: string;

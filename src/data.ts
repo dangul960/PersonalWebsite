@@ -25,15 +25,15 @@ export const entries: Item[] = (
       pos: [-0.59, 1.06, 3],
       view: [0.12, 1.42, 0.86],
       intro:
-        "Finance Hub brings my bank accounts, credit cards, Venmo and cash into one mobile dashboard. I can track net worth, compare spending and trace a change back to individual purchases. WALL-Et, my personal AI assistant, helps me understand what drove those changes by answering questions about my spending.",
+        "“How much would I have spent last month without my NYC trip?” I built WALL-Et, a Gemini-powered assistant, to answer questions like this using my transaction history. It runs inside Finance Hub, a mobile dashboard that combines my bank accounts, credit cards, Venmo and cash expenses.",
       story: [
         [
-          "How WALL-Et learns from my input",
-          "WALL-Et calls Gemini to interpret questions like “How much of this month’s increase came from my trip?” It compares spending with and without the purchases I grouped for that trip. Finance Hub also learns from my corrections. When I save a rule for a merchant, it uses that rule to categorize future purchases.",
+          "How WALL-Et answers a spending question",
+          "Gemini interprets the question. Finance Hub calculates my spending for the month, excludes the purchases I grouped under the trip and compares the two totals. I can open the transactions to check which purchases made the difference.",
         ],
         [
           "Keeping the numbers accurate",
-          "Tiller syncs balances and transactions to Google Sheets. My Apps Script workflow has processed thousands of transactions. It checks for duplicates and flags possible transfers so a credit card payment doesn’t count as a second purchase. I can review uncertain matches and correct categories in bulk.",
+          "Tiller syncs balances and transactions to Google Sheets. My Apps Script workflow has processed thousands of transactions. It checks for duplicates and flags possible transfers so a credit card payment doesn’t count as a second purchase. AI suggests categories for new purchases. I can review uncertain matches, correct categories in bulk and save merchant rules for future purchases.",
         ],
         [
           "From a receipt to individual purchases",
@@ -41,7 +41,7 @@ export const entries: Item[] = (
         ],
       ],
       stack: ["JavaScript", "Apps Script", "Sheets", "Gemini"],
-      youtube: "cGE32wPnxe8",
+      youtube: "SFCuiqWZ1k8",
     },
     {
       id: "halflife",

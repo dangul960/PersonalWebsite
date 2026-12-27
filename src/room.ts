@@ -898,6 +898,13 @@ export function room(s: T.Scene) {
           c.fillText('P',90,210);c.fillText('✦',773,208);
           c.translate(1024,1024);c.rotate(Math.PI);
         }
+        // A small tonal eye on each card.
+        c.translate(512+side*48,512);
+        c.strokeStyle=c.fillStyle=side<0?'#a37ae0':'#a880e4';
+        c.lineWidth=27;c.lineJoin='round';
+        c.beginPath();c.moveTo(-216,0);c.quadraticCurveTo(0,-186,216,0);
+        c.quadraticCurveTo(0,186,-216,0);c.closePath();c.stroke();
+        c.beginPath();c.arc(-side*26,0,60,0,Math.PI*2);c.fill();
       });
       const cx=x+.32+side*.085, cz=z+.15-side*.033;
       const top=side<0?1.0225:1.0425;

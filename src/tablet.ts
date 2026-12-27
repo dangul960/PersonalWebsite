@@ -117,7 +117,8 @@ export function tablet() {
 <g fill="#e6ccff"><use href="#s" x="28" y="77"/><use href="#s" x="199" y="23"/><circle cx="52" cy="31" r="3"/><circle cx="213" cy="90" r="3"/><use href="#s" transform="translate(185 126) scale(.6)"/></g>
 <rect width="89" height="111" rx="17" x="51" y="21" transform="rotate(-16 96 76)" fill="#7545c4" stroke="#b699fa" stroke-width="3"/>
 <rect width="89" height="111" rx="17" x="100" y="19" transform="rotate(13 145 74)" fill="url(#p)" stroke="#211230" stroke-width="5"/>
-</svg>
+<g stroke="#a37ae0" stroke-width="4" fill="none"><path d="M59 73Q78 52 97 73Q78 94 59 73Z"/><circle cx="81" cy="73" r="5" fill="#a37ae0"/></g>
+<g stroke="#a880e4" stroke-width="4" fill="none"><path d="M125 73Q145 52 165 73Q145 94 125 73Z"/><circle cx="142" cy="73" r="5" fill="#a880e4"/></g></svg>
 `);
   const cards = new Image();
   cards.onload = () => { dirty = true; };

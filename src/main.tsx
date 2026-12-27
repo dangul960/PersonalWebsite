@@ -31,7 +31,7 @@ const flight = [
 // Browser scroll restoration can move the rail after React initializes the counter.
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
-function MovePlayer({src,alt,active}:{src:string;alt:string;active:boolean}) {
+function ProjectPlayer({src,alt,active,poster,webm}:{src:string;alt:string;active:boolean;poster?:string;webm?:string}) {
   const clip = useRef<HTMLVideoElement>(null);
   const [playing,setPlaying] = useState(false);
   const [time,setTime] = useState(0);
@@ -59,11 +59,14 @@ function MovePlayer({src,alt,active}:{src:string;alt:string;active:boolean}) {
     });
     void v.requestFullscreen().catch(()=>{v.controls=false;});
   };
-  return <div hidden={!active} style={{gridArea:'1/1',minHeight:0,minWidth:0,containerType:'inline-size',alignSelf:'center'}}>
-    <video ref={clip} src={src} muted playsInline loop preload="auto" aria-label={alt}
+  return <div hidden={!active} style={{margin:poster?'16px auto':undefined,width:poster?'100%':undefined,gridArea:'1/1',minHeight:0,minWidth:0,containerType:'inline-size',alignSelf:'center'}}>
+    <video ref={clip} src={webm ? undefined : src} poster={poster} muted playsInline loop={!poster} preload="auto" aria-label={alt}
       onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onLoadedMetadata={e=>setDuration(e.currentTarget.duration)}
       onTimeUpdate={e=>setTime(e.currentTarget.currentTime)}
-      style={{display:'block',width:'100%',aspectRatio:'2 / 1',objectFit:'contain'}} />
+      style={{display:'block',width:'100%',objectFit:'contain',aspectRatio:poster?'800 / 940':'2 / 1',
+        maxHeight:poster?'52svh':undefined,background:poster?'#120d1b':undefined,borderRadius:poster?14:undefined}}>
+      {webm && <><source src={src} type="video/mp4" /><source src={webm} type="video/webm" /></>}
+    </video>
     <div role="group" aria-label="Video controls" onPointerDown={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}
       style={{display:'flex',alignItems:'center',gap:'2cqw',padding:'0 1cqw',fontSize:'clamp(10px,3.3cqw,14px)',fontVariantNumeric:'tabular-nums',whiteSpace:'nowrap'}}>
       <button type="button" aria-label={playing?'Pause video':'Play video'} onClick={toggle} style={{margin:0,padding:0,width:'12cqw',height:'13cqw',maxHeight:46,flexShrink:0}}>
@@ -128,7 +131,7 @@ function Gallery({photos, label}: {photos:string[][]; label:string}) {
           if (pause > 170) move(Math.sign(e.deltaX));
         }}>
         {photos.map(([src, alt], i) => src.endsWith('.mp4') ? (
-          <MovePlayer key={src} src={src} alt={alt} active={index === i} />
+          <ProjectPlayer key={src} src={src} alt={alt} active={index === i} />
         ) : (
           <img key={src} src={src} alt={alt} draggable={false} aria-hidden={i !== index}
             style={{transform: `translateX(calc(${(i-index)*100}% + ${(i-index)*16}px))`}} />
@@ -242,12 +245,10 @@ function App() {
             {id !== "resume" && <small>{p.object}</small>}
             <h1 id="title">{id === "resume" ? p.object : p.title}</h1>
             {id === "pairanoia" && (
-              <video controls playsInline muted autoPlay preload="auto" aria-label="Pairanoia demo with five players giving hints and voting"
-                style={{display:'block',width:'100%',height:'auto',aspectRatio:'800 / 940',maxHeight:'52svh',objectFit:'contain',background:'#120d1b',borderRadius:14,margin:'16px auto'}}
-                poster="https://dangul960.github.io/Pairanoia/round-preview.jpg?v=cast10">
-                <source src="https://dangul960.github.io/Pairanoia/round-demo.mp4?v=cast10" type="video/mp4" />
-                <source src="https://dangul960.github.io/Pairanoia/round-demo.webm?v=cast10" type="video/webm" />
-              </video>
+              <ProjectPlayer active alt="Pairanoia demo with five players giving hints and voting"
+                poster="https://dangul960.github.io/Pairanoia/round-preview.jpg?v=cast10"
+                src="https://dangul960.github.io/Pairanoia/round-demo.mp4?v=cast10"
+                webm="https://dangul960.github.io/Pairanoia/round-demo.webm?v=cast10" />
             )}
             {id === "chess" && <Gallery photos={chess} label="Remote chessboards" />}
             {id === "halflife" && <Tracker />}

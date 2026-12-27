@@ -110,15 +110,14 @@ export function tablet() {
   let index = 0, age = 0, previous = -1, mix = 1, dirty = true;
   const slides = Object.keys(names).filter((id) => entries.some((e) => e.id === id));
 
-  const eyes = new Image();
-  eyes.onload = () => { dirty = true; };
-  eyes.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg width="960" height="592" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 148">
+  const pairLogo = new Image();
+  pairLogo.onload = () => { dirty = true; };
+  pairLogo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg width="960" height="592" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 148">
 <defs><linearGradient id="p" x2=".85" y2="1"><stop stop-color="#eddbff"/><stop offset="1" stop-color="#a27bfa"/></linearGradient><path id="s" d="M0 -12 Q1 -1 10 0 Q1 1 0 12 Q-1 1 -10 0 Q-1 -1 0 -12"/></defs>
 <g fill="#e6ccff"><use href="#s" x="28" y="77"/><use href="#s" x="199" y="23"/><circle cx="52" cy="31" r="3"/><circle cx="213" cy="90" r="3"/><use href="#s" transform="translate(185 126) scale(.6)"/></g>
 <rect width="89" height="111" rx="17" x="51" y="21" transform="rotate(-16 96 76)" fill="#7545c4" stroke="#b699fa" stroke-width="3"/>
 <rect width="89" height="111" rx="17" x="100" y="19" transform="rotate(13 145 74)" fill="url(#p)" stroke="#211230" stroke-width="5"/>
-<g fill="#fffaf2" stroke="#211230" stroke-width="5"><path d="M54 64 Q90 34 117 81 Q82 111 54 64Z"/><path d="M121 81 Q148 34 184 64 Q156 111 121 81Z"/></g>
-<g fill="#211230"><circle cx="96" cy="75" r="13"/><circle cx="142" cy="75" r="13"/></g><g fill="white"><circle cx="99" cy="70" r="3"/><circle cx="145" cy="70" r="3"/></g></svg>
+</svg>
 `);
   const cards = new Image();
   cards.onload = () => { dirty = true; };
@@ -128,7 +127,7 @@ export function tablet() {
   function paint(i: number) {
     const id = slides[i];
     block(c, 0, 0, W, H, 0, "#0b1d36");
-    if (id === 'pairanoia' && eyes.naturalWidth) c.drawImage(eyes, W/2-330, 8, 660, 407);
+    if (id === 'pairanoia' && pairLogo.naturalWidth) c.drawImage(pairLogo, W/2-330, 8, 660, 407);
     else logo(c, id, (W - 400) / 2, 18, 400, id === "pokemon" ? cards : undefined);
     c.fillStyle = CREAM;
     c.font = "800 116px Arial, sans-serif";

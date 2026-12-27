@@ -29,20 +29,57 @@ const flight = [
 // Browser scroll restoration can move the rail after React initializes the counter.
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
-function Gallery({photos, label}: {photos:string[][]; label:string}) {
-  const [index, setIndex] = useState(0);
+function MovePlayer({src,alt,active}:{src:string;alt:string;active:boolean}) {
   const clip = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const showClip = photos === chess && index === 0;
+  const [playing,setPlaying] = useState(false);
+  const [time,setTime] = useState(0);
+  const [duration,setDuration] = useState(0);
+  const stamp = (s:number) => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
   useEffect(() => {
-    const video = clip.current;
-    if (!video) return;
-    if (!showClip) { video.pause(); video.currentTime = 0; return; }
+    const video = clip.current!;
+    if (!active) { video.pause(); video.currentTime = 0; return; }
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       video.muted = true;
       void video.play().catch(() => setPlaying(false));
     }
-  }, [showClip]);
+  }, [active]);
+  const toggle = () => {
+    const v = clip.current!;
+    if (v.paused) void v.play().catch(() => setPlaying(false));
+    else v.pause();
+  };
+  const expand = () => {
+    const v = clip.current as HTMLVideoElement & {webkitEnterFullscreen?:()=>void};
+    if (v.webkitEnterFullscreen) return v.webkitEnterFullscreen();
+    v.controls = true;
+    document.addEventListener('fullscreenchange',function exit(){
+      if (!document.fullscreenElement) { v.controls=false; document.removeEventListener('fullscreenchange',exit); }
+    });
+    void v.requestFullscreen().catch(()=>{v.controls=false;});
+  };
+  return <div hidden={!active} style={{gridArea:'1/1',minHeight:0,minWidth:0,containerType:'inline-size',alignSelf:'center'}}>
+    <video ref={clip} src={src} muted playsInline loop preload="auto" aria-label={alt}
+      onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onLoadedMetadata={e=>setDuration(e.currentTarget.duration)}
+      onTimeUpdate={e=>setTime(e.currentTarget.currentTime)}
+      style={{display:'block',width:'100%',aspectRatio:'2 / 1',objectFit:'contain'}} />
+    <div role="group" aria-label="Video controls" onPointerDown={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}
+      style={{display:'flex',alignItems:'center',gap:'2cqw',padding:'0 1cqw',fontSize:'clamp(10px,3.3cqw,14px)',fontVariantNumeric:'tabular-nums',whiteSpace:'nowrap'}}>
+      <button type="button" aria-label={playing?'Pause video':'Play video'} onClick={toggle} style={{margin:0,padding:0,width:'12cqw',height:'13cqw',maxHeight:46,flexShrink:0}}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d={playing?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3v18l15-9z'}/></svg>
+      </button>
+      <input type="range" aria-label="Seek video" min={0} max={duration || 1} step={0.01} value={time} aria-valuetext={stamp(time)}
+        onChange={e=>{const s=e.currentTarget.valueAsNumber;clip.current!.currentTime=s;setTime(s)}}
+        style={{minWidth:0,flex:1,width:0,margin:0,accentColor:'#efbf83',touchAction:'none',cursor:'pointer',height:32}} />
+      <span>{stamp(time)} / {stamp(duration)}</span>
+      <button type="button" aria-label="Full screen" onClick={expand} style={{margin:0,padding:0,width:'12cqw',height:'13cqw',maxHeight:46,flexShrink:0}}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>
+      </button>
+    </div>
+    <div style={{fontSize:'clamp(11px,4cqw,16px)',lineHeight:1.4,padding:'1cqw 5cqw 3cqw',color:'#f5e2c6',textAlign:'left'}}>The player on the left moves a blue piece. The board sends the move over Wi-Fi, and the player on the right mirrors it by hand.</div>
+  </div>;
+}
+function Gallery({photos, label}: {photos:string[][]; label:string}) {
+  const [index, setIndex] = useState(0);
   const drag = useRef<{id:number; x:number; y:number} | null>(null);
   const lastWheel = useRef(-Infinity);
   function move(delta: number) {
@@ -89,9 +126,7 @@ function Gallery({photos, label}: {photos:string[][]; label:string}) {
           if (pause > 170) move(Math.sign(e.deltaX));
         }}>
         {photos.map(([src, alt], i) => src.endsWith('.mp4') ? (
-          <video key={src} ref={clip} src={src} muted playsInline loop preload="auto"
-            aria-label={alt} aria-hidden={!showClip} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-            style={{gridArea:"1/1", minWidth:0, minHeight:0, width:"100%", height:"100%", objectFit:"contain", pointerEvents:"none", transform:showClip ? "none" : "translateX(-110%)"}} />
+          <MovePlayer key={src} src={src} alt={alt} active={index === i} />
         ) : (
           <img key={src} src={src} alt={alt} draggable={false} aria-hidden={i !== index}
             style={{transform: `translateX(calc(${(i-index)*100}% + ${(i-index)*16}px))`}} />
@@ -99,11 +134,6 @@ function Gallery({photos, label}: {photos:string[][]; label:string}) {
       </div>
       <div className="flight-controls" style={photos === chess ? {position:"relative"} : undefined}>
         <button aria-label={photos === chess ? "Previous slide" : "Previous photo"} disabled={!index} onClick={() => move(-1)}>←</button>
-        {showClip && <button style={{position:"absolute",left:"23%",transform:"translateX(-50%)"}} aria-label={playing ? "Pause video" : "Play video"} onClick={() => {
-          const video = clip.current;
-          if (video?.paused) void video.play().catch(() => setPlaying(false));
-          else video?.pause();
-        }}>{playing ? "Ⅱ" : "▶"}</button>}
         <span aria-live="polite">{index + 1} / {photos.length}</span>
         <button aria-label={photos === chess ? "Next slide" : "Next photo"} disabled={index === photos.length - 1} onClick={() => move(1)}>→</button>
       </div>

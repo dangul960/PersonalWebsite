@@ -470,6 +470,7 @@ export function room(s: T.Scene) {
     {name:"Diet Coke", cents:250},
     {name:"Cinnamon roll", cents:450},
   ]
+  const plaque=new T.Group();plaque.position.set(resumeX,3.41,-3.39);s.add(plaque);
   const money = (cents:number) => (cents/100).toFixed(2)
   for (let [x, y, w, h, t] of [
     [
@@ -500,8 +501,9 @@ export function room(s: T.Scene) {
       new T.MeshBasicMaterial({map:award,color:0xe2bd98}),
     ],
   ] as const) {
-    box(x, y, -3.39, w + 0.16, h + 0.16, 0.19, oak, 0.04);
-    box(x, y, -3.28, w, h, 0.04, t);
+    const surround=box(x, y, -3.39, w + 0.16, h + 0.16, 0.19, oak, 0.04);
+    const poster=box(x, y, -3.28, w, h, 0.04, t);
+    if(x===resumeX){plaque.attach(surround);plaque.attach(poster);}
   }
   // Coffee station and register
   const black = 0x14141a,
@@ -641,7 +643,7 @@ export function room(s: T.Scene) {
         Math.max(0.003, 0.56 ** 2 - jointDir.lengthSq() * 0.25),
       );
       jointDir.normalize();
-      bend.set(side * 0.62, -1, -0.28);
+      bend.set(side * 0.62, -1, -0.28).applyQuaternion(worker.quaternion);
       bend.addScaledVector(jointDir, -bend.dot(jointDir)).normalize();
       joint.position
         .lerpVectors(start, target, 0.5)
@@ -684,9 +686,70 @@ export function room(s: T.Scene) {
     wrist = new vec(),
     support = new vec(),
     end = new vec(0.33, 1.703, -1.69);
+  // Take a break at the end of the first order. Keep drink and feeding clocks in sync.
+  const shiftSeconds=64;
+  const tapPoint=new vec(), plaqueHand=new vec(),restHand=new vec(),polishHand=new vec();
+  const cloth=new T.Group(); motionRig.add(cloth);
+  cloth.add(box(0,0,0,.194,.203,.053,0xffedc6,.024),
+    box(.009,-.084,.013,.174,.122,.039,0xead6aa,.017),
+    box(.009,-.112,.034,.171,.012,.005,0x447979));
+  const glintMap=paint(c=>{
+    c.clearRect(0,0,1024,1024);
+    const glow=c.createRadialGradient(512,512,0,512,512,493);
+    glow.addColorStop(0,'rgba(255,248,201,.95)');glow.addColorStop(1,'rgba(255,214,133,0)');
+    c.fillStyle=glow;c.fillRect(0,0,1024,1024);
+    c.fillStyle='#fffde3';c.beginPath();c.moveTo(512,16);
+    c.quadraticCurveTo(550,476,960,512);c.quadraticCurveTo(550,548,512,1008);
+    c.quadraticCurveTo(474,548,64,512);c.quadraticCurveTo(474,476,512,16);c.fill();
+  });
+  const glint=new T.Sprite(new T.SpriteMaterial({map:glintMap,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
+  const spot=new vec(rx+.042,3.015,rz+.058);
+  glint.position.copy(spot);glint.position.z+=.015;s.add(glint);
+  function tendShelf(u:number){
+    const ease=(a:number,b:number)=>T.MathUtils.smootherstep(u,a,b);
+    const windowed=(a:number,b:number,c:number,d:number)=>ease(a,b)-ease(c,d);
+    const away=windowed(0,.65,13.25,14);
+    const arrive=ease(.42,2.65),across=ease(7.05,8.85),back=ease(11.95,13.65);
+    const wipe=windowed(2.6,3.08,5.68,6.14),reach=windowed(1.96,2.98,6.14,6.96);
+    const inspect=windowed(7.42,8.88,11.55,12.87);
+    const straighten=windowed(8.52,9.39,11.09,11.86);
+    const stride=(v:number)=>Math.sin(v*Math.PI)*Math.sin(4*Math.PI*v);
+    const bob=stride(arrive)+stride(across)+stride(back);
+    worker.position.x+=(-1.405-.163)*arrive+(resumeX+1.405)*across+(.163-resumeX)*back;
+    worker.position.z=-2.42-.058*reach-.148*inspect;
+    worker.position.y+=.031*bob+.055*reach+.061*straighten;
+    worker.rotation.y=-1.47*ease(.16,1.1)-.89*ease(1.43,2.64)-(Math.PI-2.36)*ease(7.24,8.82)-Math.PI*ease(11.83,13.41);
+    face.rotation.x-=.51*reach+.54*inspect;
+    face.rotation.y+=.09*reach-.08*inspect;
+    // A small nudge, a correction past level, then a gentle settle.
+    plaque.rotation.z=.079*windowed(9.42,9.91,10.02,10.71)-.012*windowed(10.38,10.7,10.71,11.02);
+    const phase=(u-3.08)*Math.PI*2/1.04;
+    polishHand.copy(spot);
+    polishHand.x+=.035+.035*Math.sin(phase)*wipe;
+    polishHand.y+=.093*Math.sin(phase*2)*wipe;
+    polishHand.z+=.099-.014*Math.sin(phase)*wipe;
+    function hand(target:T.Vector3,side:number){
+      restHand.set(.419*side,1.63+.034*side*bob,.245+.061*bob*side).applyQuaternion(worker.quaternion).add(worker.position);
+      target.lerp(restHand,away);
+      if(side===1)target.lerp(polishHand,reach);
+      if(straighten>0){
+        const a=plaque.rotation.z,x=-side*.545,y=-.477;
+        plaqueHand.set(resumeX+x*Math.cos(a)-y*Math.sin(a),3.41+x*Math.sin(a)+y*Math.cos(a),-3.19);
+        target.lerp(plaqueHand,straighten);
+      }
+    }
+    hand(wrist,-1);hand(support,1);
+    const fold=windowed(.14,.67,6.85,7.4);
+    cloth.visible=fold>0;cloth.scale.setScalar(fold);
+    cloth.position.copy(support);cloth.position.z-=.082*reach;cloth.position.y-=.083*(1-reach);
+    cloth.rotation.z=.13*Math.sin(phase)*wipe-.28*(1-reach);
+    const shine=windowed(6.58,6.84,6.85,7.39);
+    glint.visible=shine>0;glint.scale.setScalar(.29*shine);glint.material.opacity=shine;
+  }
   function serve(sec: number) {
     // Three orders per cycle, with a feeding break after the first sale.
-    const cycle = sec % 50, elapsed = cycle - 12
+    const clockTime=sec%shiftSeconds, shelfTime=clockTime-22;
+    const cycle=clockTime-T.MathUtils.clamp(shelfTime,0,14), elapsed=cycle-12;
     const t = (cycle - T.MathUtils.clamp(elapsed,0,8)) % 14
     const step = (a:number,b:number)=>T.MathUtils.smootherstep(elapsed,a,b)
     const walk = step(0,2.15)-step(5.75,8)
@@ -714,12 +777,11 @@ export function room(s: T.Scene) {
     wrist.x += 1.28*walk
     wrist.y += .19*walk
     wrist.z -= .12*walk
-    leftArm(wrist);
     const tap = Math.sin(t * 10);
     support
       .set(0.551, 1.58 + 0.024 * lift, -1.686)
       .lerp(
-        wrist.set(
+        tapPoint.set(
           1.24 + 0.102 * Math.cos(t * 6),
           1.966 + 0.042 * tap,
           -1.696 + 0.052 * tap,
@@ -730,8 +792,11 @@ export function room(s: T.Scene) {
     support.x += 1.22*walk + .16*Math.sin(Math.PI*walk)
     support.z -= .25*Math.sin(Math.PI*walk)
     support.y += .25*walk
-    support.lerp(wrist.set(2.39+.042*Math.sin(elapsed*12)*sprinkle,
+    support.lerp(tapPoint.set(2.39+.042*Math.sin(elapsed*12)*sprinkle,
       2.535+.032*Math.cos(elapsed*12)*sprinkle,-1.476),reach)
+    if(shelfTime>=0 && shelfTime<14) tendShelf(shelfTime);
+    else {worker.position.z=-2.42;plaque.rotation.z=0;cloth.visible=false;glint.visible=false;}
+    leftArm(wrist);
     rightArm(support);
     lip.set(0.149, 0.136, 0).applyQuaternion(jug.quaternion).add(jug.position);
     milk.visible = pour > 0.64;
@@ -1373,7 +1438,7 @@ export function room(s: T.Scene) {
       (time === 0 ? 0 : now.getMilliseconds() * 0.001);
     serve(sec);
     for(const play of players) play(sec);
-    const feeding = sec%50-12
+    const feeding = sec%shiftSeconds-12
     const approach = T.MathUtils.smootherstep(feeding,1.85,3.6)-T.MathUtils.smootherstep(feeding,5,6.8)
     const phase=sec*Math.PI/5, beat=Math.sin(sec*5)
     const swim = 1-approach

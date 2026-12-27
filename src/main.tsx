@@ -68,7 +68,7 @@ function Gallery({photos, label}: {photos:string[][]; label:string}) {
           move(e.key === "ArrowRight" ? 1 : -1);
         }
       }}>
-      <div style={showClip ? {aspectRatio:"2 / 1"} : undefined} className={photos === chess ? "rail chess-rail" : "rail"} tabIndex={0} role="group" aria-label={label}
+      <div className={photos === chess ? "rail chess-rail" : "rail"} tabIndex={0} role="group" aria-label={label}
         onPointerDown={e => {
           if (!e.isPrimary || e.button !== 0) return;
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -97,9 +97,9 @@ function Gallery({photos, label}: {photos:string[][]; label:string}) {
             style={{transform: `translateX(calc(${(i-index)*100}% + ${(i-index)*16}px))`}} />
         ))}
       </div>
-      <div className="flight-controls">
+      <div className="flight-controls" style={photos === chess ? {position:"relative"} : undefined}>
         <button aria-label={photos === chess ? "Previous slide" : "Previous photo"} disabled={!index} onClick={() => move(-1)}>←</button>
-        {showClip && <button aria-label={playing ? "Pause video" : "Play video"} onClick={() => {
+        {showClip && <button style={{position:"absolute",left:"23%",transform:"translateX(-50%)"}} aria-label={playing ? "Pause video" : "Play video"} onClick={() => {
           const video = clip.current;
           if (video?.paused) void video.play().catch(() => setPlaying(false));
           else video?.pause();

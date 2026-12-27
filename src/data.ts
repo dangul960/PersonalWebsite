@@ -142,7 +142,7 @@ export const entries: Item[] = (
         university: "University of Illinois Urbana-Champaign",
         major: "Computer Engineering (B.S.)",
         minor: "Materials Science",
-        focus: "Nanotechnology and electronics",
+        focus: "Nanotechnology & Electronic Materials",
       },
     },
     {

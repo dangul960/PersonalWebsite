@@ -1,4 +1,6 @@
 import resume from "./resume.png";
+import illinois from "./illinois.png";
+import palantir from "./palantir.png";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState, useRef } from "react";
 import { entries } from "./data";
@@ -245,20 +247,26 @@ function App() {
             {id === "rocket" && <Gallery photos={flight} label="Rocket flight" />}
             {id === "resume" && p.profile && (
               <section className="cv">
-                <div>
-                  <h3>Current role</h3>
-                  <p className="cv-primary">{p.profile.role}</p>
-                  <p className="cv-secondary">{p.profile.employer}</p>
+                <div className="cv-entry">
+                  <img className="cv-logo" src={palantir} alt="" />
+                  <div>
+                    <h3>Current role</h3>
+                    <p className="cv-primary">{p.profile.role}</p>
+                    <p className="cv-secondary">{p.profile.employer}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3>Education</h3>
-                  <p className="cv-primary">{p.profile.university}</p>
-                  <dl>
-                    <dt>Major</dt><dd>{p.profile.major}</dd>
-                    <dt>Minor</dt><dd>{p.profile.minor}
-                      <span className="cv-secondary">Focus on {p.profile.focus.toLowerCase()}</span>
-                    </dd>
-                  </dl>
+                <div className="cv-entry">
+                  <img className="cv-logo" src={illinois} alt="" />
+                  <div>
+                    <h3>Education</h3>
+                    <p className="cv-primary">{p.profile.university}</p>
+                    <dl>
+                      <dt>Major</dt><dd>{p.profile.major}</dd>
+                      <dt>Minor</dt><dd>{p.profile.minor}
+                        <span className="cv-secondary">{p.profile.focus}</span>
+                      </dd>
+                    </dl>
+                  </div>
                 </div>
                 <h3>Résumé</h3>
                 <a

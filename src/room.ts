@@ -1,4 +1,5 @@
 import { resumeX } from "./data";
+import { tablet } from "./tablet";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -525,15 +526,10 @@ export function room(s: T.Scene) {
   cyl(1.36, 1.65, -1.52, 0.064, 0.19, iron);
   const display=new T.Group()
   s.add(display);display.position.set(1.36,1.96,-1.5);display.rotation.x=-.14
-  const total=paint(c=>{
-    c.scale(1,.72/.50)
-    c.fillStyle="#0b1d36";c.fillRect(0,0,1024,712)
-    c.textAlign="center";c.fillStyle="#f2cc8c";c.font="italic 154px Georgia"
-    c.fillText("Homebrewed",512,315)
-    c.font="italic 232px Georgia";c.fillText("Java",512,555)
-  })
+  const screen=tablet()
+  display.scale.setScalar(1.15)
   display.add(box(0,0,0,.82,.60,.095,black,.045),
-    mesh(new T.PlaneGeometry(.72,.50),0,0,.049,new T.MeshBasicMaterial({map:total})),
+    mesh(new T.PlaneGeometry(.72,.50),0,0,.049,new T.MeshBasicMaterial({map:screen.texture})),
     box(0,0,-.056,.73,.51,.024,0x263751,.012))
   const taskLight = new T.PointLight(0xffd5a0, 3.8, 3.6);
   taskLight.position.set(-0.16, 3.64, -1.26);
@@ -1495,5 +1491,5 @@ export function room(s: T.Scene) {
       a.scale.setScalar(0.14 + t * 0.24);
     });
   };
-  return {cat, animate};
+  return {cat, animate, screen};
 }

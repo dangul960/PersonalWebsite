@@ -7,7 +7,7 @@ export function start(canvas: HTMLCanvasElement) {
     r = new T.WebGLRenderer({ canvas, antialias: true }),
     c = new T.PerspectiveCamera(44, 1, 0.035, 40);
   let petStart = -Infinity;
-  const {cat, animate} = room(s),
+  const {cat, animate, screen} = room(s),
     v = T.Vector3,
     reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const markers = entries.map((p) => ({
@@ -29,9 +29,12 @@ export function start(canvas: HTMLCanvasElement) {
     look = new v(),
     prev = 0,
     dirty = true;
-  let origin = 0;
+  let origin = 0,
+    held = false, // hovering the counter tablet keeps its slide still
+    shown = ""; // the project on the tablet when a press began
   canvas.onpointerdown = (e) => {
     origin = e.clientX;
+    shown = screen.current();
     anchor = e.clientX - drag * w;
     canvas.setPointerCapture(e.pointerId);
   };
@@ -60,7 +63,9 @@ export function start(canvas: HTMLCanvasElement) {
       }
     }
     const fur = ray.intersectObject(cat, true)[0];
-    return fur && fur.distance < best ? "cat" : id;
+    if (fur && fur.distance < best) return "cat";
+    const tap = ray.ray.intersectBox(tabletBox, new v());
+    return tap && tap.distanceTo(c.position) < best ? "tablet" : id;
   }
   const sizes: Record<string, [number, number, number]> = {
     finance: [0.62, 0.09, 0.98],
@@ -71,6 +76,10 @@ export function start(canvas: HTMLCanvasElement) {
     projects: [2.18, 1.55, 0.14],
     resume: [1.04, 1.35, 0.16],
   };
+  const tabletBox = new T.Box3().setFromCenterAndSize(
+    new v(1.36, 1.96, -1.5),
+    new v(0.95, 0.7, 0.2),
+  );
   canvas.onclick = (e) => {
     if (Math.abs(e.clientX - origin) < 6) {
       let id = hit(e);
@@ -79,21 +88,27 @@ export function start(canvas: HTMLCanvasElement) {
         if (now - petStart < duration * 1000) return;
         petStart = now;
         dirty = true;
-      } else if (id) location.hash = id;
+      } else if (id) location.hash = id === "tablet" ? shown : id;
     }
   };
   canvas.onmousemove = (e) => {
     if (e.buttons) return;
     const id = hit(e);
     canvas.style.cursor = id ? "pointer" : "grab";
+    held = id === "tablet" && matchMedia("(hover: hover)").matches;
     markers.forEach(({ el }) =>
       el.classList.toggle("hover", el.id === id + "-pin"),
     );
   };
-  canvas.onmouseleave = () =>
+  canvas.onmouseleave = () => {
+    held = false;
     markers.forEach(({ el }) => el.classList.remove("hover"));
+  };
   window.addEventListener("resize", () => (dirty = true));
-  window.addEventListener("hashchange", () => (dirty = true));
+  window.addEventListener("hashchange", () => {
+    held = false;
+    dirty = true;
+  });
   function frame(t: number) {
     requestAnimationFrame(frame);
     if (
@@ -172,6 +187,7 @@ export function start(canvas: HTMLCanvasElement) {
       }
     const pet = T.MathUtils.clamp((t - petStart) / (1000 * duration), 0, 1);
     animate(reduced.matches ? 0 : t, reduced.matches ? 0 : pet);
+    screen.update(t, held, !reduced.matches);
     r.render(s, c);
   }
   canvas.addEventListener("webglcontextlost", () =>

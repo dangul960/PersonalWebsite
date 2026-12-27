@@ -413,7 +413,7 @@ export function room(s: T.Scene) {
   cyl(rx, 2.397, rz, .271, .02, brass);
   cyl(rx, 2.463, rz, .021, .114, iron);
   {
-    const tail = 2.53, unit = (4.077-tail)/294, radius=13.25*unit;
+    const tail = 2.53, unit = (4.077-tail)/294, radius=13.78*unit;
     const graphite = new T.MeshStandardMaterial({color:0x151c29,roughness:.34,metalness:.14,emissive:0x05070c});
     const skyBlue = new T.MeshStandardMaterial({color:0x54bdff,roughness:.32,emissive:0x08355c});
     cyl(rx,tail-.009,rz,.042,.031,iron,.035);

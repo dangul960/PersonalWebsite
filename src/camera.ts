@@ -14,7 +14,7 @@ export function start(canvas: HTMLCanvasElement) {
     el: document.getElementById(p.id + "-pin")!,
     point: new v(...p.pos),
   }));
-  const openingPan = innerWidth / innerHeight >= 1.4 ? .09 : -.14;
+  const openingPan = innerWidth / innerHeight >= 1.4 ? -.043 : -.175;
   let shift = 0,
     startShift = 0,
     w = 0,

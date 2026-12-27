@@ -370,7 +370,7 @@ export function room(s: T.Scene) {
         0.082,
       ).rotation.x = -0.15;
   }
-  bench(-3.41, -0.32, 2.62);
+  bench(-3.41, -0.49, 2.62);
   bench(-0.05, 1.72, 2.68);
   for (let x of [-0.98, 0.94])
     box(
@@ -812,7 +812,7 @@ export function room(s: T.Scene) {
   s.add(sky);
   for (let [x, z, w, d, y] of [
     [-0.04, 2.96, 2.62, 1.58, 1],
-    [-3, 0.84, 2, 1.26, 1.08],
+    [-3, 0.84, 1.68, 1.34, 1.08],
   ]) {
     shade(x, 0.006, z, w * 1.65, d * 1.8);
     box(x, y - 0.084, z, w, 0.16, d, oak, 0.068);
@@ -907,19 +907,123 @@ export function room(s: T.Scene) {
     [0.043, 0.258, cream],
   ])
     cyl(px, py, pz + z, size, 0.022, f).rotation.x = Math.PI / 2;
-  box(-3, 1.103, 0.84, 1.14, 0.045, 1.14, dark);
-  for (let i = 0; i < 8; i++)
-    for (let j = 0; j < 8; j++) {
-      let x = -3.455 + i * 0.13,
-        z = 0.385 + j * 0.13;
-      box(x, 1.133, z, 0.13, 0.017, 0.13, (i + j) % 2 ? cream : dark);
-      if (j < 2 || j > 5) {
-        let f = j < 2 ? iron : cream,
-          h = j === 1 || j === 6 ? 0.104 : 0.168;
-        cyl(x, 1.15 + h / 2, z, 0.023, h, f, 0.051);
-        oval(x, 1.15 + h, z, 0.041, 0.041, 0.041, f);
+  // Keep the open side of the table toward the camera. The ranks run along X.
+  box(-3,1.103,.84,1.14,.045,1.14,dark,.015);
+  box(-3,1.108,.84,1.145,.009,1.145,brass);
+  const chessmen = [0xffe5bb,0x292333];
+  const chessGame = new T.Group(); s.add(chessGame);
+  const riders:T.Group[]=[];
+  for(let rank=0;rank<8;rank++) for(let file=0;file<8;file++){
+    const x=-3.455+rank*.13,z=.385+file*.13;
+    box(x,1.133,z,.13,.017,.13,(rank+file)%2 ? 0xf1ce93 : 0x694331);
+    if(rank>1 && rank<6) continue;
+    const side=rank<2?0:1, f=chessmen[side], pawn=rank===1||rank===6;
+    const horse=!pawn && (file===1||file===6);
+    if(horse){
+      const piece=new T.Group(); piece.position.set(x,1.142,z);piece.rotation.y=side?-Math.PI/2:Math.PI/2;
+      piece.add(cyl(0,.014,0,.043,.028,f,.054),cyl(0,.062,-.009,.024,.078,f,.037));
+      tuft(piece,0,.115,.003,.032,.043,.034,f);
+      tuft(piece,0,.109,.032,.026,.023,.039,f).rotation.x=.25;
+      for(const d of [-1,1])tuft(piece,d*.017,.154,-.009,.009,.019,.009,f);
+      chessGame.add(piece);if(file===1) riders.push(piece);
+    }else{
+      const height=pawn ? .084:file===0||file===7 ? .112:file===3||file===4 ? .168:.132;
+      cyl(x,1.154,z,.043,.024,f,.052);
+      cyl(x,1.16+height*.49,z,.018,height,f,.036);
+      if(!pawn&&(file===0||file===7))cyl(x,1.16+height,z,.044,.041,f);
+      else oval(x,1.16+height,z,.032,.033,.032,f);
+      if(!pawn && file===4){box(x,1.369,z,.014,.054,.014,f);box(x,1.38,z,.015,.013,.043,f);}
+    }
+  }
+  // Each player faces local +Z. The far arm reaches across the board, leaving the near edge clear.
+  function guest(index:number){
+    const dir=index?-1:1, complexion=index?0xb97250:0xf0b28a, locks=index?0x241a21:0x652e20;
+    const knit=index?0x39746d:0xbc5836, rib=index?0x214846:0x813a2c;
+    const seatX=-3-dir*1.09;
+    const root=new T.Group(), chest=new T.Group(),head=new T.Group();chessGame.add(root);
+    root.position.set(seatX,0,.84);root.rotation.y=dir*Math.PI/2;root.add(chest);chest.add(head);
+    shade(seatX,.008,.84,1.14,1.08);
+    box(seatX,.566,.84,.72,.122,.78,oak,.044);
+    box(seatX,.661,.84,.68,.12,.75,0x263c57,.055);
+    box(seatX-dir*.359,1.075,.84,.088,.39,.774,oak,.04);
+    for(const d of [-1,1]){
+      box(seatX-dir*.323,.632,.84+d*.326,.061,1.25,.061,oak,.016);
+      box(seatX+dir*.274,.27,.84+d*.326,.061,.54,.061,oak,.016);
+      box(seatX-dir*.35,.828,.84+d*.113,.034,.322,.04,oak);
+      const trouser=0x202638;
+      tuft(root,d*.161,.788,.206,.147,.128,.371,trouser);
+      tuft(root,d*.178,.456,.468,.116,.358,.114,trouser).rotation.x=.16;
+      tuft(root,d*.178,.117,.491,.126,.093,.194,0x422b25);
+      tuft(root,d*.178,.058,.491,.132,.037,.199,0xb69b78);
+    }
+    chest.position.y=.765;
+    sculpt(chest,[[0,.26,.18,0],[.1,.302,.202,0],[.42,.266,.185,0],[.68,.325,.185,0],[.786,.284,.144,0],[.826,.125,.12,0],[.826,0,0,0]],knit);
+    chest.add(cyl(0,.867,.01,.096,.17,complexion,.107),cyl(0,.818,0,.148,.072,rib,.17));
+    head.position.set(0,1.079,.041);
+    sculpt(head,[[-.221,.062,.071,.064],[-.153,.15,.156,.027],[-.045,.185,.188,.01],[.111,.19,.201,-.008],[.204,.133,.152,-.01],[.253,0,0,0]],complexion);
+    tuft(head,0,-.065,.195,.027,.033,.033,complexion);
+    stroke(head,[[-.054,-.124,.164],[0,-.132,.175],[.054,-.124,.164]],.006,0x723832);
+    tuft(head,0,.082,-.085,.207,.217,.164,locks);
+    tuft(head,0,.186,-.008,.216,.126,.225,locks);
+    for(const d of [-1,1]){
+      tuft(head,d*.181,-.038,-.008,.033,.054,.031,complexion);
+      tuft(head,d*.08,0,.181,.031,.017,.009,0xffefce);
+      tuft(head,d*.079,-.005,.189,.014,.014,.009,0x251a1d);
+      stroke(head,[[d*.043,.044,.19],[d*.082,.057,.173],[d*.124,.048,.144]],.009,locks);
+      if(index){
+        const frame=mesh(new T.TorusGeometry(.064,.007,6,24),d*.079,-.004,.204,iron);head.add(frame);
+        stroke(head,[[d*.143,0,.205],[d*.181,.011,.115],[d*.19,.012,0]],.006,iron);
+      }else{
+        tuft(head,d*.17,.043,.058,.038,.103,.081,locks);
+        tuft(head,d*.19,-.091,.006,.015,.025,.016,brass);
       }
     }
+    if(index){
+      head.add(box(0,0,.208,.034,.011,.009,iron));
+      for(let j=0;j<11;j++){const a=j*2*Math.PI/11;tuft(head,.154*Math.cos(a),.198+.021*Math.sin(j*5),.144*Math.sin(a),.083,.096,.085,locks);}
+    }else{
+      tuft(head,0,.214,-.231,.138,.144,.13,locks);
+      tuft(head,0,.177,-.168,.113,.079,.105,brass);
+      tuft(head,-.066,.14,.128,.149,.067,.092,locks).rotation.z=.4;
+    }
+    const arms=[-1,1].map(d=>{
+      const upper=cyl(0,0,0,.09,1,knit,.117),lower=cyl(0,0,0,.066,1,knit,.091);
+      const elbow=oval(0,0,0,.091,.091,.091,knit),cuff=cyl(0,0,0,.07,.078,rib);
+      const palm=new T.Group();root.add(upper,lower,elbow,cuff,palm);
+      tuft(chest,d*.286,.693,0,.122,.123,.124,knit);
+      tuft(palm,0,0,0,.071,.048,.083,complexion);
+      for(let j=-1;j<=1;j++)tuft(palm,j*.031,-.035,.054,.018,.046,.024,complexion);
+      tuft(palm,-d*.058,-.032,-.006,.024,.042,.026,complexion);
+      const a=new vec(),b=new vec(),line=new vec(),bend=new vec(),axis=new vec();
+      function segment(m:T.Mesh,p:T.Vector3,q:T.Vector3){
+        m.position.lerpVectors(p,q,.5);axis.subVectors(q,p);m.scale.y=axis.length();m.quaternion.setFromUnitVectors(up,axis.normalize());
+      }
+      return (reach:number,grip:number,lift:number,distance:number)=>{
+        a.set(d*.286,.693,0).applyQuaternion(chest.quaternion).add(chest.position);
+        b.set(d*.305,1.17,.426);
+        if(d===dir)b.lerp(new vec(dir*(.325-.13*distance),1.35+lift+.16*(1-grip),.635+.26*distance),reach);
+        line.subVectors(b,a);const flex=Math.sqrt(Math.max(.002,.372**2-line.lengthSq()/4));line.normalize();
+        bend.set(d*.78,-1,-.24);bend.addScaledVector(line,-bend.dot(line)).normalize();
+        elbow.position.lerpVectors(a,b,.5).addScaledVector(bend,flex);
+        segment(upper,a,elbow.position);segment(lower,elbow.position,b);
+        cuff.position.lerpVectors(elbow.position,b,.83);cuff.quaternion.copy(lower.quaternion);palm.position.copy(b);
+      };
+    });
+    return (t:number)=>{
+      const phase=(t+24-index*6)%24, u=phase%12;
+      const ease=(a:number,b:number)=>T.MathUtils.smootherstep(u,a,b);
+      const reach=ease(1,2.2)-ease(4,5.2),grip=ease(2,2.5)-ease(3.7,4.2);
+      const lift=.165*(ease(2.5,2.89)-ease(3.31,3.7));
+      const step=ease(2.81,3.39),distance=phase<12?step:1-step;
+      riders[index].position.set(-3-dir*(.455-.26*distance),1.142+lift,.515+.13*distance);
+      chest.rotation.x=.107+.204*reach+.012*Math.sin(t*1.56+index);
+      head.rotation.x=.42-.12*reach-.24*(ease(6.1,6.8)-ease(7.3,8.2));
+      head.rotation.y=.05*Math.sin(t*1.5)-dir*.16*reach;
+      for(const pose of arms)pose(reach,grip,lift,distance);
+    };
+  }
+  const players=[guest(0),guest(1)];
+  const boardLight=new T.PointLight(0xffdeb2,2.6,3.8);boardLight.position.set(-3,3.12,1.52);s.add(boardLight);
   for (let x of [-1.2, 0.33, 1.91, 3.51, 4.96]) {
     cyl(x, 0.58, -0.45, 0.049, 1.12, iron);
     cyl(x, 0.04, -0.45, 0.24, 0.066, iron);
@@ -1258,6 +1362,7 @@ export function room(s: T.Scene) {
       now.getSeconds() +
       (time === 0 ? 0 : now.getMilliseconds() * 0.001);
     serve(sec);
+    for(const play of players) play(sec);
     const feeding = sec%50-12
     const approach = T.MathUtils.smootherstep(feeding,1.85,3.6)-T.MathUtils.smootherstep(feeding,5,6.8)
     const phase=sec*Math.PI/5, beat=Math.sin(sec*5)

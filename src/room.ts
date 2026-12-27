@@ -407,13 +407,13 @@ export function room(s: T.Scene) {
   }
   box(-1.94, 2.25, -3, 2.65, 0.115, 0.73, oak);
   plant(-2.89, 2.308, -2.97, .60, .32);
-  // Match the flight photo: 23 units across the tube for 294 from tail to tip.
+  // Sozin I: slightly widen the flight profile for visibility at shelf scale.
   const rx = -2.08, rz = -2.9, red = 0xa4231d, silver = 0xc5c7c5;
   cyl(rx, 2.35, rz, .288, .08, dark, .31);
   cyl(rx, 2.397, rz, .271, .02, brass);
   cyl(rx, 2.463, rz, .021, .114, iron);
   {
-    const tail = 2.53, unit = (4.077-tail)/294, radius=11.5*unit;
+    const tail = 2.53, unit = (4.077-tail)/294, radius=13.25*unit;
     const graphite = new T.MeshStandardMaterial({color:0x151c29,roughness:.34,metalness:.14,emissive:0x05070c});
     const skyBlue = new T.MeshStandardMaterial({color:0x54bdff,roughness:.32,emissive:0x08355c});
     cyl(rx,tail-.009,rz,.042,.031,iron,.035);

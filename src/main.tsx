@@ -241,6 +241,14 @@ function App() {
             </button>
             {id !== "resume" && <small>{p.object}</small>}
             <h1 id="title">{id === "resume" ? p.object : p.title}</h1>
+            {id === "pairanoia" && (
+              <video controls playsInline muted autoPlay preload="auto" aria-label="Pairanoia demo with five players giving hints and voting"
+                style={{display:'block',width:'100%',height:'auto',aspectRatio:'800 / 940',maxHeight:'52svh',objectFit:'contain',background:'#120d1b',borderRadius:14,margin:'16px auto'}}
+                poster="https://dangul960.github.io/Pairanoia/round-preview.jpg?v=cast10">
+                <source src="https://dangul960.github.io/Pairanoia/round-demo.mp4?v=cast10" type="video/mp4" />
+                <source src="https://dangul960.github.io/Pairanoia/round-demo.webm?v=cast10" type="video/webm" />
+              </video>
+            )}
             {id === "chess" && <Gallery photos={chess} label="Remote chessboards" />}
             {id === "halflife" && <Tracker />}
             {id !== "resume" && <p>{p.intro}</p>}

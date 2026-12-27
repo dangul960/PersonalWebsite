@@ -44,6 +44,15 @@ export const entries: Item[] = (
       youtube: "SFCuiqWZ1k8",
     },
     {
+      id: "pairanoia",
+      title: "Pairanoia: Party Game",
+      object: "Playing cards",
+      pos: [-2.34, 1.03, 3.14],
+      view: [0.42, 1.12, 0.81],
+      intro: "In Pairanoia, you want exactly one person to understand your hint. Everyone sees the same 16 words, but only you and a possible partner know which one you drew. Give a hint out loud, listen to the others, then vote privately on who shares your word or whether you’re playing solo. Can you uncover the other teams and their words before they figure out yours?",
+      links: { "Play Pairanoia": "https://pairanoia.app/" },
+    },
+    {
       id: "halflife",
       title: "HalfLife",
       object: "Coffee cup",
@@ -164,7 +173,7 @@ export const entries: Item[] = (
       object: "Chalkboard",
       pos: [1.86, 3.41, -3.35],
       view: [0, 0.1, 3.7],
-      intro: "Explore the five projects in the café.",
+      intro: "Explore the six projects in the café.",
     },
   ] as Item[]
 ).filter((p) => !p.hidden);

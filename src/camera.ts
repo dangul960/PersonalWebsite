@@ -71,6 +71,7 @@ export function start(canvas: HTMLCanvasElement) {
     finance: [0.62, 0.09, 0.98],
     halflife: [0.72, 0.42, 0.67],
     pokemon: [0.57, 0.56, 0.56],
+    pairanoia: [0.56, 0.15, 0.54],
     chess: [1.14, 0.28, 1.14],
     rocket: [0.49, 1.85, 0.46],
     projects: [2.18, 1.55, 0.14],

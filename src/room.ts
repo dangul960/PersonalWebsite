@@ -883,6 +883,32 @@ export function room(s: T.Scene) {
       chairPart(0,1.075,-.27,.655,.27,.083,oak,.04);
       chairPart(0,1.075,-.222,.556,.199,.054,navy,.026);
     }
+    // Two fanned cards beside the candle, with the eyes from Pairanoia.
+    for (const side of [-1,1]) {
+      const face = paint(c => {
+        const gradient=c.createLinearGradient(0,0,900,1024);
+        gradient.addColorStop(0,side<0?'#9762ed':'#eddbff');
+        gradient.addColorStop(1,side<0?'#57249e':'#a27bfa');
+        c.fillStyle=gradient;
+        c.beginPath();c.roundRect(0,0,1024,1024,68);c.fill();
+        c.strokeStyle=side<0?'#eddbff':'#522386';c.lineWidth=18;
+        c.beginPath();c.roundRect(38,38,948,948,52);c.stroke();
+        c.fillStyle=c.strokeStyle;c.font='bold 164px Georgia';
+        for(let i=0;i<2;i++){
+          c.fillText('P',90,210);c.fillText('✦',773,208);
+          c.translate(1024,1024);c.rotate(Math.PI);
+        }
+        c.translate(512+side*70,512);c.scale(side,1);
+        c.fillStyle='#fffaf2';c.strokeStyle='#211230';c.lineWidth=36;
+        c.beginPath();c.moveTo(-328,40);c.quadraticCurveTo(-65,-300,328,-40);
+        c.quadraticCurveTo(100,290,-328,40);c.fill();c.stroke();
+        c.fillStyle='#211230';c.beginPath();c.arc(-62,0,113,0,Math.PI*2);c.fill();
+        c.fillStyle='white';c.beginPath();c.arc(-27,-44,25,0,Math.PI*2);c.fill();
+      });
+      const card=mesh(new T.PlaneGeometry(.245,.348),x+.32+side*.085,side<0?1.008:1.013,z+.15-side*.033,
+        new T.MeshBasicMaterial({map:face,alphaTest:.5}));
+      card.rotation.set(-Math.PI/2,.38,-side*.25,'YXZ');
+    }
     // A low votive leaves the sightline above the table open.
     shade(x,1.005,z,.57,.57);
     cyl(x,1.018,z,.124,.028,brass);

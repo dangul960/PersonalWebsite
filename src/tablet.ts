@@ -3,8 +3,8 @@ import * as T from "three";
 import { entries } from "./data";
 import cardsLogo from "./cards-logo.png";
 
-const HOLD = 5000; // time each project stays up, in ms
-const FADE = 600;
+const HOLD = 4500; // time each project stays up, in ms
+const FADE = 450;
 const W = 1024, H = 712;
 
 // One look for every project: gold line art on a charcoal tile, taken from HalfLife's app icon.
@@ -83,15 +83,16 @@ function logo(c: C, id: string, x: number, y: number, size: number, art?: HTMLIm
   c.translate(x, y);
   c.scale(size / 100, size / 100);
   c.strokeStyle = GOLD;
-  c.lineWidth = 5.5;
+  c.lineWidth = 6.5;
   c.lineCap = c.lineJoin = "round";
   if (marks[id]) marks[id](c);
-  else c.stroke(new Path2D(logos[id]));
+  else if (logos[id]) c.stroke(new Path2D(logos[id]));
   c.restore();
 }
 // Names too long for one line are split here by hand.
 const names: Record<string, string[]> = {
   finance: ["Personal Finance"],
+  pairanoia: ["Pairanoia"],
   halflife: ["HalfLife"],
   chess: ["Remote Chess"],
   rocket: ["Sozin I"],
@@ -105,10 +106,20 @@ export function tablet() {
   const c = canvas.getContext("2d")!;
   const texture = new T.CanvasTexture(canvas);
   texture.colorSpace = T.SRGBColorSpace;
-  texture.anisotropy = 4;
+  texture.minFilter = T.LinearMipmapNearestFilter;
   let index = 0, age = 0, previous = -1, mix = 1, dirty = true;
   const slides = Object.keys(names).filter((id) => entries.some((e) => e.id === id));
 
+  const eyes = new Image();
+  eyes.onload = () => { dirty = true; };
+  eyes.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg width="960" height="592" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 148">
+<defs><linearGradient id="p" x2=".85" y2="1"><stop stop-color="#eddbff"/><stop offset="1" stop-color="#a27bfa"/></linearGradient><path id="s" d="M0 -12 Q1 -1 10 0 Q1 1 0 12 Q-1 1 -10 0 Q-1 -1 0 -12"/></defs>
+<g fill="#e6ccff"><use href="#s" x="28" y="77"/><use href="#s" x="199" y="23"/><circle cx="52" cy="31" r="3"/><circle cx="213" cy="90" r="3"/><use href="#s" transform="translate(185 126) scale(.6)"/></g>
+<rect width="89" height="111" rx="17" x="51" y="21" transform="rotate(-16 96 76)" fill="#7545c4" stroke="#b699fa" stroke-width="3"/>
+<rect width="89" height="111" rx="17" x="100" y="19" transform="rotate(13 145 74)" fill="url(#p)" stroke="#211230" stroke-width="5"/>
+<g fill="#fffaf2" stroke="#211230" stroke-width="5"><path d="M54 64 Q90 34 117 81 Q82 111 54 64Z"/><path d="M121 81 Q148 34 184 64 Q156 111 121 81Z"/></g>
+<g fill="#211230"><circle cx="96" cy="75" r="13"/><circle cx="142" cy="75" r="13"/></g><g fill="white"><circle cx="99" cy="70" r="3"/><circle cx="145" cy="70" r="3"/></g></svg>
+`);
   const cards = new Image();
   cards.onload = () => { dirty = true; };
   cards.src = cardsLogo;
@@ -117,13 +128,14 @@ export function tablet() {
   function paint(i: number) {
     const id = slides[i];
     block(c, 0, 0, W, H, 0, "#0b1d36");
-    logo(c, id, (W - 360) / 2, 44, 360, id === "pokemon" ? cards : undefined);
+    if (id === 'pairanoia' && eyes.naturalWidth) c.drawImage(eyes, W/2-330, 8, 660, 407);
+    else logo(c, id, (W - 400) / 2, 18, 400, id === "pokemon" ? cards : undefined);
     c.fillStyle = CREAM;
-    c.font = "bold 92px system-ui, sans-serif";
+    c.font = "800 116px Arial, sans-serif";
     c.textAlign = "center";
     c.textBaseline = "middle";
     const rows = names[id];
-    rows.forEach((row, j) => c.fillText(row, W / 2, (rows.length > 1 ? 478 : 522) + j * 100, W - 80));
+    rows.forEach((row, j) => c.fillText(row, W / 2, (rows.length > 1 ? 477 : 528) + j * 108, W - 54));
     slides.forEach((_, j) =>
       block(c, W / 2 + (j - (slides.length - 1) / 2) * 42 - 9, H - 40, 18, 18, 9, j === i ? GOLD : "#ffffff40"));
   }

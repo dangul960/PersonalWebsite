@@ -264,8 +264,8 @@ function App() {
                   <img className="cv-logo" src={palantir} alt="" />
                   <div>
                     <h3>Current role</h3>
-                    <p className="cv-primary">{p.profile.role}</p>
-                    <p className="cv-secondary">{p.profile.employer}</p>
+                    <p className="cv-primary">{p.profile.employer}</p>
+                    <p className="cv-secondary">{p.profile.role}</p>
                   </div>
                 </div>
                 <div className="cv-entry">

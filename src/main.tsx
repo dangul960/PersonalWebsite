@@ -284,7 +284,7 @@ function App() {
                 <div className="cv-entry">
                   <img className="cv-logo" src={northrop} alt="" style={{filter:'brightness(0) invert(1)'}} />
                   <div>
-                    <h3>Previous Roles</h3>
+                    <h3>Previous roles</h3>
                     <p className="cv-primary">Northrop Grumman</p>
                     <p className="cv-secondary">Electronic Hardware Engineering Intern · 2025</p>
                     <p className="cv-secondary">Software Engineering Intern · 2024</p>

@@ -183,13 +183,16 @@ function App() {
   function close() {
     location.hash = "";
   }
+  const projectOrder = ["finance", "chess", "pairanoia", "pokemon", "halflife", "rocket"];
   const directory = (
     <section>
       {entries
         .filter((a) => !["resume", "contact", "projects"].includes(a.id))
+        .sort((a,b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id))
         .map((a) => (
           <a key={a.id} href={"#" + a.id}>
-            {a.title} ↗
+            {a.id === "rocket" ? "Sozin I" : a.id === "pairanoia" ? "Pairanoia" : a.title} ↗
+            <span style={{display:"block",color:"#d6deeb",fontSize:14,lineHeight:1.4,marginTop:4}}>{a.subtitle}</span>
           </a>
         ))}
     </section>
@@ -262,6 +265,7 @@ function App() {
                     <h3>Current role</h3>
                     <p className="cv-primary">{p.profile.role}</p>
                     <p className="cv-secondary">{p.profile.employer}</p>
+                    <p style={{fontSize:15,lineHeight:1.45,marginTop:8}}>I build applications in the Maven Smart System suite that senior U.S. government leaders use for daily decisions. My work with React, TypeScript and Foundry cut workflow time by over 90%.</p>
                   </div>
                 </div>
                 <div className="cv-entry">
@@ -279,14 +283,14 @@ function App() {
                 </div>
                 <h3>Résumé</h3>
                 <a
-                  href="./Daniel-Guller-Resume.pdf?v=20261227b"
+                  href="./Daniel-Guller-Resume.pdf?v=20261228m"
                   target="_blank"
                   rel="noopener"
                 >
                   Open résumé PDF ↗
                 </a>
                 <a
-                  href="./Daniel-Guller-Resume.pdf?v=20261227b"
+                  href="./Daniel-Guller-Resume.pdf?v=20261228m"
                   target="_blank"
                   rel="noopener"
                 >
@@ -342,6 +346,10 @@ function App() {
               </figure>
             )}
             {p.detail && <p>{p.detail}</p>}
+            {p.highlights && <section style={{borderTop:'1px solid #ffffff29',marginTop:20,paddingTop:4}}>
+              <h2>Engineering highlights</h2>
+              <ul style={{paddingLeft:20,lineHeight:1.48}}>{p.highlights.map(point => <li key={point} style={{marginBottom:8}}>{point}</li>)}</ul>
+            </section>}
             {id !== "resume" && p.story?.map(([title, body]) => (
               <section key={title}>
                 <h2>{title}</h2>

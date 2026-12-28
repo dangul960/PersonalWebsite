@@ -2,6 +2,8 @@ export const resumeX = -0.64;
 type Item = {
   id: string;
   title: string;
+  subtitle?: string;
+  highlights?: string[];
   object: string;
   pos: [number, number, number];
   view: [number, number, number];
@@ -20,6 +22,12 @@ export const entries: Item[] = (
   [
     {
       id: "finance",
+      subtitle: "AI-powered financial intelligence and automation platform",
+      highlights: [
+        "Automated imports, categorization and reconciliation for thousands of transactions across bank accounts, credit cards and Venmo.",
+        "Used Gemini to interpret questions and Apps Script to calculate totals that users can check against individual purchases.",
+        "Matched PDF receipts to transactions and split each purchase and its sales tax across item categories."
+      ],
       title: "Personal Finance Hub & WALL-Et",
       object: "Coffee bill",
       pos: [-0.59, 1.06, 3],
@@ -27,24 +35,15 @@ export const entries: Item[] = (
       intro:
         "“How much would I have spent last month without my NYC trip?” I built WALL-Et, a Gemini-powered assistant, to answer questions like this using my transaction history. It runs inside Finance Hub, a mobile dashboard that combines my bank accounts, credit cards, Venmo and cash expenses.",
       story: [
-        [
-          "How WALL-Et answers a spending question",
-          "Gemini interprets the question. Finance Hub calculates my spending for the month, excludes the purchases I grouped under the trip and compares the two totals. I can open the transactions to check which purchases made the difference.",
-        ],
-        [
-          "Keeping the numbers accurate",
-          "Tiller syncs balances and transactions to Google Sheets. My Apps Script workflow has processed thousands of transactions. It checks for duplicates and flags possible transfers so a credit card payment doesn’t count as a second purchase. AI suggests categories for new purchases. I can review uncertain matches, correct categories in bulk and save merchant rules for future purchases.",
-        ],
-        [
-          "From a receipt to individual purchases",
-          "A single store visit might include groceries and cleaning supplies. I upload the PDF from my phone, and Finance Hub matches it to a transaction by merchant, date and amount. It assigns each item to a category, distributes the tax and checks that the items add up to the bill.",
-        ],
+        ["Checking the answer", "For the NYC question, WALL-Et compares the month’s spending with and without purchases tagged for the trip. I can open the difference and see exactly which transactions it excluded."],
+        ["Avoiding double counting", "Tiller syncs transactions to Google Sheets. When a credit card payment appears in two accounts, Finance Hub flags the transfer for review. When I split a receipt, the line items replace the original expense and must add up to the receipt total."],
       ],
       stack: ["JavaScript", "Apps Script", "Sheets", "Gemini"],
       youtube: "SFCuiqWZ1k8",
     },
     {
       id: "pairanoia",
+      subtitle: "Real-time multiplayer social deduction game",
       title: "Pairanoia: Party Game",
       object: "Playing cards",
       pos: [-2.34, 1.03, 3.14],
@@ -54,6 +53,7 @@ export const entries: Item[] = (
     },
     {
       id: "halflife",
+      subtitle: "Interactive caffeine metabolism modeling",
       title: "HalfLife",
       object: "Coffee cup",
       pos: [0.53, 1.26, 2.8],
@@ -74,6 +74,12 @@ export const entries: Item[] = (
     },
     {
       id: "chess",
+      subtitle: "Internet-connected hardware chess boards for remote play",
+      highlights: [
+        "Used 128 Hall-effect sensors across two boards to detect piece color and position.",
+        "Built a state machine that interprets lifts and placements, including captures and special moves.",
+        "Synchronized ESP32 boards through an AWS-hosted REST API in under 700 milliseconds."
+      ],
       title: "Remote Chess System",
       object: "Chessboard",
       pos: [-3, 1.21, 0.84],
@@ -99,6 +105,12 @@ export const entries: Item[] = (
     },
     {
       id: "rocket",
+      subtitle: "Reusable high-power rocket",
+      highlights: [
+        "Designed the airframe around launch loads, flight stability and space for recovery hardware.",
+        "Used an onboard altimeter to guide parachute deployment.",
+        "Flight-tested the rocket to 2,500 feet and recovered it for reuse."
+      ],
       title: "Sozin I: Reusable High-Power Rocket",
       object: "Flight model",
       pos: [-2.08, 3.21, -2.9],
@@ -119,6 +131,12 @@ export const entries: Item[] = (
     },
     {
       id: "pokemon",
+      subtitle: "Foundry and AIP analytics across 10,000s of products",
+      highlights: [
+        "Standardized roughly 30,000 product records in Foundry so collectors can compare cards across sets.",
+        "Connected a searchable catalog to each collector’s inventory, including purchases and trades.",
+        "Used AIP to suggest cards based on collection history and gaps in a set."
+      ],
       title: "Pokémon Collection Analytics",
       object: "Poké Ball",
       pos: [2.04, 1.49, 1.11],

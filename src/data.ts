@@ -65,16 +65,6 @@ export const entries: Item[] = (
       view: [0.48, 0.83, 1.36],
       intro:
         "HalfLife is a caffeine tracker I built to help me decide whether to have another coffee. It shows how much caffeine I’ve logged today, how much may be active now and how much could remain at bedtime.",
-      story: [
-        [
-          "Why drink timing matters",
-          "An afternoon coffee has fewer hours to clear before bed than the same coffee at breakfast, even when your daily total is identical.",
-        ],
-        [
-          "Try it in the tracker",
-          "Choose a preset or enter a custom drink, its caffeine content in milligrams and the time you had it. Try moving the same coffee from breakfast to late afternoon and compare the bedtime estimates. You can adjust your bedtime and assumed caffeine half-life in Settings or use the calendar to revisit earlier days.",
-        ],
-      ],
       links: { "Open HalfLife in a new tab": "https://dangul960.github.io/CaffeineTracker/" },
     },
     {

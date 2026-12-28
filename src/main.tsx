@@ -1,5 +1,6 @@
 import resume from "./resume.png";
 import illinois from "./illinois.png";
+import northrop from "./northrop.png";
 import palantir from "./palantir.png";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState, useRef } from "react";
@@ -265,7 +266,6 @@ function App() {
                     <h3>Current role</h3>
                     <p className="cv-primary">{p.profile.role}</p>
                     <p className="cv-secondary">{p.profile.employer}</p>
-                    <p style={{fontSize:15,lineHeight:1.45,marginTop:8}}>I build applications in the Maven Smart System suite that senior U.S. government leaders use for daily decisions. My work with React, TypeScript and Foundry cut workflow time by over 90%.</p>
                   </div>
                 </div>
                 <div className="cv-entry">
@@ -281,16 +281,25 @@ function App() {
                     </dl>
                   </div>
                 </div>
+                <div className="cv-entry">
+                  <img className="cv-logo" src={northrop} alt="" style={{filter:'brightness(0) invert(1)'}} />
+                  <div>
+                    <h3>Previous Roles</h3>
+                    <p className="cv-primary">Northrop Grumman</p>
+                    <p className="cv-secondary">Electronic Hardware Engineering Intern · 2025</p>
+                    <p className="cv-secondary">Software Engineering Intern · 2024</p>
+                  </div>
+                </div>
                 <h3>Résumé</h3>
                 <a
-                  href="./Daniel-Guller-Resume.pdf?v=20261228m"
+                  href="./Daniel-Guller-Resume.pdf?v=20261228n"
                   target="_blank"
                   rel="noopener"
                 >
                   Open résumé PDF ↗
                 </a>
                 <a
-                  href="./Daniel-Guller-Resume.pdf?v=20261228m"
+                  href="./Daniel-Guller-Resume.pdf?v=20261228n"
                   target="_blank"
                   rel="noopener"
                 >

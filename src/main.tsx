@@ -260,7 +260,14 @@ function App() {
             {id !== "resume" && <p>{p.intro}</p>}
             {id === "halflife" && <section>
               <h2>How the estimate works</h2>
-              <p style={{color:'#ffda9c',fontFamily:'Georgia, serif'}}>A(t) = D × 4/(4 − k) × (e<sup>−kt</sup> − e<sup>−4t</sup>)</p>
+              <div role="math" aria-label="A of t equals four D divided by the quantity four minus k, times the difference between e to the minus k t and e to the minus four t" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'0.32em',margin:'1.1em auto',color:'#ffda9c',font:'clamp(16px, 4.7vw, 24px)/1.3 Georgia, serif',whiteSpace:'nowrap'}}>
+                <span><i>A</i>(<i>t</i>) =</span>
+                <span style={{display:'inline-grid',textAlign:'center'}}>
+                  <span style={{borderBottom:'1px solid currentColor',paddingBottom:'0.1em'}}>4<i>D</i></span>
+                  <span style={{padding:'0.1em 0.2em 0'}}>4 − <i>k</i></span>
+                </span>
+                <span>(<i>e</i><sup>−<i>kt</i></sup> − <i>e</i><sup>−4<i>t</i></sup>)</span>
+              </div>
               <p>For a dose of D mg taken at once, A(t) estimates active caffeine after t hours. Absorption runs at 4 per hour. The elimination rate k = ln(2)/h falls as your half-life h increases, so more caffeine remains at bedtime. HalfLife spreads each dose evenly over the time you spend drinking and adds up all drinks.</p>
             </section>}
             {id === "rocket" && <Gallery photos={flight} label="Rocket flight" />}

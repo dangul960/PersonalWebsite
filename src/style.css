@@ -366,6 +366,5 @@ dialog:has(.chess-rail) {max-height:86dvh}
   dialog[data-project="pairanoia"] h1 {font-size:clamp(20px,5.6vw,27px); margin:6px 0 10px; padding-right:36px}
   dialog[data-project="pairanoia"] video:not(:fullscreen) {max-height:min(52svh,calc(76dvh - 154px)) !important}
 }
-header .role-subtitle { display:block; margin-top:4px; font:normal 13px/1.35 system-ui,sans-serif; color:#f6e7cd; text-shadow:0 1px 4px #08142a; }
+header .role-subtitle { text-transform:none; letter-spacing:normal; display:block; margin-top:4px; font:normal 13px/1.35 system-ui,sans-serif; color:#f6e7cd; text-shadow:0 1px 4px #08142a; }
 @media(max-width:650px){header .role-subtitle{font-size:clamp(10px,3vw,12px)} header > a{gap:8px}}
-

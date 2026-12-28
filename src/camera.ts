@@ -78,7 +78,7 @@ export function start(canvas: HTMLCanvasElement) {
     resume: [1.04, 1.35, 0.16],
   };
   const tabletBox = new T.Box3().setFromCenterAndSize(
-    new v(1.36, 1.96, -1.5),
+    new v(1.23, 1.96, -1.5),
     new v(0.95, 0.7, 0.2),
   );
   canvas.onclick = (e) => {

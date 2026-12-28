@@ -521,11 +521,11 @@ export function room(s: T.Scene) {
     cyl(x, 2.32, -1.51, 0.125, 0.19, cream, 0.098);
     oval(x, 2.158, -1.164, 0.029, 0.029, 0.022, bulb);
   }
-  box(1.36, 1.51, -1.49, 0.857, 0.151, 0.62, black, 0.045);
-  box(1.36, 1.531, -1.163, 0.704, 0.021, 0.014, brass);
-  cyl(1.36, 1.65, -1.52, 0.064, 0.19, iron);
+  box(1.23, 1.51, -1.49, 0.857, 0.151, 0.62, black, 0.045);
+  box(1.23, 1.531, -1.163, 0.704, 0.021, 0.014, brass);
+  cyl(1.23, 1.65, -1.52, 0.064, 0.19, iron);
   const display=new T.Group()
-  s.add(display);display.position.set(1.36,1.96,-1.5);display.rotation.x=-.14
+  s.add(display);display.position.set(1.23,1.96,-1.5);display.rotation.x=-.14
   const screen=tablet()
   display.scale.setScalar(1.15)
   display.add(box(0,0,0,.82,.60,.095,black,.045),
@@ -757,7 +757,7 @@ export function room(s: T.Scene) {
     const lift = ease(1, 3) - ease(7, 9),
       pour = ease(3, 4) - ease(6, 7);
     const register = ease(9, 10.8) - ease(12.6, 14);
-    worker.position.x = 0.163 + 0.601 * register + 1.33*walk;
+    worker.position.x = 0.163 + 0.471 * register + 1.33*walk;
     worker.rotation.y = 0.42 * register + 0.12 * lift - .28*walk;
     worker.position.y = 0.009 * Math.sin(sec * 2.1)+.032*stride;
     face.rotation.x = 0.12 + 0.17 * lift + 0.035 * Math.cos(sec * 2)+.29*walk;
@@ -778,7 +778,7 @@ export function room(s: T.Scene) {
       .set(0.551, 1.58 + 0.024 * lift, -1.686)
       .lerp(
         tapPoint.set(
-          1.24 + 0.102 * Math.cos(t * 6),
+          1.11 + 0.102 * Math.cos(t * 6),
           1.966 + 0.042 * tap,
           -1.696 + 0.052 * tap,
         ),

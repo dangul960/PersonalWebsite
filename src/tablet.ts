@@ -3,7 +3,7 @@ import * as T from "three";
 import { entries } from "./data";
 import cardsLogo from "./cards-logo.png";
 
-const HOLD = 4500; // time each project stays up, in ms
+const HOLD = 3000; // time each project stays up, in ms
 const FADE = 450;
 const W = 1024, H = 712;
 

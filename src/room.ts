@@ -808,19 +808,36 @@ export function room(s: T.Scene) {
     });
   }
   plant(4.94, 1.435, -1.55, .76, .43);
-  box(3.68, 1.56, -1.39, 0.82, 0.23, 0.51, 0x802521, 0.095);
-  cyl(3.68, 1.68, -1.32, 0.177, 0.03, brass);
-  for (let i = 0; i < 10; i++)
-    cyl(
-      3.68 + 0.131 * Math.cos(i * 0.628),
-      1.698,
-      -1.32 + 0.131 * Math.sin(i * 0.628),
-      0.023,
-      0.01,
-      iron,
-    );
-  box(3.68, 1.91, -1.53, 0.83, 0.132, 0.15, iron, 0.066);
-  for (let x of [3.34, 4.02]) cyl(x, 1.84, -1.53, 0.106, 0.21, iron, 0.141);
+  // Bakelite rotary telephone with a pitched brass dial and a curved receiver.
+  {
+    const x=3.68, red=0x802521;
+    box(x,1.462,-1.39,.79,.05,.52,iron,.024);
+    box(x,1.49,-1.39,.798,.026,.522,brass,.012);
+    box(x,1.574,-1.39,.82,.174,.545,red,.064);
+    box(x,1.663,-1.455,.69,.165,.363,red,.07);
+    const dial=new T.Group();s.add(dial);
+    dial.position.set(x,1.735,-1.303);dial.rotation.x=.34;
+    dial.add(cyl(0,-.047,0,.205,.104,red,.225),cyl(0,.011,0,.199,.018,iron),
+      cyl(0,.024,0,.188,.014,brass),cyl(0,.033,0,.092,.009,iron),
+      cyl(0,.04,0,.077,.008,brass),cyl(0,.046,0,.064,.006,cream));
+    for(let i=0;i<10;i++){
+      const angle=.95+i*.552;
+      dial.add(cyl(.14*Math.cos(angle),.032,.14*Math.sin(angle),.026,.006,iron));
+    }
+    dial.add(box(.159,.046,.076,.087,.016,.022,brass,.007));
+    for(const side of [-1,1]){
+      const end=x+side*.334;
+      box(x+side*.223,1.783,-1.55,.064,.18,.135,red,.027);
+      cyl(end,1.842,-1.55,.085,.152,iron,.129);
+      cyl(end,1.774,-1.55,.13,.018,brass);
+      cyl(end,1.754,-1.55,.132,.026,iron,.123);
+      oval(end,1.915,-1.55,.087,.058,.088,iron);
+    }
+    const handle=new T.CatmullRomCurve3([-.334,-.22,0,.22,.334].map(u=>new T.Vector3(x+u,1.99-.71*u*u,-1.55)));
+    mesh(new T.TubeGeometry(handle,24,.061,12,false),0,0,0,iron);
+    const cord=new T.CatmullRomCurve3([[.39,1.89,-1.55],[.52,1.78,-1.55],[.54,1.48,-1.45],[.48,1.455,-1.31],[.395,1.54,-1.31]].map(([u,y,z])=>new T.Vector3(x+u,y,z)));
+    mesh(new T.TubeGeometry(cord,28,.014,8,false),0,0,0,iron);
+  }
   // Pendant lights
   s.add(new T.HemisphereLight(0xffe3cf, 0xa97b86, 0.83));
   for (let [x, y, z] of [

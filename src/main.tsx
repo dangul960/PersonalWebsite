@@ -361,6 +361,13 @@ function App() {
                   }
                   rel="noopener noreferrer"
                 >
+                  {id === 'contact' && (
+                    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'-4px',marginRight:11,color:'#efbf83'}}>
+                      {url.startsWith('mailto:') ? <><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></> :
+                       url.startsWith('tel:') ? <path d="M5 3h3l2 5-2.5 2.4a16 16 0 0 0 6.1 6.1L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/> :
+                       <><rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="7" cy="7" r="1.3" fill="currentColor" stroke="none"/><path strokeWidth="2.5" d="M7 11v6m4-6v6m0-3a3 3 0 0 1 6 0v3"/></>}
+                    </svg>
+                  )}
                   {k} ↗
                 </a>
               ))}

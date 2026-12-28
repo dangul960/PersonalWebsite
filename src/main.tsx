@@ -204,7 +204,7 @@ function App() {
       <header>
         <a href="#" aria-label="Daniel Guller home">
           <img src="./moon.svg?v=2" width="25" height="25" alt="" />
-          Daniel Guller
+          <span>Daniel Guller<small className="role-subtitle">Forward Deployed Software Engineer @ Palantir</small></span>
         </a>
         <nav>
           <a href="#projects">Projects</a>
@@ -254,9 +254,15 @@ function App() {
                 src="https://dangul960.github.io/Pairanoia/round-demo.mp4?v=cast10"
                 webm="https://dangul960.github.io/Pairanoia/round-demo.webm?v=cast10" />
             )}
+            {id === "chess" && <p style={{color:'#ffda9c',marginTop:0}}>UIUC Senior Design Honorable Mention · <strong>Top 20 of 103 teams</strong></p>}
             {id === "chess" && <Gallery photos={chess} label="Remote chessboards" />}
             {id === "halflife" && <Tracker />}
             {id !== "resume" && <p>{p.intro}</p>}
+            {id === "halflife" && <section>
+              <h2>How the estimate works</h2>
+              <p style={{color:'#ffda9c',fontFamily:'Georgia, serif'}}>A(t) = D × 4/(4 − k) × (e<sup>−kt</sup> − e<sup>−4t</sup>)</p>
+              <p>For a dose of D mg taken at once, A(t) estimates active caffeine after t hours. Absorption runs at 4 per hour. The elimination rate k = ln(2)/h falls as your half-life h increases, so more caffeine remains at bedtime. HalfLife spreads each dose evenly over the time you spend drinking and adds up all drinks.</p>
+            </section>}
             {id === "rocket" && <Gallery photos={flight} label="Rocket flight" />}
             {id === "resume" && p.profile && (
               <section className="cv">
@@ -292,14 +298,14 @@ function App() {
                 </div>
                 <h3>Résumé</h3>
                 <a
-                  href="./Daniel-Guller-Resume.pdf?v=20261228n"
+                  href="./Daniel-Guller-Resume.pdf?v=20261228ci"
                   target="_blank"
                   rel="noopener"
                 >
                   Open résumé PDF ↗
                 </a>
                 <a
-                  href="./Daniel-Guller-Resume.pdf?v=20261228n"
+                  href="./Daniel-Guller-Resume.pdf?v=20261228ci"
                   target="_blank"
                   rel="noopener"
                 >

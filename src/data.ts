@@ -28,15 +28,15 @@ export const entries: Item[] = (
         "Used Gemini to interpret questions and Apps Script to calculate totals that users can check against individual purchases.",
         "Matched PDF receipts to transactions and split each purchase and its sales tax across item categories."
       ],
-      title: "Personal Finance Hub & WALL-Et",
+      title: "Personal Finance Platform",
       object: "Coffee bill",
       pos: [-0.59, 1.06, 3],
       view: [0.12, 1.42, 0.86],
       intro:
-        "“How much would I have spent last month without my NYC trip?” I built WALL-Et, a Gemini-powered assistant, to answer questions like this using my transaction history. It runs inside Finance Hub, a mobile dashboard that combines my bank accounts, credit cards, Venmo and cash expenses.",
+        "“How much would I have spent last month without my NYC trip?” I built WALL-Et, a Gemini-powered assistant, to answer questions like this using my transaction history. It runs inside my Personal Finance Platform, a mobile dashboard that combines my bank accounts, credit cards, Venmo and cash expenses.",
       story: [
         ["Checking the answer", "For the NYC question, WALL-Et compares the month’s spending with and without purchases tagged for the trip. I can open the difference and see exactly which transactions it excluded."],
-        ["Avoiding double counting", "Tiller syncs transactions to Google Sheets. When a credit card payment appears in two accounts, Finance Hub flags the transfer for review. When I split a receipt, the line items replace the original expense and must add up to the receipt total."],
+        ["Avoiding double counting", "Tiller syncs transactions to Google Sheets. When a credit card payment appears in two accounts, the platform flags the transfer for review. When I split a receipt, the line items replace the original expense and must add up to the receipt total."],
       ],
       stack: ["JavaScript", "Apps Script", "Sheets", "Gemini"],
       youtube: "SFCuiqWZ1k8",
@@ -45,6 +45,11 @@ export const entries: Item[] = (
       id: "pairanoia",
       subtitle: "Real-time multiplayer social deduction game",
       title: "Pairanoia: Party Game",
+      highlights: [
+        "Players create a room and invite friends with a link or QR code. Each device polls the server for changes so everyone follows the same round.",
+        "The server sends each player only their assigned word and keeps votes private until the reveal. It rejects duplicate votes and checks each guess before scoring.",
+        "If a connection drops, the app retries with increasing delays and restores the player’s seat. Inactive rooms and player sessions expire after six hours.",
+      ],
       object: "Playing cards",
       pos: [-2.34, 1.03, 3.14],
       view: [0.42, 1.12, 0.81],
@@ -63,7 +68,7 @@ export const entries: Item[] = (
       story: [
         [
           "Why drink timing matters",
-          "Two days can have the same caffeine total and very different bedtime estimates. HalfLife uses the time and dose of each drink to model absorption and how slowly caffeine leaves the body. The estimate changes throughout the day, even between drinks.",
+          "An afternoon coffee has fewer hours to clear before bed than the same coffee at breakfast, even when your daily total is identical.",
         ],
         [
           "Try it in the tracker",
@@ -108,7 +113,7 @@ export const entries: Item[] = (
       subtitle: "Reusable high-power rocket",
       highlights: [
         "Designed the airframe around launch loads, flight stability and space for recovery hardware.",
-        "Used an onboard altimeter to guide parachute deployment.",
+        "Integrated the altimeter and parachute into the airframe for automatic recovery.",
         "Flight-tested the rocket to 2,500 feet and recovered it for reuse."
       ],
       title: "Sozin I: Reusable High-Power Rocket",
@@ -116,7 +121,7 @@ export const entries: Item[] = (
       pos: [-2.08, 3.21, -2.9],
       view: [0.52, 0.13, 3.23],
       intro:
-        "I designed, built and flight-tested a reusable high-power rocket that reached 2,500 feet. The flight had two goals. The rocket needed to stay stable on the way up and return gently enough to protect the airframe for another launch.",
+        "I designed and built Sozin I, a reusable rocket that stands over three feet tall. An H-class motor powered its flight to 2,500 feet, and an onboard altimeter triggered parachute deployment for recovery.",
       story: [
         [
           "Balancing strength and weight",
@@ -131,7 +136,7 @@ export const entries: Item[] = (
     },
     {
       id: "pokemon",
-      subtitle: "Foundry and AIP analytics across 10,000s of products",
+      subtitle: "Foundry and AIP analytics across 30,000 Pokémon products",
       highlights: [
         "Standardized roughly 30,000 product records in Foundry so collectors can compare cards across sets.",
         "Connected a searchable catalog to each collector’s inventory, including purchases and trades.",

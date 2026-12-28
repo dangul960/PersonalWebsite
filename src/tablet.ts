@@ -97,12 +97,12 @@ function logo(c: C, id: string, x: number, y: number, size: number, art?: HTMLIm
 }
 // Names too long for one line are split here by hand.
 const names: Record<string, string[]> = {
-  finance: ["Personal", "Finance"],
+  finance: ["Personal Finance", "Platform"],
   pairanoia: ["Pairanoia"],
   halflife: ["HalfLife"],
   chess: ["Remote", "Chess"],
   rocket: ["Sozin I"],
-  pokemon: ["Pokémon Card", "Analytics"],
+  pokemon: ["Pokémon", "Collection Analytics"],
 };
 
 export function tablet() {
@@ -156,6 +156,8 @@ export function tablet() {
     c.textBaseline = "middle";
     const rows = names[id];
     if (rows.length > 1) c.font = "bold 119px Arial, sans-serif";
+    const widest = Math.max(...rows.map(row => c.measureText(row).width));
+    if (widest > W - 54) c.font = `bold ${Math.floor(119 * (W - 54) / widest)}px Arial, sans-serif`;
     rows.forEach((row, j) => c.fillText(row, W / 2, (rows.length > 1 ? 477 : 535) + j * 114, W - 54));
     slides.forEach((_, j) =>
       block(c, W / 2 + (j - (slides.length - 1) / 2) * 42 - 9, H - 40, 18, 18, 9, j === i ? GOLD : "#ffffff40"));

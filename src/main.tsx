@@ -229,7 +229,7 @@ function App() {
         <h1>Personal Portfolio</h1>
         {directory}
       </article>
-      <dialog
+      <dialog data-project={p?.id}
         ref={ref}
         aria-labelledby="title"
         onCancel={close}
@@ -279,14 +279,14 @@ function App() {
                 </div>
                 <h3>Résumé</h3>
                 <a
-                  href="./Daniel-Guller-Resume.pdf"
+                  href="./Daniel-Guller-Resume.pdf?v=20261227b"
                   target="_blank"
                   rel="noopener"
                 >
                   Open résumé PDF ↗
                 </a>
                 <a
-                  href="./Daniel-Guller-Resume.pdf"
+                  href="./Daniel-Guller-Resume.pdf?v=20261227b"
                   target="_blank"
                   rel="noopener"
                 >

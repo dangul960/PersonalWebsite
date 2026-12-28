@@ -35,6 +35,11 @@ const marks: Record<string, (c: C) => void> = {
     c.strokeStyle = c.fillStyle = "#54bdff";
     c.lineWidth = 5;
     c.lineCap = "round";
+    // Point the signal up and right while keeping the king upright.
+    c.save();
+    c.translate(56, 33);
+    c.rotate(Math.PI / 4);
+    c.translate(-50, -33);
     for (const radius of [12, 23]) {
       c.beginPath();
       c.arc(50, 33, radius, -Math.PI * 0.75, -Math.PI * 0.25);
@@ -43,6 +48,7 @@ const marks: Record<string, (c: C) => void> = {
     c.beginPath();
     c.arc(50, 33, 3.5, 0, Math.PI * 2);
     c.fill();
+    c.restore();
     c.translate(12.5, 14);
     c.fillStyle = CREAM;
     c.fill(new Path2D("M34.5 24H39.5V29H44V34H39.5V38C47 38 50 46 43 53L45 66H29L31 53C24 46 27 38 34.5 38V34H30V29H34.5Z M28 68H46L49 76H25Z"));

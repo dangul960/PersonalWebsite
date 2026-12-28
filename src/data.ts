@@ -15,7 +15,7 @@ type Item = {
   links?: Record<string, string>;
   hidden?: boolean;
 };
-const linkedin = "https://www.linkedin.com/in/guller-daniel/";
+const linkedin = "https://www.linkedin.com/in/danielguller/";
 export const entries: Item[] = (
   [
     {

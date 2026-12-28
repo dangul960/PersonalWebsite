@@ -126,7 +126,7 @@ export function start(canvas: HTMLCanvasElement) {
     if (w !== innerWidth || h !== innerHeight) {
       w = innerWidth;
       h = innerHeight;
-      r.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+      r.setPixelRatio(Math.min(devicePixelRatio, w < 740 ? Math.min(3, Math.sqrt(3200000 / (w * h))) : 1.6));
       r.setSize(w, h);
       c.aspect = w / h;
       c.updateProjectionMatrix();

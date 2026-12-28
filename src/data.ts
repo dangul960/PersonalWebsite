@@ -158,7 +158,7 @@ export const entries: Item[] = (
       id: "contact",
       title: "Contact",
       object: "Vintage telephone",
-      pos: [3.68, 1.7, -1.39],
+      pos: [3.84, 1.7, -1.39],
       view: [-0.42, 0.74, 1.9],
       intro: "Daniel Guller",
       links: {

@@ -810,7 +810,7 @@ export function room(s: T.Scene) {
   plant(4.94, 1.435, -1.55, .76, .43);
   // Bakelite rotary telephone with a pitched brass dial and a curved receiver.
   {
-    const x=3.68, red=0x802521;
+    const x=3.84, red=0x802521;
     box(x,1.462,-1.39,.79,.05,.52,iron,.024);
     box(x,1.49,-1.39,.798,.026,.522,brass,.012);
     box(x,1.574,-1.39,.82,.174,.545,red,.064);
@@ -1155,7 +1155,7 @@ export function room(s: T.Scene) {
 
   shade(-0.59, 1.006, 3, 1.33, 1.65);
 
-  shade(3.68, 1.439, -1.39, 1.68, 0.92);
+  shade(3.84, 1.439, -1.39, 1.68, 0.92);
   shade(-1.18, 1.439, -1.5, 2.1, 1.33);
   shade(-2.9, 0.01, -0.33, 6.4, 3.2);
   shade(0, 0.01, 1.72, 6, 3);

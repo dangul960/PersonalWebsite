@@ -31,7 +31,7 @@ const flight = [
 // Browser scroll restoration can move the rail after React initializes the counter.
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
-function ProjectPlayer({src,alt,active,poster,webm}:{src:string;alt:string;active:boolean;poster?:string;webm?:string}) {
+function ProjectPlayer({src,alt,active,poster,webm,caption}:{src:string;alt:string;active:boolean;poster?:string;webm?:string;caption?:string}) {
   const clip = useRef<HTMLVideoElement>(null);
   const [playing,setPlaying] = useState(false);
   const [time,setTime] = useState(0);
@@ -80,7 +80,7 @@ function ProjectPlayer({src,alt,active,poster,webm}:{src:string;alt:string;activ
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>
       </button>
     </div>
-    <div style={{fontSize:'clamp(11px,4cqw,16px)',lineHeight:1.4,padding:'1cqw 5cqw 3cqw',color:'#f5e2c6',textAlign:'left'}}>The player on the left moves a blue piece. The board sends the move over Wi-Fi, and the player on the right mirrors it by hand.</div>
+    {caption && <div style={{fontSize:'clamp(11px,4cqw,16px)',lineHeight:1.4,padding:'1cqw 5cqw 3cqw',color:'#f5e2c6',textAlign:'left'}}>{caption}</div>}
   </div>;
 }
 function Gallery({photos, label}: {photos:string[][]; label:string}) {
@@ -131,7 +131,7 @@ function Gallery({photos, label}: {photos:string[][]; label:string}) {
           if (pause > 170) move(Math.sign(e.deltaX));
         }}>
         {photos.map(([src, alt], i) => src.endsWith('.mp4') ? (
-          <ProjectPlayer key={src} src={src} alt={alt} active={index === i} />
+          <ProjectPlayer key={src} src={src} alt={alt} active={index === i} caption="The player on the left moves a blue piece. The board sends the move over Wi-Fi, and the player on the right mirrors it by hand." />
         ) : (
           <img key={src} src={src} alt={alt} draggable={false} aria-hidden={i !== index}
             style={{transform: `translateX(calc(${(i-index)*100}% + ${(i-index)*16}px))`}} />

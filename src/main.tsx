@@ -305,14 +305,14 @@ function App() {
                 </div>
                 <h3>Résumé</h3>
                 <a
-                  href="./Daniel-Guller-Resume.pdf?v=20261228av"
+                  href="./Daniel-Guller-Resume.pdf?v=20261228own"
                   target="_blank"
                   rel="noopener"
                 >
                   Open résumé PDF ↗
                 </a>
                 <a
-                  href="./Daniel-Guller-Resume.pdf?v=20261228av"
+                  href="./Daniel-Guller-Resume.pdf?v=20261228own"
                   target="_blank"
                   rel="noopener"
                 >

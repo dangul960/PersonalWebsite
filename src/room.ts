@@ -400,11 +400,27 @@ export function room(s: T.Scene) {
       s.add(new T.Mesh(new T.TubeGeometry(curve,24,radius,14,false),
         new T.MeshStandardMaterial({color,roughness:1})));
     }
-    // The sleeves fold over the crest and fall to different heights.
-    foldLine([[-.39,1.51,.96],[-.51,1.625,1.15],[-.56,1.53,1.35],[-.553,1.32,1.49],[-.575,1.2,1.517],[-.49,1.03,1.55]],.103,fleece);
-    foldLine([[-.495,1.05,1.55],[-.445,.93,1.58]],.088,rib);
-    foldLine([[.24,1.48,.95],[.37,1.626,1.14],[.48,1.56,1.34],[.463,1.38,1.465],[.386,1.30,1.511],[.255,1.235,1.539]],.11,fleece);
-    foldLine([[.27,1.244,1.54],[.15,1.18,1.56]],.092,rib);
+    // Flat sleeves follow the upholstery, with a narrow ribbed cuff.
+    function sleeve(points:number[][]){
+      const curve=new T.CatmullRomCurve3(points.map(([x,y,z])=>new T.Vector3(x,y,z)));
+      const cloth=new T.PlaneGeometry(1,1,16,40), pos=cloth.attributes.position;
+      for(let i=0;i<pos.count;i++){
+        const t=.5-pos.getY(i), u=2*pos.getX(i);
+        const p=curve.getPointAt(t), d=curve.getTangentAt(t);
+        const across=new T.Vector3(-d.y,d.x,0).normalize();
+        if(t<.49) across.set(1,0,0);
+        p.addScaledVector(across,u*(.119-.033*t-(t>.85?.009:0)));
+        p.z+=.006*Math.sin(8*u+4*t)+.004*Math.cos(14*u-3*t);
+        pos.setXYZ(i,p.x,p.y,p.z);
+      }
+      cloth.computeVertexNormals();
+      cloth.clearGroups();
+      cloth.addGroup(0,34*16*6,0);
+      cloth.addGroup(34*16*6,6*16*6,1);
+      s.add(new T.Mesh(cloth,[0x28292e,rib].map(color=>new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:1}))));
+    }
+    sleeve([[-.49,1.46,.95],[-.51,1.635,1.07],[-.52,1.634,1.275],[-.54,1.54,1.409],[-.552,1.27,1.51],[-.529,1.09,1.531],[-.483,.961,1.548]]);
+    sleeve([[.326,1.46,.94],[.353,1.635,1.06],[.36,1.632,1.284],[.383,1.533,1.409],[.382,1.355,1.517],[.316,1.241,1.556],[.125,1.14,1.568]]);
     const hem=[];
     for(let j=0;j<=64;j+=2){
       const i=50*65+j;
@@ -416,37 +432,9 @@ export function room(s: T.Scene) {
     foldLine([[-.335,1.22,.754],[-.286,1.05,.732],[-.252,.865,.794]],.009,0x98928b);
     foldLine([[-.07,1.214,.755],[-.048,1.048,.729],[-.091,.929,.791]],.009,0x98928b);
   }
-  // Pinched corners, gently gathered edges and a piped seam around each cushion.
-  for(const side of [-1,1]){
-    const cushion=new T.Group();
-    s.add(cushion);
-    cushion.position.set(side<0?-.959:.916,1.158,1.604);
-    cushion.rotation.set(-.27,side*-.14,side<0?.145:-.109);
-    const tone=side<0?0xad532e:0xbda374;
-    function surface(u:number,v:number,face:number){
-      const loft=Math.max(0,(1-u*u)*(1-v*v));
-      const crease=.012*Math.sin(16*u+side*3*v)*v**8+.008*Math.sin(21*v+u)*u**8;
-      const x=.342*u*(.94+.068*v*v-.049*u**12*v**12);
-      const y=.337*v*(.94+.056*u*u-.049*u**12*v**12)-.026*Math.exp(-22*(u-.19*side)**2)*Math.max(0,v)**5;
-      return new T.Vector3(x,Math.max(-.314,y),face*.172*loft**.47+crease+.042*u*u-.026*v*v);
-    }
-    for(const face of [1,-1]){
-      const patch=new T.PlaneGeometry(2,2,40,40), pos=patch.attributes.position;
-      for(let i=0;i<pos.count;i++){
-        const p=surface(pos.getX(i)*face,pos.getY(i),face);
-        pos.setXYZ(i,p.x,p.y,p.z);
-      }
-      patch.computeVertexNormals();
-      cushion.add(new T.Mesh(patch,new T.MeshStandardMaterial({color:tone,roughness:1})));
-    }
-    const seam:T.Vector3[]=[];
-    for(let k=0;k<4;k++)for(let j=0;j<32;j++){
-      const u=j/16-1;
-      seam.push(surface([u,1,-u,-1][k],[-1,u,1,-u][k],1));
-    }
-    cushion.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(seam,true),128,.008,6,true),
-      new T.MeshStandardMaterial({color:side<0?0x8d4025:0x9a8356})));
-  }
+  // Rounded cushions lean into the seat at slightly different angles.
+  box(-.979,1.174,1.585,.64,.66,.26,0xa34e26,.125).rotation.set(-.21,.085,.13);
+  box(.923,1.168,1.62,.64,.66,.26,0xb19b68,.125).rotation.set(-.29,-.14,-.095);
   // Library
   box(-1.94, 1.14, -3.17, 2.5, 2.26, 0.55, dark);
   for (let j = 0; j < 3; j++) {

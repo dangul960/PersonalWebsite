@@ -32,7 +32,7 @@ const flight = [
 // Browser scroll restoration can move the rail after React initializes the counter.
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
-function ProjectPlayer({src,alt,active,poster,webm,caption}:{src:string;alt:string;active:boolean;poster?:string;webm?:string;caption?:string}) {
+function ProjectPlayer({src,alt,active,poster,webm,caption,portrait=false}:{portrait?:boolean;src:string;alt:string;active:boolean;poster?:string;webm?:string;caption?:string}) {
   const clip = useRef<HTMLVideoElement>(null);
   const [playing,setPlaying] = useState(false);
   const [time,setTime] = useState(0);
@@ -60,11 +60,11 @@ function ProjectPlayer({src,alt,active,poster,webm,caption}:{src:string;alt:stri
     });
     void v.requestFullscreen().catch(()=>{v.controls=false;});
   };
-  return <div hidden={!active} style={{margin:poster?'16px auto':undefined,width:poster?'100%':undefined,gridArea:'1/1',minHeight:0,minWidth:0,containerType:'inline-size',alignSelf:'center'}}>
+  return <div hidden={!active} style={{margin:poster?'16px auto':undefined,width:portrait?'min(100%, 25svh, 264px)':poster?'100%':undefined,gridArea:'1/1',minHeight:0,minWidth:0,containerType:'inline-size',alignSelf:'center'}}>
     <video ref={clip} src={webm ? undefined : src} poster={poster} muted playsInline loop={!poster} preload="auto" aria-label={alt}
       onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onLoadedMetadata={e=>setDuration(e.currentTarget.duration)}
       onTimeUpdate={e=>setTime(e.currentTarget.currentTime)}
-      style={{display:'block',width:'100%',objectFit:'contain',aspectRatio:poster?'800 / 940':'2 / 1',
+      style={{display:'block',width:'100%',objectFit:'contain',aspectRatio:portrait?'390 / 844':poster?'800 / 940':'2 / 1',
         maxHeight:poster?'52svh':undefined,background:poster?'#120d1b':undefined,borderRadius:poster?14:undefined}}>
       {webm && <><source src={src} type="video/mp4" /><source src={webm} type="video/webm" /></>}
     </video>
@@ -249,12 +249,11 @@ function App() {
             {id !== "resume" && <small>{p.object}</small>}
             <h1 id="title">{id === "resume" ? p.object : p.title}</h1>
             {id === "loominary" && (
-              <video controls playsInline preload="metadata" aria-label="Loominary demo showing warmer, cooler and different styles"
-                style={{display:"block",width:"min(196px, 100%, 21vh)",aspectRatio:"390 / 844",margin:"14px auto",borderRadius:16}}
-                poster={new URL("./outfit.png", import.meta.url).href}>
-                <source src={new URL("./loominary.mp4", import.meta.url).href} type='video/mp4; codecs="avc1.64001E"' />
-                <source src={new URL("./loominary.webm", import.meta.url).href} type="video/webm" />
-              </video>
+              <ProjectPlayer active portrait
+                alt="Loominary sample forecast, outfit swipes, locking a shirt and choosing what to wear"
+                poster={new URL("./outfit.png", import.meta.url).href}
+                src={new URL("./loominary.mp4", import.meta.url).href}
+                webm={new URL("./loominary.webm", import.meta.url).href} />
             )}
             {id === "pairanoia" && (
               <ProjectPlayer active alt="Pairanoia demo with five players giving hints and voting"

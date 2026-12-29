@@ -1,5 +1,6 @@
 import { resumeX } from "./data";
 import { tablet } from "./tablet";
+import { drawChalkboard } from "./chalkboard";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -481,17 +482,7 @@ export function room(s: T.Scene) {
       1.49,
       new T.MeshBasicMaterial({map:paint(c=>{
         c.scale(1,2.17/1.49)
-        c.fillStyle="#102440"; c.fillRect(0,0,1024,704)
-        c.strokeStyle="#c99d62"; c.lineWidth=5; c.strokeRect(21,21,982,662)
-        c.textAlign="center"; c.fillStyle="#ffedca"; c.font="italic 89px Georgia"
-        c.fillText("Homebrewed Java",512,136)
-        c.fillStyle="#dabe87"; c.font="38px Georgia"
-        c.fillText("—   HOUSE MENU   —",512,210)
-        c.fillStyle="#fff0d5";c.font="59px Georgia"
-        menu.forEach((item,i)=>{
-          c.textAlign="left";c.fillText(item.name,65,315+i*102)
-          c.textAlign="right";c.fillText(money(item.cents),942,315+i*102)
-        })
+        drawChalkboard(c,menu)
       })}),
     ],
     [
@@ -506,6 +497,14 @@ export function room(s: T.Scene) {
     const poster=box(x, y, -3.28, w, h, 0.04, t);
     if(x===resumeX){plaque.attach(surround);plaque.attach(poster);}
   }
+  // Chalk ledge under the menu board, with two sticks and a felt eraser.
+  box(1.86, 2.565, -3.22, 2.33, 0.045, 0.18, oak, 0.012);
+  for (const [x, color, turn] of [[1.12, 0xf1f0e6, 0.12], [1.34, 0x6f98e0, -0.22]]) {
+    const stick = cyl(x, 2.605, -3.18, 0.018, 0.16, color);
+    stick.rotation.set(0, turn, Math.PI / 2);
+  }
+  box(2.55, 2.608, -3.2, 0.25, 0.04, 0.09, oak, 0.012);
+  box(2.55, 2.64, -3.2, 0.25, 0.026, 0.092, 0x4a4a50, 0.008);
   // Coffee station and register
   const black = 0x14141a,
     skin = 0xf1b58e,

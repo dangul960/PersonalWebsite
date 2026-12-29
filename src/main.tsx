@@ -184,7 +184,7 @@ function App() {
   function close() {
     location.hash = "";
   }
-  const projectOrder = ["finance", "chess", "pairanoia", "pokemon", "halflife", "rocket"];
+  const projectOrder = ["finance", "chess", "pairanoia", "pokemon", "halflife", "loominary", "rocket"];
   const directory = (
     <section>
       {entries
@@ -248,6 +248,14 @@ function App() {
             </button>
             {id !== "resume" && <small>{p.object}</small>}
             <h1 id="title">{id === "resume" ? p.object : p.title}</h1>
+            {id === "loominary" && (
+              <video controls playsInline preload="metadata" aria-label="Loominary demo showing warmer, cooler and different styles"
+                style={{display:"block",width:"min(196px, 100%, 21vh)",aspectRatio:"390 / 844",margin:"14px auto",borderRadius:16}}
+                poster={new URL("./outfit.png", import.meta.url).href}>
+                <source src={new URL("./loominary.mp4", import.meta.url).href} type='video/mp4; codecs="avc1.64001E"' />
+                <source src={new URL("./loominary.webm", import.meta.url).href} type="video/webm" />
+              </video>
+            )}
             {id === "pairanoia" && (
               <ProjectPlayer active alt="Pairanoia demo with five players giving hints and voting"
                 poster="https://dangul960.github.io/Pairanoia/round-preview.jpg?v=cast10"

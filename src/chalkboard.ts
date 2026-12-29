@@ -130,7 +130,7 @@ export function drawChalkboard(c: CanvasRenderingContext2D, menu: Item[]) {
   }
 
   menu.forEach((item, i) => {
-    const y = 300 + i * 90, size = 46;
+    const y = 272 + i * 72, size = 42;
     const price = (item.cents / 100).toFixed(2);
     const right = 952 - measure(price, size);
     write(item.name, 72, y, size, 6.5, white);
@@ -138,6 +138,10 @@ export function drawChalkboard(c: CanvasRenderingContext2D, menu: Item[]) {
     for (let x = 72 + measure(item.name, size) + 28; x < right - 22; x += 28)
       line(x, y + size - 3, x + 3, y + size - 3, 6, blue);
   });
+
+  line(72, 554, 952, 554, 4, blue);
+  write("Loominary", 72, 590, 37, 6, blue);
+  write("Outfit forecast", 464, 594, 32, 5, white);
 
   // Grain: the slate shows through wherever the chalk skipped.
   k.globalCompositeOperation = "destination-out";

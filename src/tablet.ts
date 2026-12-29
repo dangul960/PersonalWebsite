@@ -97,6 +97,7 @@ function logo(c: C, id: string, x: number, y: number, size: number, art?: HTMLIm
 }
 // Names too long for one line are split here by hand.
 const names: Record<string, string[]> = {
+  loominary: ["Loominary"],
   finance: ["Personal Finance", "Platform"],
   pairanoia: ["Pairanoia"],
   halflife: ["HalfLife"],
@@ -140,6 +141,9 @@ export function tablet() {
 <g stroke="#a37ae0" stroke-width="4" fill="none"><path d="M59 73Q78 52 97 73Q78 94 59 73Z"/><circle cx="81" cy="73" r="5" fill="#a37ae0"/></g>
 <g stroke="#a880e4" stroke-width="4" fill="none"><path d="M125 73Q145 52 165 73Q145 94 125 73Z"/><circle cx="142" cy="73" r="5" fill="#a880e4"/></g></svg>
 `);
+  const wardrobe = new Image();
+  wardrobe.onload = () => { dirty = true; };
+  wardrobe.src = new URL("./loominary.png", import.meta.url).href;
   const cards = new Image();
   cards.onload = () => { dirty = true; };
   cards.src = cardsLogo;
@@ -149,7 +153,7 @@ export function tablet() {
     const id = slides[i];
     block(c, 0, 0, W, H, 0, "#0b1d36");
     if (id === 'pairanoia' && pairLogo.naturalWidth) c.drawImage(pairLogo, W/2-330, 8, 660, 407);
-    else logo(c, id, (W - 400) / 2, 18, 400, id === "pokemon" ? cards : undefined);
+    else logo(c, id, (W - 400) / 2, 18, 400, id === "pokemon" ? cards : id === "loominary" ? wardrobe : undefined);
     c.fillStyle = CREAM;
     c.font = "bold 136px Arial, sans-serif";
     c.textAlign = "center";

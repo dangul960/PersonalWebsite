@@ -374,35 +374,44 @@ export function room(s: T.Scene) {
   }
   bench(-3.41, -0.49, 2.62);
   bench(-0.05, 1.72, 2.68);
-  // A folded lavender hoodie hanging over the center of the booth.
+  // Black pullover draped from the backrest onto the seat.
   {
-    const fleece=0x9973bc, rib=0x725392;
-    const cloth=new T.MeshStandardMaterial({color:fleece,roughness:1,side:T.DoubleSide});
-    const panel=new T.PlaneGeometry(1,1,36,26);
-    const verts=panel.attributes.position;
-    for(let i=0;i<verts.count;i++){
-      const u=verts.getX(i), t=.5-verts.getY(i);
-      const fold=Math.sin(24*u+3*t)*.021+Math.cos(41*u-t)*.009;
-      verts.setXYZ(i,-.08+u*(.66-.12*t)+.055*t,
-        1.625-.76*t+.045*u+fold*t,1.35+.18*t+fold+.23*Math.pow(t,9));
+    const fleece=0x202127, rib=0x14151b;
+    const path = new T.CatmullRomCurve3([
+      [1.31,.92],[1.57,.99],[1.61,1.18],[1.55,1.34],
+      [1.26,1.41],[.96,1.49],[.875,1.62],[.86,1.92]
+    ].map(([y,z])=>new T.Vector3(0,y,z)));
+    const fabric=new T.PlaneGeometry(1,1,64,50), v=fabric.attributes.position;
+    for(let i=0;i<v.count;i++){
+      const u=v.getX(i),t=.5-v.getY(i);
+      const p=path.getPointAt(t), normal=path.getTangentAt(t);
+      const fold=.018*Math.sin(24*u+5*t)+.012*Math.sin(43*u-4*t)
+        +.016*Math.cos(15*u+3*t)+.007*Math.sin(65*u+7*t);
+      const edge=Math.pow(2*u,8);
+      const lift=fold+.035-.031*edge;
+      v.setXYZ(i,-.15+.19*t+u*(.95+.085*Math.sin(t*8)),
+        p.y+normal.z*lift+.044*u*Math.sin(t*4),
+        p.z-normal.y*lift+.15*u*t*t);
     }
-    panel.computeVertexNormals();
-    s.add(new T.Mesh(panel,cloth));
-    box(-.08,1.58,1.23,.66,.118,.39,fleece,.055);
-    oval(-.08,1.644,1.31,.243,.147,.205,fleece);
-    oval(-.08,1.614,1.444,.197,.103,.104,0x49335f);
-    function cord(points:number[][],radius:number,color:number){
+    fabric.computeVertexNormals();
+    s.add(new T.Mesh(fabric,new T.MeshStandardMaterial({color:fleece,side:T.DoubleSide,roughness:.96})));
+    function foldLine(points:number[][],radius:number,color:number){
       const curve=new T.CatmullRomCurve3(points.map(([x,y,z])=>new T.Vector3(x,y,z)));
-      s.add(new T.Mesh(new T.TubeGeometry(curve,18,radius,10,false),
+      s.add(new T.Mesh(new T.TubeGeometry(curve,24,radius,14,false),
         new T.MeshStandardMaterial({color,roughness:1})));
     }
-    for(const side of [-1,1]){
-      const x=-.08+.32*side;
-      cord([[x-.06*side,1.55,1.29],[x,1.52,1.4],[x+.046*side,1.21,1.5],[x-.04*side,.96,1.68]],.092,fleece);
-      box(x-.04*side,.932,1.696,.158,.114,.155,rib,.028).rotation.z=-side*.35;
-      cord([[-.08+side*.123,1.64,1.49],[-.08+side*.081,1.535,1.56],[-.077+side*.093,1.28+side*.04,1.565]],.009,0xffeac9);
-    }
-    cord([[-.28,1,1.58],[-.18,1.15,1.56],[.09,1.15,1.56],[.19,1,1.58]],.012,rib);
+    // One sleeve hangs down the left cushion. The other folds across the lap.
+    foldLine([[-.38,1.6,1.15],[-.56,1.52,1.34],[-.61,1.27,1.49],[-.55,.99,1.64],[-.37,.95,1.88]],.116,fleece);
+    foldLine([[-.39,.95,1.86],[-.29,.95,1.97]],.099,rib);
+    foldLine([[.22,1.59,1.19],[.44,1.5,1.37],[.54,1.24,1.5],[.46,1.06,1.65],[.13,1.025,1.77]],.121,fleece);
+    foldLine([[.15,1.025,1.76],[.025,1.02,1.8]],.101,rib);
+    // Slumped hood, inset lining and a rolled rim.
+    oval(-.18,1.658,1.235,.316,.144,.227,fleece).rotation.z=.19;
+    oval(-.16,1.626,1.408,.222,.093,.105,0x090a0d).rotation.z=.22;
+    foldLine([[-.4,1.583,1.4],[-.36,1.673,1.42],[-.19,1.719,1.445],[.015,1.743,1.415],[.079,1.6,1.42]],.039,0x292a31);
+    foldLine([[-.246,1.569,1.464],[-.232,1.438,1.485],[-.186,1.21,1.556]],.009,0x98928b);
+    foldLine([[-.04,1.584,1.47],[-.012,1.41,1.51],[-.021,1.284,1.552]],.009,0x98928b);
+    foldLine([[-.34,1.035,1.571],[-.24,1.172,1.516],[.115,1.162,1.521],[.25,1.03,1.592]],.01,rib);
   }
   for (let x of [-0.98, 0.94])
     box(

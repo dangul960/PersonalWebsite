@@ -69,6 +69,7 @@ export function start(canvas: HTMLCanvasElement) {
   }
   const sizes: Record<string, [number, number, number]> = {
     finance: [0.62, 0.09, 0.98],
+    loominary: [0.79, 0.68, 0.42],
     halflife: [0.72, 0.42, 0.67],
     pokemon: [0.57, 0.56, 0.56],
     pairanoia: [0.56, 0.15, 0.54],

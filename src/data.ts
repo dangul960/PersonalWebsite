@@ -57,6 +57,21 @@ export const entries: Item[] = (
       links: { "Play Pairanoia": "https://pairanoia.app/" },
     },
     {
+      id: "loominary",
+      title: "Loominary",
+      subtitle: "Weather-aware outfits that learn from each swipe",
+      object: "Hoodie",
+      pos: [-0.08, 1.35, 1.53],
+      view: [0.16, 0.48, 1.55],
+      intro: "A 60° morning feels different to everyone. I built Loominary to suggest outfits from my own closet and learn which layers actually keep me comfortable.",
+      highlights: [
+        "An on-device model separates clothing from the background of a photo. Loominary suggests a category, color, fabric and warmth rating that I can correct.",
+        "The app checks the forecast and pairs pieces by warmth, color and recent wear. I can lock a favorite piece and swap the rest.",
+        "Swipe left if the outfit feels too cold, right if it feels too hot, or down if the style is off. The next suggestion reflects that feedback."
+      ],
+      links: { "Try Loominary": "https://dangul960.github.io/Loominary/" },
+    },
+    {
       id: "halflife",
       subtitle: "Interactive caffeine metabolism modeling",
       title: "HalfLife",

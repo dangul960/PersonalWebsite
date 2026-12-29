@@ -374,6 +374,36 @@ export function room(s: T.Scene) {
   }
   bench(-3.41, -0.49, 2.62);
   bench(-0.05, 1.72, 2.68);
+  // A folded lavender hoodie hanging over the center of the booth.
+  {
+    const fleece=0x9973bc, rib=0x725392;
+    const cloth=new T.MeshStandardMaterial({color:fleece,roughness:1,side:T.DoubleSide});
+    const panel=new T.PlaneGeometry(1,1,36,26);
+    const verts=panel.attributes.position;
+    for(let i=0;i<verts.count;i++){
+      const u=verts.getX(i), t=.5-verts.getY(i);
+      const fold=Math.sin(24*u+3*t)*.021+Math.cos(41*u-t)*.009;
+      verts.setXYZ(i,-.08+u*(.66-.12*t)+.055*t,
+        1.625-.76*t+.045*u+fold*t,1.35+.18*t+fold+.23*Math.pow(t,9));
+    }
+    panel.computeVertexNormals();
+    s.add(new T.Mesh(panel,cloth));
+    box(-.08,1.58,1.23,.66,.118,.39,fleece,.055);
+    oval(-.08,1.644,1.31,.243,.147,.205,fleece);
+    oval(-.08,1.614,1.444,.197,.103,.104,0x49335f);
+    function cord(points:number[][],radius:number,color:number){
+      const curve=new T.CatmullRomCurve3(points.map(([x,y,z])=>new T.Vector3(x,y,z)));
+      s.add(new T.Mesh(new T.TubeGeometry(curve,18,radius,10,false),
+        new T.MeshStandardMaterial({color,roughness:1})));
+    }
+    for(const side of [-1,1]){
+      const x=-.08+.32*side;
+      cord([[x-.06*side,1.55,1.29],[x,1.52,1.4],[x+.046*side,1.21,1.5],[x-.04*side,.96,1.68]],.092,fleece);
+      box(x-.04*side,.932,1.696,.158,.114,.155,rib,.028).rotation.z=-side*.35;
+      cord([[-.08+side*.123,1.64,1.49],[-.08+side*.081,1.535,1.56],[-.077+side*.093,1.28+side*.04,1.565]],.009,0xffeac9);
+    }
+    cord([[-.28,1,1.58],[-.18,1.15,1.56],[.09,1.15,1.56],[.19,1,1.58]],.012,rib);
+  }
   for (let x of [-0.98, 0.94])
     box(
       x,

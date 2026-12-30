@@ -368,3 +368,14 @@ dialog:has(.chess-rail) {max-height:86dvh}
 }
 header .role-subtitle { text-transform:none; letter-spacing:normal; display:block; margin-top:4px; font:normal 13px/1.35 system-ui,sans-serif; color:#f6e7cd; text-shadow:0 1px 4px #08142a; }
 @media(max-width:650px){header .role-subtitle{font-size:clamp(10px,3vw,12px)} header > a{gap:8px}}
+
+/* Give the tall Loominary recording most of the panel's height. */
+dialog[data-project="loominary"] {max-height:94dvh; margin-block:auto}
+dialog[data-project="loominary"] .panel-content {padding:16px 24px}
+dialog[data-project="loominary"] small {display:none}
+dialog[data-project="loominary"] h1 {margin:0; font-size:28px}
+/* On phones, open tall enough to show the whole recording and its controls. */
+@media (max-width:739px) {
+  dialog[data-project="loominary"] {max-height:97dvh; margin:auto}
+  dialog[data-project="loominary"] .panel-content {padding:12px 16px}
+}

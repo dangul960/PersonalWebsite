@@ -1,6 +1,7 @@
 import { resumeX } from "./data";
 import { tablet } from "./tablet";
 import { drawChalkboard } from "./chalkboard";
+import { hoodie } from "./hoodie";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -374,63 +375,13 @@ export function room(s: T.Scene) {
   }
   bench(-3.41, -0.49, 2.62);
   bench(-0.05, 1.72, 2.68);
-  // Black pullover draped halfway over the booth back.
-  {
-    const fleece=0x202127, rib=0x14151b;
-    const path = new T.CatmullRomCurve3([
-      [1.08,.925],[1.37,.908],[1.565,.96],[1.604,1.14],
-      [1.598,1.265],[1.54,1.34],[1.34,1.4],[1.13,1.455]
-    ].map(([y,z])=>new T.Vector3(0,y,z)));
-    const fabric=new T.PlaneGeometry(1,1,64,50), v=fabric.attributes.position;
-    for(let i=0;i<v.count;i++){
-      const u=v.getX(i),t=.5-v.getY(i);
-      const p=path.getPointAt(t), normal=path.getTangentAt(t);
-      const fold=.018*Math.sin(24*u+5*t)+.012*Math.sin(43*u-4*t)
-        +.016*Math.cos(15*u+3*t)+.007*Math.sin(65*u+7*t);
-      const edge=Math.pow(2*u,8);
-      const lift=fold+.035-.031*edge;
-      v.setXYZ(i,-.15+.19*t+u*(.95+.085*Math.sin(t*8)),
-        p.y+normal.z*lift+.142*u*Math.pow(t,3)+.022*Math.sin(8*u+3*t)*t*t+.018*Math.sin(10*u)*t,
-        p.z-normal.y*lift+.035*u*t*t);
-    }
-    fabric.computeVertexNormals();
-    s.add(new T.Mesh(fabric,new T.MeshStandardMaterial({color:fleece,side:T.DoubleSide,roughness:.96})));
-    function foldLine(points:number[][],radius:number,color:number){
-      const curve=new T.CatmullRomCurve3(points.map(([x,y,z])=>new T.Vector3(x,y,z)));
-      s.add(new T.Mesh(new T.TubeGeometry(curve,24,radius,14,false),
-        new T.MeshStandardMaterial({color,roughness:1})));
-    }
-    // Flat sleeves follow the upholstery, with a narrow ribbed cuff.
-    function sleeve(points:number[][]){
-      const curve=new T.CatmullRomCurve3(points.map(([x,y,z])=>new T.Vector3(x,y,z)));
-      const cloth=new T.PlaneGeometry(1,1,16,40), pos=cloth.attributes.position;
-      for(let i=0;i<pos.count;i++){
-        const t=.5-pos.getY(i), u=2*pos.getX(i);
-        const p=curve.getPointAt(t), d=curve.getTangentAt(t);
-        const across=new T.Vector3(-d.y,d.x,0).normalize();
-        if(t<.49) across.set(1,0,0);
-        p.addScaledVector(across,u*(.119-.033*t-(t>.85?.009:0)));
-        p.z+=.006*Math.sin(8*u+4*t)+.004*Math.cos(14*u-3*t);
-        pos.setXYZ(i,p.x,p.y,p.z);
-      }
-      cloth.computeVertexNormals();
-      cloth.clearGroups();
-      cloth.addGroup(0,34*16*6,0);
-      cloth.addGroup(34*16*6,6*16*6,1);
-      s.add(new T.Mesh(cloth,[0x28292e,rib].map(color=>new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:1}))));
-    }
-    sleeve([[-.49,1.46,.95],[-.51,1.635,1.07],[-.52,1.634,1.275],[-.54,1.54,1.409],[-.552,1.27,1.51],[-.529,1.09,1.531],[-.483,.961,1.548]]);
-    sleeve([[.326,1.46,.94],[.353,1.635,1.06],[.36,1.632,1.284],[.383,1.533,1.409],[.382,1.355,1.517],[.316,1.241,1.556],[.125,1.14,1.568]]);
-    const hem=[];
-    for(let j=0;j<=64;j+=2){
-      const i=50*65+j;
-      hem.push([v.getX(i),v.getY(i),v.getZ(i)]);
-    }
-    foldLine(hem,.023,rib);
-    // The hood and ties hang behind the backrest, below the fold.
-    oval(-.18,1.207,.84,.252,.224,.108,fleece).rotation.z=.14;
-    foldLine([[-.335,1.22,.754],[-.286,1.05,.732],[-.252,.865,.794]],.009,0x98928b);
-    foldLine([[-.07,1.214,.755],[-.048,1.048,.729],[-.091,.929,.791]],.009,0x98928b);
+  // Black pullover draped over the booth back.
+  for (const part of hoodie()) {
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(part.positions, 3));
+    g.setIndex(part.indices);
+    g.computeVertexNormals();
+    s.add(new T.Mesh(g, new T.MeshStandardMaterial({ color: part.color, side: T.DoubleSide, roughness: 0.96 })));
   }
   // Rounded cushions lean into the seat at slightly different angles.
   box(-.979,1.174,1.585,.64,.66,.26,0xa34e26,.125).rotation.set(-.21,.085,.13);

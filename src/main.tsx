@@ -60,12 +60,12 @@ function ProjectPlayer({src,alt,active,poster,webm,caption,portrait=false}:{port
     });
     void v.requestFullscreen().catch(()=>{v.controls=false;});
   };
-  return <div hidden={!active} style={{margin:poster?'16px auto':undefined,width:portrait?'min(100%, 25svh, 264px)':poster?'100%':undefined,gridArea:'1/1',minHeight:0,minWidth:0,containerType:'inline-size',alignSelf:'center'}}>
+  return <div hidden={!active} style={{margin:poster?'16px auto':undefined,width:portrait?'min(100%, max(150px, min(400px, calc((94dvh - 150px) * 0.462))))':poster?'100%':undefined,gridArea:'1/1',minHeight:0,minWidth:0,containerType:'inline-size',alignSelf:'center'}}>
     <video ref={clip} src={webm ? undefined : src} poster={poster} muted playsInline loop={!poster} preload="auto" aria-label={alt}
       onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onLoadedMetadata={e=>setDuration(e.currentTarget.duration)}
       onTimeUpdate={e=>setTime(e.currentTarget.currentTime)}
       style={{display:'block',width:'100%',objectFit:'contain',aspectRatio:portrait?'390 / 844':poster?'800 / 940':'2 / 1',
-        maxHeight:poster?'52svh':undefined,background:poster?'#120d1b':undefined,borderRadius:poster?14:undefined}}>
+        maxHeight:poster&&!portrait?'52svh':undefined,background:poster?'#120d1b':undefined,borderRadius:poster?14:undefined}}>
       {webm && <><source src={src} type="video/mp4" /><source src={webm} type="video/webm" /></>}
     </video>
     <div role="group" aria-label="Video controls" onPointerDown={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}

@@ -376,6 +376,7 @@ dialog[data-project="loominary"] small {display:none}
 dialog[data-project="loominary"] h1 {margin:0; font-size:28px}
 /* On phones, open tall enough to show the whole recording and its controls. */
 @media (max-width:739px) {
-  dialog[data-project="loominary"] {max-height:97dvh; margin:auto}
+  /* End just below the video controls; the description is a scroll away. */
+  dialog[data-project="loominary"] {max-height:min(97dvh, max(430px, calc(94dvh - 44px))); margin:auto auto 1vh}
   dialog[data-project="loominary"] .panel-content {padding:12px 16px}
 }

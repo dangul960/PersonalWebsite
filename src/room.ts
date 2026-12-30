@@ -483,7 +483,7 @@ export function room(s: T.Scene) {
       1.49,
       new T.MeshBasicMaterial({map:paint(c=>{
         c.scale(1,2.17/1.49)
-        drawChalkboard(c,menu)
+        drawChalkboard(c)
       })}),
     ],
     [

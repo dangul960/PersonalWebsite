@@ -1374,43 +1374,66 @@ export function room(s: T.Scene) {
   const clock = new T.Group();
   s.add(clock);
   clock.position.set(3.94, 3.45, -3.36);
-  clock.scale.setScalar(.91);
+  clock.scale.setScalar(.785);
   for (const [radius, depth, f] of [
     [0.79, 0, dark],
-    [0.742, 0.069, brass],
-    [0.69, 0.098, cream],
-  ]) {
+    [0.76, 0.064, oak],
+    [0.718, 0.091, brass],
+    [0.69, 0.098, dark],
+  ] as [number,number,Finish][]) {
     const disk = cyl(0, 0, depth, radius, 0.086, f);
     disk.rotation.x = Math.PI / 2;
     clock.add(disk);
   }
-  const dial=paint(c=>{
-    c.fillStyle="#b89c76";c.fillRect(0,0,1024,1024);c.translate(512,512)
-    c.fillStyle="#352720";c.textAlign="center";c.textBaseline="middle";c.font="bold 168px Georgia"
-    for(let i=0;i<12;i++){
-      const a=i*Math.PI/6
-      if(i%3===0)c.fillText(String(i||12),345*Math.sin(a),-345*Math.cos(a))
-      c.save();c.rotate(a);c.fillRect(-12,-486,24,70);c.restore()
+  // A turned brass lip catches the pendant light around the enamel dial.
+  clock.add(mesh(new T.TorusGeometry(.706,.024,10,80),0,0,.139,brass));
+  const dial = paint(c => {
+    c.translate(512,512);
+    const enamel=c.createRadialGradient(-120,-210,0,0,0,535);
+    enamel.addColorStop(0,"#273c55");
+    enamel.addColorStop(1,"#0b1729");
+    c.fillStyle=enamel;
+    c.fillRect(-512,-512,1024,1024);
+    c.strokeStyle="#c4975c";
+    c.lineWidth=7;
+    c.beginPath(); c.arc(0,0,490,0,Math.PI*2); c.stroke();
+    c.fillStyle="#edc58a";
+    for(let i=0;i<60;i++){
+      c.save();
+      c.rotate(i*Math.PI/30);
+      if(i%5) c.fillRect(-4,-468,8,21);
+      else if(i%15) c.fillRect(-15,-466,30,92);
+      c.restore();
     }
-  })
-  clock.add(mesh(new T.CircleGeometry(.682,64),0,0,.146,new T.MeshBasicMaterial({map:dial})))
-  const hands = [0.294, 0.486, 0.54].map((length, i) => {
-    const pivot = new T.Group();
+    c.textAlign="center";
+    c.textBaseline="middle";
+    c.font="bold 165px Georgia, serif";
+    c.fillStyle="#ffe5b7";
+    c.fillText("3",381,6);
+    c.fillText("6",0,391);
+    c.fillText("9",-381,6);
+    // Crescent at twelve echoes the portfolio masthead.
+    c.beginPath();
+    c.arc(0,-381,79,0,Math.PI*2);
+    c.fill();
+    c.fillStyle=enamel;
+    c.beginPath();
+    c.arc(35,-405,70,0,Math.PI*2);
+    c.fill();
+  });
+  clock.add(mesh(new T.CircleGeometry(.682,80),0,0,.146,new T.MeshBasicMaterial({map:dial})));
+  const hands = [.326,.477,.554].map((length,i)=>{
+    const pivot=new T.Group();
+    const width=[.069,.044,.016][i];
+    const z=.16+i*.015;
+    const finish=flat([0xffe2a9,0xffefd0,0xdf8b4b][i]);
+    pivot.add(box(0,length*.41,z,width,length*1.18,.012,finish,.006));
+    if(i===2) pivot.add(oval(0,-.12,z,.027,.027,.009,finish));
     clock.add(pivot);
-    pivot.add(
-      box(
-        0,
-        length * 0.4,
-        0.16 + i * 0.014,
-        i === 2 ? 0.014 : i===0?.061:.038,
-        length * 1.2,
-        0.014,
-        i === 2 ? 0xba301a : dark,
-      ),
-    );
     return pivot;
   });
-  clock.add(oval(0, 0, 0.204, 0.047, 0.047, 0.024, brass));
+  clock.add(oval(0,0,.21,.054,.054,.025,flat(0xe6ae68)));
+  clock.add(oval(0,0,.234,.022,.022,.009,dark));
   const tank=new T.Group()
   tank.scale.setScalar(.81);tank.position.set(2.53,1.44,-1.48);s.add(tank)
   tank.add(box(0,0,0,1.66,.068,.67,dark,.022))

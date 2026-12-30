@@ -1,15 +1,6 @@
 // Hand-lettered chalkboard art. The alphabet is drawn as strokes so it looks
 // the same on every device, with no web font to load.
-// Keep the chalk menu in the same order as the Projects directory.
-const projects = [
-  ["Personal Finance", "Platform"],
-  ["Remote Chess", "Hardware"],
-  ["Pairanoia", "Party Game"],
-  ["Pokémon Collection", "Analytics"],
-  ["HalfLife", "Caffeine"],
-  ["Loominary", "Wardrobe"],
-  ["Sozin I", "Rocketry"],
-] as const;
+type Item = { name: string; cents: number };
 
 // Each glyph sits on a grid 4 units wide and 6 tall. "|" separates strokes.
 const glyphs: Record<string, string> = {
@@ -17,7 +8,6 @@ const glyphs: Record<string, string> = {
   B: "0 0 0 6|0 0 2.8 0 3.7 .8 3.7 2.1 2.8 2.9 0 3|2.8 2.9 4 3.8 4 5.1 3 6 0 6",
   C: "4 1 3 0 1 0 0 1.3 0 4.7 1 6 3 6 4 5",
   D: "0 0 0 6|0 0 2.4 0 4 1.6 4 4.4 2.4 6 0 6",
-  É: "4 0 0 0 0 6 4 6|0 3 3 3|1.6 -1.1 3 -2.1",
   E: "4 0 0 0 0 6 4 6|0 3 3 3",
   F: "4 0 0 0 0 6|0 3 3 3",
   G: "4 1 3 0 1 0 0 1.3 0 4.7 1 6 3 6 4 5 4 3.3 2.2 3.3",
@@ -53,7 +43,7 @@ const glyphs: Record<string, string> = {
   ".": "1.8 5.7 2.1 6",
 };
 
-export function drawChalkboard(c: CanvasRenderingContext2D) {
+export function drawChalkboard(c: CanvasRenderingContext2D, menu: Item[]) {
   const W = 1024, H = (1024 * 1.49) / 2.17;
   // A private random sequence keeps the rest of the room unchanged.
   let seed = 37;
@@ -131,7 +121,7 @@ export function drawChalkboard(c: CanvasRenderingContext2D) {
   write(title, (W - measure(title, titleSize)) / 2, 68, titleSize, 9, white);
   path([102, 166, 310, 158, 520, 163, 720, 156, 922, 162], 5, blue);
 
-  const sub = "Project Menu";
+  const sub = "House Menu";
   const subWidth = measure(sub, 40);
   write(sub, (W - subWidth) / 2, 198, 40, 6, blue);
   for (const side of [-1, 1]) {
@@ -139,14 +129,16 @@ export function drawChalkboard(c: CanvasRenderingContext2D) {
     path([x, 219, x + side * 92, 217], 5, blue);
   }
 
-  projects.forEach(([name, category], i) => {
-    const y = 266 + i * 57, size = 32;
-    const right = 952 - measure(category, size);
-    write(name, 72, y, size, 5, white);
-    write(category, right, y, size, 5, blue);
-    for (let x = 72 + measure(name, size) + 25; x < right - 19; x += 24)
-      line(x, y + size - 3, x + 3, y + size - 3, 5, blue);
+  menu.forEach((item, i) => {
+    const y = 300 + i * 90, size = 46;
+    const price = (item.cents / 100).toFixed(2);
+    const right = 952 - measure(price, size);
+    write(item.name, 72, y, size, 6.5, white);
+    write(price, right, y, size, 6.5, blue);
+    for (let x = 72 + measure(item.name, size) + 28; x < right - 22; x += 28)
+      line(x, y + size - 3, x + 3, y + size - 3, 6, blue);
   });
+
 
   // Grain: the slate shows through wherever the chalk skipped.
   k.globalCompositeOperation = "destination-out";

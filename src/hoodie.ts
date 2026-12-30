@@ -137,29 +137,31 @@ export function hoodie(): Part[] {
       return [cx + side * x, p[1], p[2]];
     };
     const spine = [
-      at(0.2, 0.13, -0.012),
-      at(0.3, 0.2, 0.012),
-      at(0.375, 0.31, 0.038),
-      at(0.415, 0.47, 0.055),
-      at(0.425, 0.62, 0.055),
-      at(0.43, 0.78, 0.058),
+      at(0.21, 0.12, -0.01),
+      at(0.29, 0.19, 0.01),
+      at(0.348, 0.3, 0.03),
+      at(0.372, 0.45, 0.034),
+      at(0.38, 0.61, 0.033),
+      at(0.374, 0.77, 0.032),
     ];
     const sleeve = (from: number, to: number, color: number, cuff: boolean) =>
-      grid(32, cuff ? 8 : 60, color, (i, j) => {
+      grid(32, cuff ? 12 : 60, color, (i, j) => {
         const t = mix(from, to, j),
           p = spline(spine, t),
           d = unit(add(spline(spine, Math.min(1, t + 0.01)), spline(spine, Math.max(0, t - 0.01)), -1));
         // The wide axis always stays in the plane of the backrest, never edge on.
         const wide = unit(cross(d, [0, 0.15, 0.989])),
           deep = cross(wide, d),
-          a = i * Math.PI * 2;
-        const crease = cuff ? 0 : 0.004 * Math.sin(t * 34) * smooth(0.45, 0.65, t) * (1 - smooth(0.82, 0.95, t));
-        const set = mix(0.25, 1, smooth(0, 0.34, t)); // narrow where it joins the shoulder
-        const w = cuff ? 0.053 + 0.002 * Math.cos(20 * a) : (mix(0.09, 0.066, t) + crease) * set;
-        const h = cuff ? 0.03 : (mix(0.037, 0.032, t) + crease) * set;
+          a = i * Math.PI * 2 - Math.PI / 2; // the seam faces the cushion
+        const set = mix(0.3, 1, smooth(0, 0.34, t)); // narrow where it joins the shoulder
+        // Flat, evenly tapered cloth that gathers gently into the ribbed cuff.
+        const gather = smooth(0.82, 0.93, t);
+        const rib = cuff ? 0.0012 * Math.cos(24 * a) : 0;
+        const w = mix(mix(0.076, 0.062, t) * set, 0.047, gather) + rib;
+        const h = mix(0.026 * set, 0.02, gather) + rib;
         return add(add(p, wide, w * Math.cos(a)), deep, h * Math.sin(a));
       });
-    parts.push(sleeve(0, 0.91, fleece, false), sleeve(0.9, 1, rib, true));
+    parts.push(sleeve(0, 0.9, fleece, false), sleeve(0.9, 1, rib, true));
     // Close the cuff opening.
     const end = spline(spine, 1),
       lip = sleeve(0.9, 1, rib, true).positions.slice(-33 * 3);

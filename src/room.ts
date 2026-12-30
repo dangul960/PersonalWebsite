@@ -1390,14 +1390,14 @@ export function room(s: T.Scene) {
   const dial = paint(c => {
     c.translate(512,512);
     const enamel=c.createRadialGradient(-120,-210,0,0,0,535);
-    enamel.addColorStop(0,"#273c55");
-    enamel.addColorStop(1,"#0b1729");
+    enamel.addColorStop(0,"#18283b");
+    enamel.addColorStop(1,"#091322");
     c.fillStyle=enamel;
     c.fillRect(-512,-512,1024,1024);
-    c.strokeStyle="#c4975c";
+    c.strokeStyle="#89683f";
     c.lineWidth=7;
     c.beginPath(); c.arc(0,0,490,0,Math.PI*2); c.stroke();
-    c.fillStyle="#edc58a";
+    c.fillStyle="#ad8a5a";
     for(let i=0;i<60;i++){
       c.save();
       c.rotate(i*Math.PI/30);
@@ -1408,31 +1408,24 @@ export function room(s: T.Scene) {
     c.textAlign="center";
     c.textBaseline="middle";
     c.font="bold 165px Georgia, serif";
-    c.fillStyle="#ffe5b7";
+    c.fillStyle="#c4ac86";
     c.fillText("3",381,6);
     c.fillText("6",0,391);
     c.fillText("9",-381,6);
-    // Crescent at twelve echoes the portfolio masthead.
-    c.beginPath();
-    c.arc(0,-381,79,0,Math.PI*2);
-    c.fill();
-    c.fillStyle=enamel;
-    c.beginPath();
-    c.arc(35,-405,70,0,Math.PI*2);
-    c.fill();
+    c.fillText("12",0,-363);
   });
   clock.add(mesh(new T.CircleGeometry(.682,80),0,0,.146,new T.MeshBasicMaterial({map:dial})));
   const hands = [.326,.477,.554].map((length,i)=>{
     const pivot=new T.Group();
     const width=[.069,.044,.016][i];
     const z=.16+i*.015;
-    const finish=flat([0xffe2a9,0xffefd0,0xdf8b4b][i]);
+    const finish=flat([0xc2a475,0xd1b995,0xa96a3c][i]);
     pivot.add(box(0,length*.41,z,width,length*1.18,.012,finish,.006));
     if(i===2) pivot.add(oval(0,-.12,z,.027,.027,.009,finish));
     clock.add(pivot);
     return pivot;
   });
-  clock.add(oval(0,0,.21,.054,.054,.025,flat(0xe6ae68)));
+  clock.add(oval(0,0,.21,.054,.054,.025,flat(0xac814b)));
   clock.add(oval(0,0,.234,.022,.022,.009,dark));
   const tank=new T.Group()
   tank.scale.setScalar(.81);tank.position.set(2.53,1.44,-1.48);s.add(tank)

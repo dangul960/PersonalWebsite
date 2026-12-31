@@ -32,23 +32,59 @@ export function start(canvas: HTMLCanvasElement, openPanel?: (id: string) => voi
   let origin = 0, originY = 0, dragged = false,
     held = false, // hovering the counter tablet keeps its slide still
     shown = ""; // the project on the tablet when a press began
-  canvas.onpointerdown = (e) => {
-    if (!e.isPrimary || e.button !== 0) { dragged = true; return; }
-    dragged = shift > 0 || !!location.hash;
-    origin = e.clientX;
-    originY = e.clientY;
-    shown = screen.current();
-    anchor = e.clientX - drag * w;
-    canvas.setPointerCapture(e.pointerId);
-  };
-  canvas.onpointercancel = () => { dragged = true; };
-  canvas.onpointermove = (e) => {
-    if (canvas.hasPointerCapture(e.pointerId)) {
-      if (Math.hypot(e.clientX - origin, e.clientY - originY) >= 6) dragged = true;
+  let activePointer: number | null = null;
+  let pendingHover: MouseEvent | null = null;
+  const surfaces = [canvas, ...markers.map(({el}) => el)];
+  for (const surface of surfaces) {
+    if (surface !== canvas) {
+      surface.draggable = false;
+      surface.style.touchAction = 'pinch-zoom';
+      surface.style.userSelect = 'none';
+    }
+    surface.onpointerdown = e => {
+      if (!e.isPrimary || e.button !== 0) { dragged = true; return; }
+      pendingHover = null;
+      activePointer = e.pointerId;
+      dragged = shift > 0 || !!location.hash;
+      origin = e.clientX;
+      originY = e.clientY;
+      shown = screen.current();
+      anchor = origin - drag * w;
+      surface.setPointerCapture(e.pointerId);
+    };
+    surface.onpointermove = e => {
+      if (activePointer !== e.pointerId) return;
+      if (!dragged && Math.hypot(e.clientX - origin, e.clientY - originY) < 6) return;
+      if (!dragged) clearHover();
+      dragged = true;
+      if (surface !== canvas) canvas.setPointerCapture(e.pointerId);
+      canvas.style.cursor = 'grabbing';
       drag = T.MathUtils.clamp((e.clientX - anchor) / w, -0.65, 0.65);
       dirty = true;
+    };
+    surface.onpointerup = e => {
+      if (activePointer !== e.pointerId) return;
+      activePointer = null;
+      if (!dragged) return;
+      clearHover();
+      if (e.pointerType === 'mouse') pendingHover = e;
+      dirty = true;
+    };
+    surface.onpointercancel = e => {
+      if (activePointer !== e.pointerId) return;
+      activePointer = null;
+      dragged = true;
+      pendingHover = null;
+      clearHover();
+    };
+  }
+  // A release can still target the original link before pointer capture transfers.
+  window.addEventListener('click', e => {
+    if (dragged && e.detail && e.target instanceof Element && e.target.closest('.pin')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
     }
-  };
+  }, true);
   // Pick the nearest object volume outside the central keyboard link.
   const ray = new T.Raycaster();
   function hit(e: MouseEvent) {
@@ -104,22 +140,29 @@ export function start(canvas: HTMLCanvasElement, openPanel?: (id: string) => voi
     }
   };
   canvas.onmousemove = (e) => {
-    if (e.buttons || shift > 0 || location.hash) return;
+    if (e.buttons || activePointer !== null || shift > 0 || location.hash) return;
+    if (pan !== drag) { pendingHover = e; clearHover(); return; }
+    pendingHover = null;
+    updateHover(e);
+  };
+  function updateHover(e: MouseEvent) {
     const id = hit(e);
     canvas.style.cursor = id ? "pointer" : "grab";
     held = id === "tablet" && matchMedia("(hover: hover)").matches;
     markers.forEach(({ el }) =>
       el.classList.toggle("hover", el.id === id + "-pin"),
     );
-  };
+  }
   function clearHover() {
     held = false;
     markers.forEach(({ el }) => el.classList.remove("hover"));
     canvas.style.cursor = "grab";
   }
-  canvas.onmouseleave = clearHover;
+  canvas.onmouseleave = () => { pendingHover = null; clearHover(); };
   window.addEventListener("resize", () => (dirty = true));
   window.addEventListener("hashchange", () => {
+    pendingHover = null;
+    activePointer = null;
     clearHover();
     dirty = true;
   });
@@ -200,6 +243,11 @@ export function start(canvas: HTMLCanvasElement, openPanel?: (id: string) => voi
             ? "hidden"
             : "visible";
       }
+    if (pendingHover && pan === drag && !p && !shift) {
+      const e = pendingHover;
+      pendingHover = null;
+      if (document.elementFromPoint(e.clientX, e.clientY) === canvas) updateHover(e);
+    }
     const pet = T.MathUtils.clamp((t - petStart) / (1000 * duration), 0, 1);
     animate(reduced.matches ? 0 : t, reduced.matches ? 0 : pet);
     screen.update(t, held, !reduced.matches);

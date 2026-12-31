@@ -3,7 +3,7 @@ import illinois from "./illinois.png";
 import northrop from "./northrop.png";
 import palantir from "./palantir.png";
 import { createRoot } from "react-dom/client";
-import { useEffect, useState, useRef } from "react";
+import { type MouseEvent, useLayoutEffect, useEffect, useState, useRef } from "react";
 import { entries } from "./data";
 import "./style.css";
 import board from "./board.jpg";
@@ -157,41 +157,83 @@ function Tracker() {
     return () => observer.disconnect();
   }, []);
   return <>
-    <div className="try">Tap + to log a drink and see your bedtime estimate.</div>
+    <div className="try"><a href="#projects" style={{padding:'6px 0'}}>← Projects</a> · Tap + for a bedtime estimate</div>
     <div ref={frame} className="tracker">
       <iframe title="Interactive HalfLife caffeine tracker" src="https://dangul960.github.io/CaffeineTracker/" />
     </div>
   </>;
 }
+const projectOrder = ["finance", "chess", "loominary", "pokemon", "pairanoia", "halflife", "rocket"];
+const projects = projectOrder.map(id => entries.find(item => item.id === id)).filter((item): item is typeof entries[number] => !!item);
+
+function ProjectNavigation({ index }: { index: number }) {
+  return (
+    <nav aria-label="Project navigation" style={{marginTop:24, borderTop:'1px solid #ffffff29', gap:16}}>
+      {[-1, 1].map(step => {
+        const item = projects[(index + step + projects.length) % projects.length];
+        const previous = step < 0;
+        return (
+          <a key={step} href={'#' + item.id} rel={previous ? 'prev' : 'next'}
+            style={{flex:1, padding:'14px 0', textAlign:previous ? 'left' : 'right', minWidth:0, overflowWrap:'anywhere'}}>
+            <span style={{display:'block', color:'#efbf83', fontSize:13, marginBottom:5}}>
+              {previous ? '← Previous' : 'Next →'}
+            </span>
+            {item.id === 'rocket' ? 'Sozin I' : item.title}
+          </a>
+        );
+      })}
+    </nav>
+  );
+}
+
 function App() {
   const [id, set] = useState(location.hash.slice(1)),
     ref = useRef<HTMLDialogElement>(null);
   const p = entries.find((a) => a.id === id);
+  const projectIndex = projects.findIndex(item => item.id === id);
+  const opener = useRef<HTMLElement | null>(null);
+  const directoryScroll = useRef(0);
+  const directoryItem = useRef('');
+  function rememberOpener(event: MouseEvent<HTMLElement>) {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (link?.hash) opener.current = link;
+  }
   useEffect(() => {
     window.onhashchange = () => set(location.hash.slice(1));
     import("./camera")
       .then((m) => m.start(document.querySelector("canvas")!))
       .catch(() => document.body.classList.add("fallback"));
   }, []);
-  useEffect(() => {
-    let d = ref.current!;
-    if (p) {
-      d.showModal();
-      d.scrollTop = 0;
-      d.querySelector<HTMLElement>(".panel-content")?.focus({ preventScroll: true });
-    } else d.close();
-  }, [p]);
+  useLayoutEffect(() => {
+    const d = ref.current!;
+    if (!p) {
+      d.close();
+      const target = opener.current;
+      if (target) {
+        target.focus({ preventScroll: true });
+        if (document.activeElement !== target) document.querySelector<HTMLElement>('header a[href="#projects"]')?.focus();
+      }
+      opener.current = null;
+      return;
+    }
+    if (!opener.current) {
+      const dest = projectIndex >= 0 ? 'projects' : p.id;
+      opener.current = document.querySelector<HTMLElement>('header a[href="#' + dest + '"]');
+    }
+    if (!d.open) d.showModal();
+    const directory = p.id === 'projects';
+    d.scrollTop = directory ? directoryScroll.current : 0;
+    const selected = directory && directoryItem.current
+      ? d.querySelector<HTMLElement>('a[href="#' + directoryItem.current + '"]') : null;
+    (selected ?? d.querySelector<HTMLElement>('.panel-content'))?.focus({ preventScroll: true });
+  }, [p, projectIndex]);
   function close() {
     location.hash = "";
   }
-  const projectOrder = ["finance", "chess", "loominary", "pokemon", "pairanoia", "halflife", "rocket"];
   const directory = (
     <section>
-      {entries
-        .filter((a) => !["resume", "contact", "projects"].includes(a.id))
-        .sort((a,b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id))
-        .map((a) => (
-          <a key={a.id} href={"#" + a.id}>
+      {projects.map((a) => (
+          <a key={a.id} href={"#" + a.id} onClick={() => { directoryItem.current = a.id; }}>
             {a.id === "rocket" ? "Sozin I" : a.title} ↗
             <span style={{display:"block",color:"#d6deeb",fontSize:14,lineHeight:1.4,marginTop:4}}>{a.subtitle}</span>
           </a>
@@ -201,7 +243,7 @@ function App() {
   return (
     <>
       <canvas aria-hidden="true" />
-      <header>
+      <header onClickCapture={rememberOpener}>
         <a href="#" aria-label="Daniel Guller home">
           <img src="./moon.svg?v=2" width="25" height="25" alt="" />
           <span>Daniel Guller<small className="role-subtitle">Forward Deployed Software Engineer @ Palantir</small></span>
@@ -213,7 +255,7 @@ function App() {
           <a href="#contact">Contact</a>
         </nav>
       </header>
-      <main hidden={!!p}>
+      <main onClickCapture={rememberOpener} hidden={!!p}>
         {entries.map((a) => (
           <a
             className="pin"
@@ -229,13 +271,14 @@ function App() {
       <footer hidden={!!p}>
         ↔　Drag to explore　 ·　 Select a glowing dot
       </footer>
-      <article>
+      <article onClickCapture={rememberOpener}>
         <h1>Personal Portfolio</h1>
         {directory}
       </article>
       <dialog data-project={p?.id}
         ref={ref}
         aria-labelledby="title"
+        onScroll={event => { if (id === 'projects') directoryScroll.current = event.currentTarget.scrollTop; }}
         onCancel={close}
         onClick={(e) => {
           if (e.target === ref.current) close();
@@ -246,7 +289,13 @@ function App() {
             <button aria-label="Close" onClick={close}>
               ×
             </button>
-            {id !== "resume" && <small>{p.object}</small>}
+            {projectIndex >= 0 && id !== 'halflife' && (
+              <span style={{display:'inline-flex', alignItems:'center', gap:14, minHeight:32, marginRight:36}}>
+                <a href="#projects" style={{color:'#efbf83',fontSize:14,padding:'6px 0'}}>← Projects</a>
+                <small>{p.object}</small>
+              </span>
+            )}
+            {projectIndex < 0 && id !== 'resume' && <small>{p.object}</small>}
             <h1 id="title">{id === "resume" ? p.object : p.title}</h1>
             {id === "loominary" && (
               <ProjectPlayer active portrait
@@ -263,17 +312,12 @@ function App() {
             )}
             {id === "chess" && <p style={{color:'#ffda9c',marginTop:0}}>UIUC Senior Design Honorable Mention · <strong>Top 20 of 103 teams</strong></p>}
             {id === "halflife" && <Tracker />}
+            {id === "rocket" && <p style={{color:'#ffda9c',marginTop:0}}>Level 1 High Power Rocketry Certification</p>}
             {id !== "resume" && <p>{p.intro}</p>}
             {id === "chess" && <Gallery photos={chess} label="Remote chessboards" />}
             {id === "halflife" && <section>
-              <h2>Engineering highlights</h2>
-              <ul style={{paddingLeft:20,lineHeight:1.48}}>
-                <li>Modeled absorption and elimination separately so caffeine levels can keep rising after a drink.</li>
-                <li>Distributed each dose over the time spent drinking and combined all doses into one forecast.</li>
-                <li>Cached the app with a service worker so the tracker works offline.</li>
-              </ul>
               <h2>How the estimate works</h2>
-              <p>The curve rises as caffeine is absorbed and falls as it leaves the body. A longer half-life means more caffeine remains at bedtime.</p>
+              <p>HalfLife spreads each dose over the time you spend drinking, then adds the curves for all your drinks. Caffeine can keep rising after the last sip as absorption continues.</p>
               <div role="math" aria-label="A of t equals four D divided by the quantity four minus k, times the difference between e to the minus k t and e to the minus four t" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'0.32em',margin:'1.1em auto',color:'#ffda9c',font:'clamp(16px, 4.7vw, 24px)/1.3 Georgia, serif',whiteSpace:'nowrap'}}>
                 <span><i>A</i>(<i>t</i>) =</span>
                 <span style={{display:'inline-grid',textAlign:'center'}}>
@@ -287,12 +331,28 @@ function App() {
             {id === "rocket" && <Gallery photos={flight} label="Rocket flight" />}
             {id === "resume" && p.profile && (
               <section className="cv">
+                <a style={{gridColumn:"1/-1", justifySelf:"start"}}
+                  href="./Daniel-Guller-Resume.pdf?v=20261228own"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open résumé PDF ↗
+                </a>
                 <div className="cv-entry">
                   <img className="cv-logo" src={palantir} alt="" />
                   <div>
                     <h3>Current role</h3>
                     <p className="cv-primary">{p.profile.employer}</p>
                     <p className="cv-secondary">{p.profile.role}</p>
+                  </div>
+                </div>
+                <div className="cv-entry">
+                  <img className="cv-logo" src={northrop} alt="" style={{filter:'brightness(0) invert(1)',transform:'scale(1.6)'}} />
+                  <div>
+                    <h3>Previous roles</h3>
+                    <p className="cv-primary">Northrop Grumman</p>
+                    <p className="cv-secondary">Electronic Hardware Engineering Intern · 2025</p>
+                    <p className="cv-secondary">Software Engineering Intern · 2024</p>
                   </div>
                 </div>
                 <div className="cv-entry">
@@ -308,23 +368,7 @@ function App() {
                     </dl>
                   </div>
                 </div>
-                <div className="cv-entry">
-                  <img className="cv-logo" src={northrop} alt="" style={{filter:'brightness(0) invert(1)',transform:'scale(1.6)'}} />
-                  <div>
-                    <h3>Previous roles</h3>
-                    <p className="cv-primary">Northrop Grumman</p>
-                    <p className="cv-secondary">Electronic Hardware Engineering Intern · 2025</p>
-                    <p className="cv-secondary">Software Engineering Intern · 2024</p>
-                  </div>
-                </div>
-                <h3>Résumé</h3>
-                <a
-                  href="./Daniel-Guller-Resume.pdf?v=20261228own"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Open résumé PDF ↗
-                </a>
+                <h3 style={{gridColumn:"1/-1"}}>Full résumé</h3>
                 <a
                   href="./Daniel-Guller-Resume.pdf?v=20261228own"
                   target="_blank"
@@ -416,6 +460,7 @@ function App() {
                 </a>
               ))}
             </section>
+            {projectIndex >= 0 && <ProjectNavigation index={projectIndex} />}
           </div>
         )}
       </dialog>

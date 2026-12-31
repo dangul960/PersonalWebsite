@@ -166,6 +166,23 @@ function Tracker() {
 const projectOrder = ["finance", "chess", "loominary", "pokemon", "pairanoia", "halflife", "rocket"];
 const projects = projectOrder.map(id => entries.find(item => item.id === id)).filter((item): item is typeof entries[number] => !!item);
 
+function ExternalLink({ href, label, description }: { href: string; label: string; description: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer"
+      aria-label={description + ' (opens in a new tab)'}
+      style={{display:'inline-flex', alignItems:'center', gap:5, minHeight:36, whiteSpace:'nowrap',
+        font:'500 14px/1.3 system-ui, sans-serif', margin:0}}>
+      {label}
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"
+        stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9 2h5v5M14 2 7 9M6 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3" />
+      </svg>
+    </a>
+  );
+}
+
+const resumePdf = './Daniel-Guller-Resume.pdf?v=20261228own';
+
 function ProjectNavigation({ index }: { index: number }) {
   return (
     <nav aria-label="Project navigation" style={{marginTop:24, borderTop:'1px solid #ffffff29', gap:16}}>
@@ -190,6 +207,7 @@ function App() {
   const [id, set] = useState(location.hash.slice(1)),
     ref = useRef<HTMLDialogElement>(null);
   const p = entries.find((a) => a.id === id);
+  const appUrl = p && p.id !== 'contact' && p.links ? Object.values(p.links)[0] : undefined;
   const projectIndex = projects.findIndex(item => item.id === id);
   const opener = useRef<HTMLElement | null>(null);
   const directoryScroll = useRef(0);
@@ -314,7 +332,18 @@ function App() {
               </span>
             )}
             {projectIndex < 0 && id !== 'resume' && <small>{p.object}</small>}
-            <h1 id="title">{id === "resume" ? p.object : p.title}</h1>
+            {appUrl || id === 'resume' ? (
+              <div style={{display:'flex', flexWrap:'wrap', alignItems:'center', columnGap:14,
+                marginRight:36, marginBottom:id === 'resume' ? 16 : 0, color:'#efbf83'}}>
+                <h1 id="title" style={{paddingRight:0, margin:id === 'pairanoia' ? '8px 0' : 0, color:'#fff4dc'}}>
+                  {id === 'resume' ? p.object : p.title}
+                </h1>
+                {appUrl ? (
+                  <ExternalLink href={appUrl} label={id === 'pairanoia' ? 'Play' : 'Open app'}
+                    description={id === 'pairanoia' ? 'Play Pairanoia' : 'Open app: ' + p.title} />
+                ) : <ExternalLink href={resumePdf} label="View PDF" description="View PDF of résumé" />}
+              </div>
+            ) : <h1 id="title">{p.title}</h1>}
             {id === "loominary" && (
               <ProjectPlayer active portrait
                 alt="Loominary sample forecast, outfit swipes, locking a shirt and choosing what to wear"
@@ -349,13 +378,6 @@ function App() {
             {id === "rocket" && <Gallery photos={flight} label="Rocket flight" />}
             {id === "resume" && p.profile && (
               <section className="cv">
-                <a style={{gridColumn:"1/-1", justifySelf:"start"}}
-                  href="./Daniel-Guller-Resume.pdf?v=20261228own"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Open résumé PDF ↗
-                </a>
                 <div className="cv-entry">
                   <img className="cv-logo" src={palantir} alt="" />
                   <div>
@@ -388,7 +410,7 @@ function App() {
                 </div>
                 <h3 style={{gridColumn:"1/-1"}}>Full résumé</h3>
                 <a
-                  href="./Daniel-Guller-Resume.pdf?v=20261228own"
+                  href={resumePdf} style={{padding:0}}
                   target="_blank"
                   rel="noopener"
                 >
@@ -432,14 +454,8 @@ function App() {
                   allowFullScreen
                   referrerPolicy="strict-origin-when-cross-origin"
                 />
-                <figcaption>
-                  <a
-                    href={"https://youtu.be/" + p.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Watch on YouTube ↗
-                  </a>
+                <figcaption style={{display:'flex',justifyContent:'flex-end',marginTop:0}}>
+                  <ExternalLink href={'https://youtu.be/' + p.youtube} label="Watch on YouTube" description={'Watch on YouTube: ' + p.title} />
                 </figcaption>
               </figure>
             )}
@@ -455,7 +471,7 @@ function App() {
               </section>
             ))}
             {p.stack && <p className="stack">{p.stack.join(" · ")}</p>}
-            <section>
+            {id === "contact" && <section>
               {Object.entries(p.links || {}).map(([k, url]) => (
                 <a
                   key={k}
@@ -477,7 +493,7 @@ function App() {
                   {k} ↗
                 </a>
               ))}
-            </section>
+            </section>}
             {projectIndex >= 0 && <ProjectNavigation index={projectIndex} />}
           </div>
         )}

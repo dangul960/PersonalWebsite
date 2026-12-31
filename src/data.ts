@@ -32,7 +32,7 @@ export const entries: Item[] = (
       object: "Coffee bill",
       pos: [-0.59, 1.06, 3],
       view: [0.12, 1.42, 0.86],
-      intro: "“How much would I have spent last month without my NYC trip?” I built WALL-Et to answer questions like this across thousands of transactions. Gemini interprets the question, and my code calculates the totals so I can check every answer against the original purchases.",
+      intro: "“How much would I have spent last month without my NYC trip?” I built a personal finance platform that automates categorization, receipt processing and reconciliation across thousands of transactions. Its AI assistant, WALL-Et, uses Gemini to interpret questions and Apps Script to calculate totals I can trace back to individual purchases.",
       story: [
         [
           "Making AI answers verifiable",
@@ -52,13 +52,19 @@ export const entries: Item[] = (
       title: "Pairanoia",
       highlights: [
         "Built a Cloudflare Workers backend that keeps phones in sync as players join a room, give clues and vote.",
-        "Limited each player’s view to their own secret word and validated ballots on the server before scoring.",
+        "Validated guesses and rejected duplicate ballots before calculating scores.",
         "Added automatic retries with increasing delays so disconnected players can reclaim their seats mid-round.",
       ],
       object: "Playing cards",
       pos: [-2.34, 1.03, 3.14],
       view: [0.42, 1.12, 0.81],
-      intro: "In Pairanoia, you want exactly one person to understand your hint. I built a multiplayer game where friends give clues out loud and vote privately on their phones. The twist is figuring out who shares your secret word, if anyone, without giving your team away.",
+      intro: "In Pairanoia, you want exactly one person to understand your hint. I built a multiplayer social deduction game where players exchange verbal clues, identify secret teammates and uncover opposing teams using their phones. The server keeps ballots private, scores each round and synchronizes play.",
+      story: [
+        [
+          "Keeping secret words private",
+          "Everyone sees the same 16 words, but the server sends each phone only its own assignment. Even players who share a word have to find each other through clues. Votes stay private until the reveal.",
+        ],
+      ],
       stack: ["JavaScript", "Cloudflare Workers"],
       links: { "Play Pairanoia": "https://pairanoia.app/" },
     },
@@ -69,10 +75,10 @@ export const entries: Item[] = (
       object: "Hoodie",
       pos: [-0.08, 1.35, 1.53],
       view: [0.16, 0.48, 1.55],
-      intro: "A 60°F morning feels different to everyone. I built Loominary to recommend outfits from my closet using the local forecast and what it learns from my feedback.",
+      intro: "A 60°F morning feels different to everyone. I built Loominary to turn clothing photos into a digital wardrobe and recommend outfits based on the local forecast and what it learns about my comfort and style.",
       stack: ["JavaScript", "IndexedDB", "Open-Meteo"],
       highlights: [
-        "Used on-device computer vision to isolate garments in photos and suggest attributes such as color, category and warmth.",
+        "Used computer vision to isolate garments and estimate their category, color and warmth. Recognition runs offline on the device.",
         "Ranked outfits by forecast conditions, color compatibility and recent wear, with the option to lock a favorite piece.",
         "Built separate preference models for warmth and style so the app can learn why I rejected an outfit.",
       ],
@@ -91,8 +97,7 @@ export const entries: Item[] = (
       object: "Coffee cup",
       pos: [0.53, 1.26, 2.8],
       view: [0.48, 0.83, 1.36],
-      intro:
-        "If I have another coffee now, how much caffeine could still be in my system at bedtime? I built HalfLife to estimate that from each drink’s caffeine content, how long I sip it and my estimated caffeine half-life. It works offline, too.",
+      intro: "If I have another coffee now, how much caffeine could still be in my system at bedtime? I built HalfLife to estimate that using the caffeine in each drink and my personal half-life setting. It works offline, too.",
       stack: ["JavaScript", "Service Worker", "Progressive Web App"],
       links: { "Open HalfLife in a new tab": "https://dangul960.github.io/CaffeineTracker/" },
     },
@@ -109,7 +114,7 @@ export const entries: Item[] = (
       object: "Chessboard",
       pos: [-3, 1.21, 0.84],
       view: [0.2, 1.55, 1.69],
-      intro: "My team built two physical chessboards that let people play each other over the internet. I developed the state machine that translates sensor readings from each lift and placement into a chess move, including captures, promotions and en passant.",
+      intro: "My team built two internet-connected chessboards that let people play remotely using physical pieces. I developed the state machine that reconstructs chess moves from magnetic sensor readings, including captures, pawn promotions and en passant.",
       story: [
         [
           "Recognizing en passant",
@@ -123,15 +128,15 @@ export const entries: Item[] = (
       id: "rocket",
       subtitle: "Reusable high-power rocket flown to 2,500 feet",
       highlights: [
-        "Balanced weight and structural strength in an airframe over three feet tall.",
-        "Selected the airframe shape and materials for stable ascent while leaving room for the recovery system.",
-        "Integrated the altimeter and parachute, then verified automatic deployment in flight.",
+        "Designed an airframe over three feet tall to carry the motor, altimeter and parachute.",
+        "Balanced structural strength, weight and stability when selecting the airframe shape and materials.",
+        "Integrated an onboard altimeter that triggered parachute deployment in flight, allowing me to recover the rocket for reuse.",
       ],
       title: "Sozin I: Reusable High-Power Rocket",
       object: "Flight model",
       pos: [-2.08, 3.21, -2.9],
       view: [0.52, 0.13, 3.23],
-      intro: "I designed, built and recovered Sozin I, a reusable high-power rocket that reached 2,500 feet on an H-class motor. An onboard altimeter deployed the parachute for a controlled descent.",
+      intro: "I designed, built and recovered Sozin I, a reusable high-power rocket that reached 2,500 feet on an H-class motor.",
       youtube: "DgkGnjE7YaQ",
     },
     {
@@ -146,15 +151,11 @@ export const entries: Item[] = (
       object: "Poké Ball",
       pos: [2.04, 1.49, 1.11],
       view: [0.15, 0.65, 1.56],
-      intro: "Which cards am I missing to finish a set? For this personal project, I built a Palantir Foundry dashboard that connects a collector’s inventory to a catalog of roughly 30,000 Pokémon cards and products. An AI assistant compares the two to suggest missing cards.",
+      intro: "I built a personal collection management platform in Palantir Foundry that turns roughly 30,000 Pokémon product records into a searchable catalog. Collectors can track purchases and trades, manage their inventories and ask an AI assistant which cards would help complete a set.",
       story: [
         [
-          "Building a unified product catalog",
-          "The catalog and personal inventory serve different purposes. Trading away a card removes it from the collector’s holdings while keeping it searchable alongside every other card in the set.",
-        ],
-        [
-          "Personalized recommendations with AIP",
-          "Two collectors can search the same set and get different suggestions. The assistant uses each person’s collection history and goals to identify cards that would fill gaps in that set.",
+          "Finding the next card",
+          "If I trade away a card, it stays in the catalog but leaves my inventory. The assistant can use that difference, my collection history and the sets I want to finish to suggest what to look for next.",
         ],
       ],
       stack: ["Palantir Foundry", "AIP", "LLMs"],

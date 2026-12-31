@@ -76,10 +76,10 @@ footer {
     0 0 0 7px #fff5cead,
     0 0 17px 7px #ffae49ac;
 }
-.pin:focus-visible {
+.pin:focus-visible:not([data-quiet]) {
   z-index: 2;
 }
-.pin:focus-visible:before {
+.pin:focus-visible:not([data-quiet]):before {
   box-shadow:
     0 0 0 9px #ffc16f66,
     0 0 27px 12px #ffae49;
@@ -94,7 +94,7 @@ footer {
   white-space: nowrap;
   font-size: 14px;
 }
-.pin:focus-visible span {
+.pin:focus-visible:not([data-quiet]) span {
   display: block;
 }
 dialog {
@@ -388,3 +388,5 @@ dialog[data-project="loominary"] h1 {margin:0; font-size:28px}
   dialog[data-project="loominary"] {max-height:min(97dvh, max(430px, calc(94dvh - 44px))); margin:auto auto 1vh}
   dialog[data-project="loominary"] .panel-content {padding:12px 16px}
 }
+/* Focus handed back after closing or returning stays invisible. */
+[data-quiet]:focus-visible {outline:none}

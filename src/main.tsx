@@ -183,6 +183,19 @@ function ExternalLink({ href, label, description }: { href: string; label: strin
 
 const resumePdf = './Daniel-Guller-Resume.pdf?v=20261228own';
 
+// Put focus back without lighting anything up. Keyboard users keep their place,
+// and the next Tab highlights as usual.
+function focusQuietly(el: HTMLElement) {
+  el.dataset.quiet = "";
+  el.focus({ preventScroll: true });
+  el.addEventListener("blur", function release() {
+    // Switching browser tabs also fires blur, but leaves this element focused.
+    if (document.activeElement === el) return;
+    delete el.dataset.quiet;
+    el.removeEventListener("blur", release);
+  });
+}
+
 function ProjectNavigation({ index }: { index: number }) {
   return (
     <nav aria-label="Project navigation" style={{marginTop:24, borderTop:'1px solid #ffffff29', gap:16}}>
@@ -210,14 +223,11 @@ function App() {
   const appUrl = p && p.id !== 'contact' && p.links ? Object.values(p.links)[0] : undefined;
   const projectIndex = projects.findIndex(item => item.id === id);
   const opener = useRef<HTMLElement | null>(null);
-  const openedByKeyboard = useRef(false);
   const directoryScroll = useRef(0);
   const directoryItem = useRef('');
   function rememberOpener(event: MouseEvent<HTMLElement>) {
     const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
-    if (!link?.hash) return;
-    opener.current = link;
-    openedByKeyboard.current = event.detail === 0; // Enter reports no mouse clicks
+    if (link?.hash) opener.current = link;
   }
   useEffect(() => {
     window.onhashchange = () => set(location.hash.slice(1));
@@ -247,15 +257,12 @@ function App() {
     const d = ref.current!;
     if (!p) {
       d.close();
-      // Keyboard users get their place back. After a click or tap, returning
-      // focus would leave that button highlighted, so release it instead.
       const target = opener.current;
-      if (target && openedByKeyboard.current) {
-        target.focus({ preventScroll: true });
-        if (document.activeElement !== target) document.querySelector<HTMLElement>('header a[href="#projects"]')?.focus();
+      if (target) {
+        focusQuietly(target);
+        if (document.activeElement !== target) focusQuietly(document.querySelector<HTMLElement>('header a[href="#projects"]')!);
       } else (document.activeElement as HTMLElement | null)?.blur();
       opener.current = null;
-      openedByKeyboard.current = false;
       return;
     }
     if (!d.open) d.showModal();
@@ -263,7 +270,8 @@ function App() {
     d.scrollTop = directory ? directoryScroll.current : 0;
     const selected = directory && directoryItem.current
       ? d.querySelector<HTMLElement>('a[href="#' + directoryItem.current + '"]') : null;
-    (selected ?? d.querySelector<HTMLElement>('.panel-content'))?.focus({ preventScroll: true });
+    if (selected) focusQuietly(selected);
+    else d.querySelector<HTMLElement>('.panel-content')?.focus({ preventScroll: true });
   }, [p]);
   function close() {
     location.hash = "";
@@ -271,7 +279,7 @@ function App() {
   const directory = (
     <section>
       {projects.map((a) => (
-          <a key={a.id} href={"#" + a.id} onClick={event => { directoryItem.current = event.detail === 0 ? a.id : ''; }}>
+          <a key={a.id} href={"#" + a.id} onClick={() => { directoryItem.current = a.id; }}>
             {a.id === "rocket" ? "Sozin I" : a.title} ↗
             <span style={{display:"block",color:"#d6deeb",fontSize:14,lineHeight:1.4,marginTop:4}}>{a.subtitle}</span>
           </a>

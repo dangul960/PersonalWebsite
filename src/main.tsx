@@ -200,9 +200,27 @@ function App() {
   }
   useEffect(() => {
     window.onhashchange = () => set(location.hash.slice(1));
+    // A double tap can land on a different element after the first tap changes panels.
+    let lastClick: { hash: string; time: number; x: number; y: number } | undefined;
+    function guardRepeat(event: globalThis.MouseEvent) {
+      if (!event.detail || event.button !== 0) return;
+      const { clientX: x, clientY: y, timeStamp: time } = event;
+      if (lastClick && lastClick.hash !== location.hash && time - lastClick.time < 450 &&
+          Math.hypot(x - lastClick.x, y - lastClick.y) <= 24) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      lastClick = { hash: location.hash, time, x, y };
+    }
+    window.addEventListener('click', guardRepeat, true);
     import("./camera")
       .then((m) => m.start(document.querySelector("canvas")!))
       .catch(() => document.body.classList.add("fallback"));
+    return () => {
+      window.removeEventListener('click', guardRepeat, true);
+      window.onhashchange = null;
+    };
   }, []);
   useLayoutEffect(() => {
     const d = ref.current!;

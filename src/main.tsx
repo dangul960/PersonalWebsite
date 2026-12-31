@@ -225,11 +225,18 @@ function readRoute() {
   return '';
 }
 
-// Keep a single history entry for an overlay session, including Previous/Next.
-function replacePanel(hash: string) {
+// Track only entries created by café navigation. Never go back past a deep link.
+function panelDepth(): number {
+  const depth = history.state?.cafeDepth;
+  return depth === 1 || depth === 2 ? depth : 0;
+}
+
+function writePanel(hash: string, depth: number, push = false) {
   const oldURL = location.href;
-  history.replaceState(null, '', location.pathname + location.search + hash);
-  // replaceState doesn't notify the camera's hashchange listener.
+  const url = location.pathname + location.search + hash;
+  const state = depth ? { cafeDepth: depth } : null;
+  if (push) history.pushState(state, '', url);
+  else history.replaceState(state, '', url);
   window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: location.href }));
 }
 
@@ -240,15 +247,21 @@ function App() {
   const p = entries.find((a) => a.id === id);
   const appUrl = p && p.id !== 'contact' && p.links ? Object.values(p.links)[0] : undefined;
   const projectIndex = projects.findIndex(item => item.id === id);
+  const traversing = useRef(false);
   const opener = useRef<HTMLElement | null>(null);
   const directoryScroll = useRef(0);
   const directoryItem = useRef('');
   function rememberOpener(event: MouseEvent<HTMLElement>) {
     const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
-    if (link?.hash) opener.current = link;
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (!link.hash || traversing.current || location.hash) return;
+    opener.current = link;
+    writePanel(link.hash, 1, true);
   }
   useEffect(() => {
     function syncRoute() {
+      traversing.current = false;
       const next = readRoute();
       flushSync(() => set(next));
     }
@@ -305,7 +318,11 @@ function App() {
     else d.querySelector<HTMLElement>('.panel-content')?.focus({ preventScroll: true });
   }, [p]);
   function close() {
-    if (location.hash) replacePanel('');
+    if (!location.hash || traversing.current) return;
+    const depth = panelDepth();
+    if (!depth) return writePanel('', 0);
+    traversing.current = true;
+    history.go(-depth);
   }
   const directory = (
     <section>
@@ -319,7 +336,10 @@ function App() {
   );
   return (
     <>
-      <canvas aria-hidden="true" />
+      <canvas aria-hidden="true" onClick={() => {
+        // The 3D picker sets location.hash natively before this bubbled click.
+        if (location.hash && !panelDepth()) history.replaceState({ cafeDepth: 1 }, '');
+      }} />
       <header onClickCapture={rememberOpener}>
         <a href="#" aria-label="Daniel Guller home">
           <img src="./moon.svg?v=2" width="25" height="25" alt="" />
@@ -363,7 +383,22 @@ function App() {
           const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
           if (!link) return;
           e.preventDefault();
-          if (link.hash !== location.hash) replacePanel(link.hash);
+          if (link.hash === location.hash || traversing.current) return;
+          const depth = panelDepth();
+          if (id === 'projects') {
+            // A directly linked directory needs a safe local café destination.
+            if (!depth) {
+              history.replaceState(null, '', location.pathname + location.search);
+              history.pushState({ cafeDepth: 1 }, '', '#projects');
+            }
+            writePanel(link.hash, 2, true);
+          } else if (link.hash === '#projects' && depth === 2) {
+            traversing.current = true;
+            history.back();
+          } else {
+            // Previous/Next replace the current detail instead of growing history.
+            writePanel(link.hash, depth);
+          }
         }}
       >
         {p && (

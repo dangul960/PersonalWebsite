@@ -32,7 +32,7 @@ export const entries: Item[] = (
       object: "Coffee bill",
       pos: [-0.59, 1.06, 3],
       view: [0.12, 1.42, 0.86],
-      intro: "“How much would I have spent last month without my NYC trip?” I built a personal finance platform that automates categorization, receipt processing and reconciliation across thousands of transactions. Its AI assistant, WALL-Et, uses Gemini to interpret questions and Apps Script to calculate totals I can trace back to individual purchases.",
+      intro: "“How much would I have spent last month without my NYC trip?” I built a platform that categorizes and reconciles thousands of transactions and breaks receipts down by item. Its AI assistant, WALL-Et, uses Gemini to interpret questions and Apps Script to calculate totals I can trace back to individual purchases.",
       story: [
         [
           "Making AI answers verifiable",
@@ -75,7 +75,7 @@ export const entries: Item[] = (
       object: "Hoodie",
       pos: [-0.08, 1.35, 1.53],
       view: [0.16, 0.48, 1.55],
-      intro: "A 60°F morning feels different to everyone. I built Loominary to turn clothing photos into a digital wardrobe and recommend outfits based on the local forecast and what it learns about my comfort and style.",
+      intro: "A 60°F morning feels different to everyone. I built Loominary to turn clothing photos into a digital wardrobe using on-device computer vision. It recommends outfits from my closet based on the forecast and learns my preferences for warmth and style from swipe feedback.",
       stack: ["JavaScript", "IndexedDB", "Open-Meteo"],
       highlights: [
         "Used computer vision to isolate garments and estimate their category, color and warmth. Recognition runs offline on the device.",
@@ -97,7 +97,7 @@ export const entries: Item[] = (
       object: "Coffee cup",
       pos: [0.53, 1.26, 2.8],
       view: [0.48, 0.83, 1.36],
-      intro: "If I have another coffee now, how much caffeine could still be in my system at bedtime? I built HalfLife to estimate that using the caffeine in each drink and my personal half-life setting. It works offline, too.",
+      intro: "If I have another coffee now, how much caffeine could still be in my system at bedtime? I built HalfLife to forecast how much caffeine remains throughout the day based on what I drink, how long I sip it and my estimated caffeine half-life. It works offline, too.",
       stack: ["JavaScript", "Service Worker", "Progressive Web App"],
       links: { "Open HalfLife in a new tab": "https://dangul960.github.io/CaffeineTracker/" },
     },
@@ -151,7 +151,7 @@ export const entries: Item[] = (
       object: "Poké Ball",
       pos: [2.04, 1.49, 1.11],
       view: [0.15, 0.65, 1.56],
-      intro: "I built a personal collection management platform in Palantir Foundry that turns roughly 30,000 Pokémon product records into a searchable catalog. Collectors can track purchases and trades, manage their inventories and ask an AI assistant which cards would help complete a set.",
+      intro: "For this personal project, I used Palantir Foundry to turn roughly 30,000 Pokémon product records into a searchable catalog. Collectors can track purchases and trades, manage their inventories and ask an AI assistant which cards would help complete a set.",
       story: [
         [
           "Finding the next card",

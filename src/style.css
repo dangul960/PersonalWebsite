@@ -42,9 +42,11 @@ nav {
   gap: 3vw;
   font-size: 15px;
 }
-a:hover,
-summary:hover {
-  color: #ffbe73;
+@media (hover: hover) {
+  a:hover,
+  summary:hover {
+    color: #ffbe73;
+  }
 }
 footer {
   bottom: 0;
@@ -74,12 +76,10 @@ footer {
     0 0 0 7px #fff5cead,
     0 0 17px 7px #ffae49ac;
 }
-.pin:hover,
-.pin:focus {
+.pin:focus-visible {
   z-index: 2;
 }
-.pin:hover:before,
-.pin:focus:before {
+.pin:focus-visible:before {
   box-shadow:
     0 0 0 9px #ffc16f66,
     0 0 27px 12px #ffae49;
@@ -94,8 +94,7 @@ footer {
   white-space: nowrap;
   font-size: 14px;
 }
-.pin:hover span,
-.pin:focus span {
+.pin:focus-visible span {
   display: block;
 }
 dialog {
@@ -224,14 +223,23 @@ article {
 body:has(dialog[open]) header {
   opacity: 0;
 }
-.pin.hover span {
-  display: block;
-}
-.pin.hover:before {
-  box-shadow: 0 0 22px 12px #feb354;
-}
-.pin.hover {
-  z-index: 2;
+@media (hover: hover) {
+  .pin:hover span,
+  .pin.hover span {
+    display: block;
+  }
+  .pin:hover:before {
+    box-shadow:
+      0 0 0 9px #ffc16f66,
+      0 0 27px 12px #ffae49;
+  }
+  .pin.hover:before {
+    box-shadow: 0 0 22px 12px #feb354;
+  }
+  .pin:hover,
+  .pin.hover {
+    z-index: 2;
+  }
 }
 dialog {
   width: clamp(350px, 39vw, 660px);

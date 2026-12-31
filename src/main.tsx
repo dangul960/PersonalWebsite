@@ -210,11 +210,14 @@ function App() {
   const appUrl = p && p.id !== 'contact' && p.links ? Object.values(p.links)[0] : undefined;
   const projectIndex = projects.findIndex(item => item.id === id);
   const opener = useRef<HTMLElement | null>(null);
+  const openedByKeyboard = useRef(false);
   const directoryScroll = useRef(0);
   const directoryItem = useRef('');
   function rememberOpener(event: MouseEvent<HTMLElement>) {
     const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
-    if (link?.hash) opener.current = link;
+    if (!link?.hash) return;
+    opener.current = link;
+    openedByKeyboard.current = event.detail === 0; // Enter reports no mouse clicks
   }
   useEffect(() => {
     window.onhashchange = () => set(location.hash.slice(1));
@@ -244,17 +247,16 @@ function App() {
     const d = ref.current!;
     if (!p) {
       d.close();
+      // Keyboard users get their place back. After a click or tap, returning
+      // focus would leave that button highlighted, so release it instead.
       const target = opener.current;
-      if (target) {
+      if (target && openedByKeyboard.current) {
         target.focus({ preventScroll: true });
         if (document.activeElement !== target) document.querySelector<HTMLElement>('header a[href="#projects"]')?.focus();
-      }
+      } else (document.activeElement as HTMLElement | null)?.blur();
       opener.current = null;
+      openedByKeyboard.current = false;
       return;
-    }
-    if (!opener.current) {
-      const dest = projectIndex >= 0 ? 'projects' : p.id;
-      opener.current = document.querySelector<HTMLElement>('header a[href="#' + dest + '"]');
     }
     if (!d.open) d.showModal();
     const directory = p.id === 'projects';
@@ -262,7 +264,7 @@ function App() {
     const selected = directory && directoryItem.current
       ? d.querySelector<HTMLElement>('a[href="#' + directoryItem.current + '"]') : null;
     (selected ?? d.querySelector<HTMLElement>('.panel-content'))?.focus({ preventScroll: true });
-  }, [p, projectIndex]);
+  }, [p]);
   function close() {
     location.hash = "";
   }

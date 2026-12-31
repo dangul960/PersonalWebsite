@@ -260,13 +260,7 @@ function App() {
     writePanel(link.hash, 1, true);
   }
   useEffect(() => {
-    function syncRoute(event: Event) {
-      // The camera owns canvas.onclick and navigates by changing the fragment.
-      if (event instanceof HashChangeEvent && event.newURL === location.href &&
-          event.oldURL.split('#')[0] === event.newURL.split('#')[0] &&
-          !new URL(event.oldURL).hash && location.hash && !panelDepth()) {
-        history.replaceState({ cafeDepth: 1 }, '', location.href);
-      }
+    function syncRoute() {
       traversing.current = false;
       const next = readRoute();
       flushSync(() => set(next));
@@ -294,7 +288,12 @@ function App() {
     }
     window.addEventListener('click', guardRepeat, true);
     import("./camera")
-      .then((m) => m.start(document.querySelector("canvas")!))
+      .then((m) => m.start(document.querySelector("canvas")!, target => {
+        // Only real scene picks create an entry above the café. Never infer it from Back.
+        if (!location.hash && !traversing.current && entries.some(item => item.id === target)) {
+          writePanel('#' + target, 1, true);
+        }
+      }))
       .catch(() => document.body.classList.add("fallback"));
     return () => {
       window.removeEventListener('pointerdown', startPress, true);
@@ -364,7 +363,11 @@ function App() {
             aria-label={a.title}
             href={"#" + a.id}
           >
-            <span>{a.title}</span>
+            <span style={{
+              boxSizing:'border-box', maxWidth:'calc(100vw - 24px)', width:'max-content',
+              whiteSpace:'normal', textAlign:'center', overflowWrap:'anywhere',
+              transform:'translateX(clamp(calc(50% + 12px - var(--pin-x)), 0px, calc(100vw - var(--pin-x) - 50% - 12px)))',
+            }}>{a.title}</span>
           </a>
         ))}
       </main>

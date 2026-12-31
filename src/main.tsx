@@ -157,7 +157,7 @@ function Tracker() {
     return () => observer.disconnect();
   }, []);
   return <>
-    <div className="try">Try it out · Tap a drink to log it</div>
+    <div className="try">Tap + to log a drink and see your bedtime estimate.</div>
     <div ref={frame} className="tracker">
       <iframe title="Interactive HalfLife caffeine tracker" src="https://dangul960.github.io/CaffeineTracker/" />
     </div>
@@ -184,7 +184,7 @@ function App() {
   function close() {
     location.hash = "";
   }
-  const projectOrder = ["finance", "chess", "pairanoia", "pokemon", "halflife", "loominary", "rocket"];
+  const projectOrder = ["finance", "chess", "loominary", "pokemon", "pairanoia", "halflife", "rocket"];
   const directory = (
     <section>
       {entries
@@ -192,7 +192,7 @@ function App() {
         .sort((a,b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id))
         .map((a) => (
           <a key={a.id} href={"#" + a.id}>
-            {a.id === "rocket" ? "Sozin I" : a.id === "pairanoia" ? "Pairanoia" : a.title} ↗
+            {a.id === "rocket" ? "Sozin I" : a.title} ↗
             <span style={{display:"block",color:"#d6deeb",fontSize:14,lineHeight:1.4,marginTop:4}}>{a.subtitle}</span>
           </a>
         ))}
@@ -262,11 +262,18 @@ function App() {
                 webm="https://dangul960.github.io/Pairanoia/round-demo.webm?v=cast10" />
             )}
             {id === "chess" && <p style={{color:'#ffda9c',marginTop:0}}>UIUC Senior Design Honorable Mention · <strong>Top 20 of 103 teams</strong></p>}
-            {id === "chess" && <Gallery photos={chess} label="Remote chessboards" />}
             {id === "halflife" && <Tracker />}
             {id !== "resume" && <p>{p.intro}</p>}
+            {id === "chess" && <Gallery photos={chess} label="Remote chessboards" />}
             {id === "halflife" && <section>
+              <h2>Engineering highlights</h2>
+              <ul style={{paddingLeft:20,lineHeight:1.48}}>
+                <li>Modeled absorption and elimination separately so caffeine levels can keep rising after a drink.</li>
+                <li>Distributed each dose over the time spent drinking and combined all doses into one forecast.</li>
+                <li>Cached the app with a service worker so the tracker works offline.</li>
+              </ul>
               <h2>How the estimate works</h2>
+              <p>The curve rises as caffeine is absorbed and falls as it leaves the body. A longer half-life means more caffeine remains at bedtime.</p>
               <div role="math" aria-label="A of t equals four D divided by the quantity four minus k, times the difference between e to the minus k t and e to the minus four t" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'0.32em',margin:'1.1em auto',color:'#ffda9c',font:'clamp(16px, 4.7vw, 24px)/1.3 Georgia, serif',whiteSpace:'nowrap'}}>
                 <span><i>A</i>(<i>t</i>) =</span>
                 <span style={{display:'inline-grid',textAlign:'center'}}>
@@ -275,7 +282,7 @@ function App() {
                 </span>
                 <span>(<i>e</i><sup>−<i>kt</i></sup> − <i>e</i><sup>−4<i>t</i></sup>)</span>
               </div>
-              <p>For a dose of D mg taken at once, A(t) estimates active caffeine after t hours. Absorption runs at 4 per hour. The elimination rate k = ln(2)/h falls as your half-life h increases, so more caffeine remains at bedtime. HalfLife spreads each dose evenly over the time you spend drinking and adds up all drinks.</p>
+              <p>For a single dose of <i>D</i> mg taken at once, <i>A(t)</i> estimates the caffeine remaining in the body after <i>t</i> hours. The model assumes an absorption rate of 4 per hour and an elimination rate of <i>k</i> = ln(2)/<i>h</i>, where <i>h</i> is the half-life in hours.</p>
             </section>}
             {id === "rocket" && <Gallery photos={flight} label="Rocket flight" />}
             {id === "resume" && p.profile && (

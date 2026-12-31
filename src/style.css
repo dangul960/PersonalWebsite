@@ -148,7 +148,7 @@ section a {
   border-top: 1px solid #ffffff29;
   padding: 11px 0;
 }
-dialog div > a {
+dialog .panel-content > a {
   display: block;
   margin-top: 22px;
   color: #efbf83;

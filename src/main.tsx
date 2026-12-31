@@ -271,7 +271,7 @@ function App() {
   const directory = (
     <section>
       {projects.map((a) => (
-          <a key={a.id} href={"#" + a.id} onClick={() => { directoryItem.current = a.id; }}>
+          <a key={a.id} href={"#" + a.id} onClick={event => { directoryItem.current = event.detail === 0 ? a.id : ''; }}>
             {a.id === "rocket" ? "Sozin I" : a.title} ↗
             <span style={{display:"block",color:"#d6deeb",fontSize:14,lineHeight:1.4,marginTop:4}}>{a.subtitle}</span>
           </a>

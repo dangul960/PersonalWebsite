@@ -260,7 +260,13 @@ function App() {
     writePanel(link.hash, 1, true);
   }
   useEffect(() => {
-    function syncRoute() {
+    function syncRoute(event: Event) {
+      // The camera owns canvas.onclick and navigates by changing the fragment.
+      if (event instanceof HashChangeEvent && event.newURL === location.href &&
+          event.oldURL.split('#')[0] === event.newURL.split('#')[0] &&
+          !new URL(event.oldURL).hash && location.hash && !panelDepth()) {
+        history.replaceState({ cafeDepth: 1 }, '', location.href);
+      }
       traversing.current = false;
       const next = readRoute();
       flushSync(() => set(next));
@@ -336,10 +342,7 @@ function App() {
   );
   return (
     <>
-      <canvas aria-hidden="true" onClick={() => {
-        // The 3D picker sets location.hash natively before this bubbled click.
-        if (location.hash && !panelDepth()) history.replaceState({ cafeDepth: 1 }, '');
-      }} />
+      <canvas aria-hidden="true" />
       <header onClickCapture={rememberOpener}>
         <a href="#" aria-label="Daniel Guller home">
           <img src="./moon.svg?v=2" width="25" height="25" alt="" />

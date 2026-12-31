@@ -22,92 +22,98 @@ export const entries: Item[] = (
   [
     {
       id: "finance",
-      subtitle: "AI-powered financial intelligence and automation platform",
+      subtitle: "AI spending assistant that traces answers to individual transactions",
       highlights: [
-        "Automated imports, categorization and reconciliation for thousands of transactions across bank accounts, credit cards and Venmo.",
-        "Used Gemini to interpret questions and Apps Script to calculate totals that users can check against individual purchases.",
-        "Matched PDF receipts to transactions and split each purchase and its sales tax across item categories."
+        "Combined bank, credit card and Venmo transactions with cash expenses in one mobile dashboard.",
+        "Automated imports through Tiller and used categorization rules to handle recurring purchases.",
+        "Matched PDF receipts to transactions and split each purchase, including sales tax, across spending categories.",
       ],
       title: "Personal Finance Platform",
       object: "Coffee bill",
       pos: [-0.59, 1.06, 3],
       view: [0.12, 1.42, 0.86],
-      intro:
-        "“How much would I have spent last month without my NYC trip?” I built WALL-Et, a Gemini-powered assistant, to answer questions like this using my transaction history. It runs inside my Personal Finance Platform, a mobile dashboard that combines my bank accounts, credit cards, Venmo and cash expenses.",
+      intro: "“How much would I have spent last month without my NYC trip?” I built WALL-Et to answer questions like this across thousands of transactions. Gemini interprets the question, and my code calculates the totals so I can check every answer against the original purchases.",
       story: [
-        ["Checking the answer", "For the NYC question, WALL-Et compares the month’s spending with and without purchases tagged for the trip. I can open the difference and see exactly which transactions it excluded."],
-        ["Avoiding double counting", "Tiller syncs transactions to Google Sheets. When a credit card payment appears in two accounts, the platform flags the transfer for review. When I split a receipt, the line items replace the original expense and must add up to the receipt total."],
+        [
+          "Making AI answers verifiable",
+          "For the NYC question, Apps Script calculates two totals, one with all purchases and one without those tagged for the trip. I can open the difference to see exactly what WALL-Et excluded.",
+        ],
+        [
+          "Preventing double counting",
+          "The platform flags matching entries on both sides of a credit card payment for review. A split receipt replaces the original expense only when its line items add up to the full amount.",
+        ],
       ],
-      stack: ["JavaScript", "Apps Script", "Sheets", "Gemini"],
+      stack: ["JavaScript", "Google Apps Script", "Google Sheets", "Gemini"],
       youtube: "SFCuiqWZ1k8",
     },
     {
       id: "pairanoia",
-      subtitle: "Real-time multiplayer social deduction game",
-      title: "Pairanoia: Party Game",
+      subtitle: "Real-time social deduction game with secret teams and private voting",
+      title: "Pairanoia",
       highlights: [
-        "Players create a room and invite friends with a link or QR code. Each device polls the server for changes so everyone follows the same round.",
-        "The server sends each player only their assigned word and keeps votes private until the reveal. It rejects duplicate votes and checks each guess before scoring.",
-        "If a connection drops, the app retries with increasing delays and restores the player’s seat. Inactive rooms and player sessions expire after six hours.",
+        "Built a Cloudflare Workers backend that keeps phones in sync as players join a room, give clues and vote.",
+        "Limited each player’s view to their own secret word and validated ballots on the server before scoring.",
+        "Added automatic retries with increasing delays so disconnected players can reclaim their seats mid-round.",
       ],
       object: "Playing cards",
       pos: [-2.34, 1.03, 3.14],
       view: [0.42, 1.12, 0.81],
-      intro: "In Pairanoia, you want exactly one person to understand your hint. Everyone sees the same 16 words, but only you and a possible partner know which one you drew. Give a hint out loud, listen to the others, then vote privately on who shares your word or whether you’re playing solo. Can you uncover the other teams and their words before they figure out yours?",
+      intro: "In Pairanoia, you want exactly one person to understand your hint. I built a multiplayer game where friends give clues out loud and vote privately on their phones. The twist is figuring out who shares your secret word, if anyone, without giving your team away.",
+      stack: ["JavaScript", "Cloudflare Workers"],
       links: { "Play Pairanoia": "https://pairanoia.app/" },
     },
     {
       id: "loominary",
       title: "Loominary",
-      subtitle: "Weather-aware outfits that learn from each swipe",
+      subtitle: "Outfit recommendations using computer vision, weather and personal preferences",
       object: "Hoodie",
       pos: [-0.08, 1.35, 1.53],
       view: [0.16, 0.48, 1.55],
-      intro: "A 60° morning feels different to everyone. I built Loominary to suggest outfits from my own closet and learn which layers actually keep me comfortable.",
+      intro: "A 60°F morning feels different to everyone. I built Loominary to recommend outfits from my closet using the local forecast and what it learns from my feedback.",
+      stack: ["JavaScript", "IndexedDB", "Open-Meteo"],
       highlights: [
-        "An on-device model separates clothing from the background of a photo. Loominary suggests a category, color, fabric and warmth rating that I can correct.",
-        "The app checks the forecast and pairs pieces by warmth, color and recent wear. I can lock a favorite piece and swap the rest.",
-        "Swipe left if the outfit feels too cold, right if it feels too hot, or down if the style is off. The next suggestion reflects that feedback."
+        "Used on-device computer vision to isolate garments in photos and suggest attributes such as color, category and warmth.",
+        "Ranked outfits by forecast conditions, color compatibility and recent wear, with the option to lock a favorite piece.",
+        "Built separate preference models for warmth and style so the app can learn why I rejected an outfit.",
+      ],
+      story: [
+        [
+          "Learning from feedback",
+          "Marking an outfit “too cold” favors warmer layers in similar weather. Marking it “not my style” changes how Loominary ranks clothing combinations without changing my temperature preferences.",
+        ],
       ],
       links: { "Try Loominary": "https://dangul960.github.io/Loominary/" },
     },
     {
       id: "halflife",
-      subtitle: "Interactive caffeine metabolism modeling",
+      subtitle: "Personalized caffeine tracking and bedtime forecasts",
       title: "HalfLife",
       object: "Coffee cup",
       pos: [0.53, 1.26, 2.8],
       view: [0.48, 0.83, 1.36],
       intro:
-        "HalfLife is a caffeine tracker I built to help me decide whether to have another coffee. It shows how much caffeine I’ve logged today, how much may be active now and how much could remain at bedtime.",
+        "If I have another coffee now, how much caffeine could still be in my system at bedtime? I built HalfLife to estimate that from each drink’s caffeine content, how long I sip it and my estimated caffeine half-life. It works offline, too.",
+      stack: ["JavaScript", "Service Worker", "Progressive Web App"],
       links: { "Open HalfLife in a new tab": "https://dangul960.github.io/CaffeineTracker/" },
     },
     {
       id: "chess",
-      subtitle: "Internet-connected hardware chess boards for remote play",
+      subtitle: "Two physical chessboards synchronized over the internet in under 700 ms",
       highlights: [
-        "Used 128 Hall-effect sensors across two boards to detect piece color and position.",
-        "Built a state machine that interprets lifts and placements, including captures and special moves.",
-        "Synchronized ESP32 boards through an AWS-hosted REST API in under 700 milliseconds."
+        "Used 128 Hall-effect sensors across both boards to detect occupied squares and distinguish piece colors by magnetic polarity.",
+        "Synchronized ESP32 controllers through an AWS-hosted REST API in under 700 milliseconds.",
+        "Preserved the board position and turn across power outages so players could resume an interrupted game.",
+        "Integrated Stockfish for practice games and hints on the physical board.",
       ],
       title: "Remote Chess System",
       object: "Chessboard",
       pos: [-3, 1.21, 0.84],
       view: [0.2, 1.55, 1.69],
-      intro:
-        "We built two physical chessboards that let friends play and exchange messages from different locations. Each player uses real pieces on their own board. The boards share moves over Wi-Fi, and a player who loses power can rejoin the game with the position and turn intact.",
+      intro: "My team built two physical chessboards that let people play each other over the internet. I developed the state machine that translates sensor readings from each lift and placement into a chess move, including captures, promotions and en passant.",
       story: [
         [
-          "Reading a move",
-          "For our senior design project at the University of Illinois, I built the logic that turns a sequence of lifts and placements into a move. Across the two boards, 128 Hall-effect sensors detect magnets in the pieces. Magnetic polarity tells the system which color occupies each square.",
-        ],
-        [
-          "Keeping both boards in sync",
-          "The ESP32 controllers exchange moves through a REST API in under 700 milliseconds. Both boards stay in sync through pawn promotion and en passant. In en passant, the system has to remove a captured pawn from a square the attacking pawn never lands on.",
-        ],
-        [
-          "Practicing with Stockfish",
-          "Players can face Stockfish on the physical board or ask for a hint during a game. The demo shows how the engine can spot a checkmate and suggest the winning move.",
+          "Recognizing en passant",
+          "In a typical capture, the attacking piece lands on the captured piece’s square. In en passant, the captured pawn disappears from a different square. My state machine groups changes across all three squares into a single move.",
         ],
       ],
       stack: ["ESP32", "AWS", "REST", "Stockfish"],
@@ -115,52 +121,40 @@ export const entries: Item[] = (
     },
     {
       id: "rocket",
-      subtitle: "Reusable high-power rocket",
+      subtitle: "Reusable high-power rocket flown to 2,500 feet",
       highlights: [
-        "Designed the airframe around launch loads, flight stability and space for recovery hardware.",
-        "Integrated the altimeter and parachute into the airframe for automatic recovery.",
-        "Flight-tested the rocket to 2,500 feet and recovered it for reuse."
+        "Balanced weight and structural strength in an airframe over three feet tall.",
+        "Selected the airframe shape and materials for stable ascent while leaving room for the recovery system.",
+        "Integrated the altimeter and parachute, then verified automatic deployment in flight.",
       ],
       title: "Sozin I: Reusable High-Power Rocket",
       object: "Flight model",
       pos: [-2.08, 3.21, -2.9],
       view: [0.52, 0.13, 3.23],
-      intro:
-        "I designed and built Sozin I, a reusable rocket that stands over three feet tall. An H-class motor powered its flight to 2,500 feet, and an onboard altimeter triggered parachute deployment for recovery.",
-      story: [
-        [
-          "Balancing strength and weight",
-          "The airframe had to withstand launch and landing while carrying the recovery hardware. I refined its shape and material choices with those loads in mind, paying particular attention to stability and efficiency during ascent.",
-        ],
-        [
-          "From ascent to recovery",
-          "An onboard altimeter tracked the rocket’s altitude and guided parachute deployment. Once the canopy opened, the added drag slowed the descent. That made the recovery system as important to reusability as the structure itself.",
-        ],
-      ],
+      intro: "I designed, built and recovered Sozin I, a reusable high-power rocket that reached 2,500 feet on an H-class motor. An onboard altimeter deployed the parachute for a controlled descent.",
       youtube: "DgkGnjE7YaQ",
     },
     {
       id: "pokemon",
-      subtitle: "Foundry and AIP analytics across 30,000 Pokémon products",
+      subtitle: "Collection tracking and AI recommendations across 30,000 products in Palantir Foundry",
       highlights: [
-        "Standardized roughly 30,000 product records in Foundry so collectors can compare cards across sets.",
-        "Connected a searchable catalog to each collector’s inventory, including purchases and trades.",
-        "Used AIP to suggest cards based on collection history and gaps in a set."
+        "Built Foundry pipelines to standardize product records from sources with inconsistent formats.",
+        "Linked purchases and trades to inventory so collectors can update their holdings directly from search results.",
+        "Used Palantir AIP to answer questions about changes in a collection and recommend cards based on collecting goals.",
       ],
       title: "Pokémon Collection Analytics",
       object: "Poké Ball",
       pos: [2.04, 1.49, 1.11],
       view: [0.15, 0.65, 1.56],
-      intro:
-        "I built a dashboard for Pokémon collectors to search roughly 30,000 cards and products, keep track of what they own and plan their next purchase. A collector working on a set can narrow the catalog, inspect individual cards and update their collection in the same view.",
+      intro: "Which cards am I missing to finish a set? For this personal project, I built a Palantir Foundry dashboard that connects a collector’s inventory to a catalog of roughly 30,000 Pokémon cards and products. An AI assistant compares the two to suggest missing cards.",
       story: [
         [
-          "Connecting the catalog to a collection",
-          "The source records used different formats, which made products difficult to compare. I built data pipelines in Palantir Foundry to standardize the records and power the dashboard. Collectors can add a new find or remove a card after a trade while keeping the full catalog available to search.",
+          "Building a unified product catalog",
+          "The catalog and personal inventory serve different purposes. Trading away a card removes it from the collector’s holdings while keeping it searchable alongside every other card in the set.",
         ],
         [
-          "Finding the next card",
-          "I used Foundry’s Artificial Intelligence Platform (AIP) to build an assistant that answers questions about the collection. A collector can ask how their holdings have changed or what to look for next. The assistant uses their history and goals to tailor suggestions, such as cards that would help finish a set.",
+          "Personalized recommendations with AIP",
+          "Two collectors can search the same set and get different suggestions. The assistant uses each person’s collection history and goals to identify cards that would fill gaps in that set.",
         ],
       ],
       stack: ["Palantir Foundry", "AIP", "LLMs"],
@@ -201,7 +195,7 @@ export const entries: Item[] = (
       object: "Chalkboard",
       pos: [1.86, 3.41, -3.35],
       view: [0, 0.1, 3.7],
-      intro: "Explore the six projects in the café.",
+      intro: "Explore my projects.",
     },
   ] as Item[]
 ).filter((p) => !p.hidden);

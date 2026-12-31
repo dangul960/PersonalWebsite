@@ -2,7 +2,7 @@ import * as T from "three";
 import { room } from "./room";
 import { entries } from "./data";
 const duration = 2.8;
-export function start(canvas: HTMLCanvasElement) {
+export function start(canvas: HTMLCanvasElement, openPanel?: (id: string) => void) {
   const s = new T.Scene(),
     r = new T.WebGLRenderer({ canvas, antialias: true }),
     c = new T.PerspectiveCamera(44, 1, 0.035, 40);
@@ -29,17 +29,22 @@ export function start(canvas: HTMLCanvasElement) {
     look = new v(),
     prev = 0,
     dirty = true;
-  let origin = 0,
+  let origin = 0, originY = 0, dragged = false,
     held = false, // hovering the counter tablet keeps its slide still
     shown = ""; // the project on the tablet when a press began
   canvas.onpointerdown = (e) => {
+    if (!e.isPrimary || e.button !== 0) { dragged = true; return; }
+    dragged = shift > 0 || !!location.hash;
     origin = e.clientX;
+    originY = e.clientY;
     shown = screen.current();
     anchor = e.clientX - drag * w;
     canvas.setPointerCapture(e.pointerId);
   };
+  canvas.onpointercancel = () => { dragged = true; };
   canvas.onpointermove = (e) => {
     if (canvas.hasPointerCapture(e.pointerId)) {
+      if (Math.hypot(e.clientX - origin, e.clientY - originY) >= 6) dragged = true;
       drag = T.MathUtils.clamp((e.clientX - anchor) / w, -0.65, 0.65);
       dirty = true;
     }
@@ -84,14 +89,18 @@ export function start(canvas: HTMLCanvasElement) {
   );
   canvas.onclick = (e) => {
     if (shift > 0 || location.hash) return;
-    if (Math.abs(e.clientX - origin) < 6) {
+    if (!dragged && Math.hypot(e.clientX - origin, e.clientY - originY) < 6) {
       let id = hit(e);
       if (id === "cat") {
         const now = performance.now();
         if (now - petStart < duration * 1000) return;
         petStart = now;
         dirty = true;
-      } else if (id) location.hash = id === "tablet" ? shown : id;
+      } else if (id) {
+        const target = id === "tablet" ? shown : id;
+        if (openPanel) openPanel(target);
+        else location.hash = target;
+      }
     }
   };
   canvas.onmousemove = (e) => {
@@ -181,6 +190,7 @@ export function start(canvas: HTMLCanvasElement) {
         let x = ((1 + a.x) * w) / 2,
           y = ((1 - a.y) * h) / 2;
         el.style.left = x + "px";
+        el.style.setProperty('--pin-x', x + 'px');
         el.style.top = y + "px";
         el.style.visibility =
           x < 21 ||

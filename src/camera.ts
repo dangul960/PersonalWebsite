@@ -83,6 +83,7 @@ export function start(canvas: HTMLCanvasElement) {
     new v(0.95, 0.7, 0.2),
   );
   canvas.onclick = (e) => {
+    if (shift > 0 || location.hash) return;
     if (Math.abs(e.clientX - origin) < 6) {
       let id = hit(e);
       if (id === "cat") {
@@ -94,7 +95,7 @@ export function start(canvas: HTMLCanvasElement) {
     }
   };
   canvas.onmousemove = (e) => {
-    if (e.buttons) return;
+    if (e.buttons || shift > 0 || location.hash) return;
     const id = hit(e);
     canvas.style.cursor = id ? "pointer" : "grab";
     held = id === "tablet" && matchMedia("(hover: hover)").matches;
@@ -102,13 +103,15 @@ export function start(canvas: HTMLCanvasElement) {
       el.classList.toggle("hover", el.id === id + "-pin"),
     );
   };
-  canvas.onmouseleave = () => {
+  function clearHover() {
     held = false;
     markers.forEach(({ el }) => el.classList.remove("hover"));
-  };
+    canvas.style.cursor = "grab";
+  }
+  canvas.onmouseleave = clearHover;
   window.addEventListener("resize", () => (dirty = true));
   window.addEventListener("hashchange", () => {
-    held = false;
+    clearHover();
     dirty = true;
   });
   function frame(t: number) {

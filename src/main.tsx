@@ -2,6 +2,7 @@ import resume from "./resume.png";
 import illinois from "./illinois.png";
 import northrop from "./northrop.png";
 import palantir from "./palantir.png";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { type MouseEvent, useLayoutEffect, useEffect, useState, useRef } from "react";
 import { entries } from "./data";
@@ -216,8 +217,25 @@ function ProjectNavigation({ index }: { index: number }) {
   );
 }
 
+// The URL is shared by the panel and the camera. Normalize before either reads it.
+function readRoute() {
+  const id = location.hash.slice(1);
+  if (entries.some(item => item.id === id)) return id;
+  if (location.href.includes('#')) history.replaceState(null, '', location.pathname + location.search);
+  return '';
+}
+
+// Keep a single history entry for an overlay session, including Previous/Next.
+function replacePanel(hash: string) {
+  const oldURL = location.href;
+  history.replaceState(null, '', location.pathname + location.search + hash);
+  // replaceState doesn't notify the camera's hashchange listener.
+  window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: location.href }));
+}
+
+const initialRoute = readRoute();
 function App() {
-  const [id, set] = useState(location.hash.slice(1)),
+  const [id, set] = useState(initialRoute),
     ref = useRef<HTMLDialogElement>(null);
   const p = entries.find((a) => a.id === id);
   const appUrl = p && p.id !== 'contact' && p.links ? Object.values(p.links)[0] : undefined;
@@ -230,14 +248,25 @@ function App() {
     if (link?.hash) opener.current = link;
   }
   useEffect(() => {
-    window.onhashchange = () => set(location.hash.slice(1));
+    function syncRoute() {
+      const next = readRoute();
+      flushSync(() => set(next));
+    }
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    // Discard a pointer release that belongs to the preceding panel.
+    let pressRoute: string | undefined;
+    function startPress() { pressRoute = location.hash; }
+    window.addEventListener('pointerdown', startPress, true);
     // A double tap can land on a different element after the first tap changes panels.
     let lastClick: { hash: string; time: number; x: number; y: number } | undefined;
     function guardRepeat(event: globalThis.MouseEvent) {
       if (!event.detail || event.button !== 0) return;
+      const stalePress = pressRoute !== undefined && pressRoute !== location.hash;
+      pressRoute = undefined;
       const { clientX: x, clientY: y, timeStamp: time } = event;
-      if (lastClick && lastClick.hash !== location.hash && time - lastClick.time < 450 &&
-          Math.hypot(x - lastClick.x, y - lastClick.y) <= 24) {
+      if (stalePress || (lastClick && lastClick.hash !== location.hash && time - lastClick.time < 450 &&
+          Math.hypot(x - lastClick.x, y - lastClick.y) <= 24)) {
         event.preventDefault();
         event.stopImmediatePropagation();
         return;
@@ -249,8 +278,10 @@ function App() {
       .then((m) => m.start(document.querySelector("canvas")!))
       .catch(() => document.body.classList.add("fallback"));
     return () => {
+      window.removeEventListener('pointerdown', startPress, true);
       window.removeEventListener('click', guardRepeat, true);
-      window.onhashchange = null;
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
     };
   }, []);
   useLayoutEffect(() => {
@@ -274,7 +305,7 @@ function App() {
     else d.querySelector<HTMLElement>('.panel-content')?.focus({ preventScroll: true });
   }, [p]);
   function close() {
-    location.hash = "";
+    if (location.hash) replacePanel('');
   }
   const directory = (
     <section>
@@ -325,9 +356,14 @@ function App() {
         ref={ref}
         aria-labelledby="title"
         onScroll={event => { if (id === 'projects') directoryScroll.current = event.currentTarget.scrollTop; }}
-        onCancel={close}
+        onCancel={event => { event.preventDefault(); close(); }}
         onClick={(e) => {
-          if (e.target === ref.current) close();
+          if (e.target === ref.current) return close();
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+          const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+          if (!link) return;
+          e.preventDefault();
+          if (link.hash !== location.hash) replacePanel(link.hash);
         }}
       >
         {p && (

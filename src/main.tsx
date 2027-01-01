@@ -557,7 +557,6 @@ function App() {
                 <p>{body}</p>
               </section>
             ))}
-            {p.stack && <p className="stack">{p.stack.join(" · ")}</p>}
             {id === "contact" && <section>
               {Object.entries(p.links || {}).map(([k, url]) => (
                 <a
